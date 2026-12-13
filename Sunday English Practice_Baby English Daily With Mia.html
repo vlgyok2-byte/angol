@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunday English Practice - Feladatlapok</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #e8f5e9 100%);
+            color: #2c3e50;
+            margin: 0;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 35px;
+            border: 5px solid #81c784;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        h1 {
+            color: #1565c0;
+            margin: 0;
+            font-size: 32px;
+        }
+        .subtitle {
+            background: #ffca28;
+            color: #d84315;
+            display: inline-block;
+            padding: 6px 24px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+        .info-box {
+            background: #fffde7;
+            border: 2px dashed #fbc02d;
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            font-size: 15px;
+            color: #5d4037;
+            text-align: center;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: #f9fbe7;
+            border: 3px solid #aed581;
+            border-radius: 18px;
+            padding: 20px;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(129, 199, 132, 0.35);
+            border-color: #4caf50;
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .badge {
+            background: #43a047;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .card-title {
+            font-size: 19px;
+            font-weight: bold;
+            color: #1b5e20;
+            margin: 0;
+        }
+        .card-type {
+            font-size: 14px;
+            color: #558b2f;
+            background: #e8f5e9;
+            padding: 5px 10px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 8px;
+            align-self: flex-start;
+        }
+        .btn-open {
+            margin-top: 15px;
+            background: #0288d1;
+            color: white;
+            text-align: center;
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .card:hover .btn-open {
+            background: #0277bd;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #78909c;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📚 Sunday English Practice</h1>
+        <div class="subtitle">Interaktív Szövegértési Gyűjtemény</div>
+    </header>
+
+    <div class="info-box">
+        💡 <strong>Használati útmutató:</strong> Helyezd ezt az <code>index.html</code> fájlt ugyanabba a mappába, ahol a letöltött feladatlapok is vannak! Kattints bármelyik kártyára a gyakorlás indításához.
+    </div>
+
+    <div class="grid" id="lessons-grid">
+        <!-- A kártyákat a JavaScript tölti be az alábbi listából -->
+    </div>
+
+    <footer>
+        Learn English with Mia • Hangosított oktatóanyagok
+    </footer>
+</div>
+
+<script>
+    // =========================================================================
+    // BŐVÍTHETŐ LISTA: Új feladatlap hozzáadásához egyszerűen másolj ide egy új sort!
+    // =========================================================================
+    const lessons = [
+        {
+            number: 1,
+            title: "A Picnic in the Park (Emma)",
+            type: "✍️ Kérdések és válaszok",
+            file: "picnic_in_the_park-v2.html",
+            color: "#e8f5e9",
+            border: "#81c784"
+        },
+        {
+            number: 2,
+            title: "A Little Red Riding Hood",
+            type: "🔘 Feleletválasztós + Címválasztás",
+            file: "1_little_red_riding_hood.html",
+            color: "#fce4ec",
+            border: "#f48fb1"
+        },
+        {
+            number: 3,
+            title: "A Day at the Park (Mia)",
+            type: "🔘 Feleletválasztós teszt (7 kérdés)",
+            file: "2_a_day_at_the_park.html",
+            color: "#e1f5fe",
+            border: "#81d4fa"
+        },
+        {
+            number: 4,
+            title: "A Rainy Day",
+            type: "✔️ Igaz / Hamis állítások",
+            file: "3_a_rainy_day.html",
+            color: "#fff9c4",
+            border: "#fff176"
+        },
+        {
+            number: 5,
+            title: "A Picnic at the Park (Lily)",
+            type: "✍️ Kérdések és válaszok (8 kérdés)",
+            file: "4_a_picnic_at_the_park_lily.html",
+            color: "#e8f5e9",
+            border: "#a5d6a7"
+        },
+        {
+            number: 6,
+            title: "A Visit to the Zoo",
+            type: "🔗 Mondat és kép párosítása",
+            file: "5_a_visit_to_the_zoo.html",
+            color: "#f3e5f5",
+            border: "#ce93d8"
+        },
+        {
+            number: 7,
+            title: "A Fun Baking Day",
+            type: "🔢 Képek sorba rendezése (1-5)",
+            file: "6_a_fun_baking_day.html",
+            color: "#fff3e0",
+            border: "#ffcc80"
+        },
+        {
+            number: 8,
+            title: "A Family Trip",
+            type: "✍️ Információkeresés (8 kérdés)",
+            file: "7_a_family_trip.html",
+            color: "#e0f2f1",
+            border: "#80cbc4"
+        },
+        {
+            number: 9,
+            title: "Choose the Best Title",
+            type: "📖 3 rövid történet + Címválasztás",
+            file: "8_choose_the_best_title.html",
+            color: "#ede7f6",
+            border: "#b39ddb"
+        }
+    ];
+
+    const grid = document.getElementById('lessons-grid');
+
+    lessons.forEach(lesson => {
+        const card = document.createElement('a');
+        card.href = lesson.file;
+        card.className = 'card';
+        card.style.backgroundColor = lesson.color;
+        card.style.borderColor = lesson.border;
+
+        card.innerHTML = `
+            <div>
+                <div class="card-header">
+                    <span class="badge">${lesson.number}</span>
+                    <h2 class="card-title">${lesson.title}</h2>
+                </div>
+                <div class="card-type">${lesson.type}</div>
+            </div>
+            <div class="btn-open">Megnyitás ➡️</div>
+        `;
+        grid.appendChild(card);
+    });
+</script>
+
+</body>
+</html>

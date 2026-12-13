@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <title>Angol igék gyakorlása</title>
+  <style>
+
+body { ... }
+    h1 { ... }
+    /* ide jön a home-btn css */
+    .home-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #28a745;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+      z-index: 9999;
+      transition: background 0.2s;
+    }
+    .home-btn:hover {
+      background: #218838;
+    }
+    .home-btn img {
+      width: 20px;
+      height: 20px;
+    }
+
+
+
+    body { font-family: Arial, sans-serif; background:#f9f9f9; text-align:center; }
+    .container { margin: 20px auto; max-width: 600px; padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+    h1 { font-size: 22px; }
+    table { width: 100%; margin: 15px 0; border-collapse: collapse; }
+    td { padding: 8px; }
+    input { width: 95%; padding: 6px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; text-align:center; }
+    input.correct { background: #c8f7c5; border-color: green; }
+    input.incorrect { background: #f7c5c5; border-color: red; }
+    button { margin: 10px; padding: 8px 14px; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; }
+    #checkBtn { background: #4CAF50; color: white; }
+    #nextBtn { background: #2196F3; color: white; }
+    #finishBtn { background: #FF5722; color: white; }
+    #result { margin-top: 15px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Angol rendhagyó igék gyakorlása</h1>
+    <p><b>Feladat:</b> Töltsd ki a hiányzó alakokat!</p>
+    <table>
+      <tr>
+        <td><input type="text" id="v1"></td>
+        <td><input type="text" id="v2"></td>
+        <td><input type="text" id="v3"></td>
+        <td><input type="text" id="hu" readonly></td>
+      </tr>
+    </table>
+    <div>
+      <button id="checkBtn">✅ Pipa</button>
+      <button id="nextBtn">➡️ Következő</button>
+      <button id="finishBtn">🏁 Befejezés</button>
+    </div>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const verbs = [
+{v1:"go", v2:"went", v3:"gone", hu:"menni"},
+{v1:"eat", v2:"ate", v3:"eaten", hu:"enni"},
+{v1:"begin", v2:"began", v3:"begun", hu:"elkezdeni"},
+{v1:"see", v2:"saw", v3:"seen", hu:"látni"},
+{v1:"write", v2:"wrote", v3:"written", hu:"írni"},
+{v1:"read", v2:"read", v3:"read", hu:"olvasni"},
+{v1:"arise", v2:"arose", v3:"arisen", hu:"felkel, keletkezik"},
+{v1:"awake", v2:"awoke", v3:"awoken", hu:"felébred"},
+{v1:"be", v2:"was/were", v3:"been", hu:"lenni"},
+{v1:"bear", v2:"bore", v3:"borne/born", hu:"elvisel, szül"},
+{v1:"beat", v2:"beat", v3:"beaten", hu:"üt, megver"},
+{v1:"become", v2:"became", v3:"become", hu:"válik valamivé"},
+{v1:"bend", v2:"bent", v3:"bent", hu:"hajlít"},
+{v1:"bet", v2:"bet", v3:"bet", hu:"fogad"},
+{v1:"bid", v2:"bid", v3:"bid", hu:"ajánlatot tesz"},
+{v1:"bind", v2:"bound", v3:"bound", hu:"köt, összeköt"},
+{v1:"bite", v2:"bit", v3:"bitten", hu:"harap"},
+{v1:"bleed", v2:"bled", v3:"bled", hu:"vérzik"},
+{v1:"blow", v2:"blew", v3:"blown", hu:"fúj"},
+{v1:"break", v2:"broke", v3:"broken", hu:"eltör"},
+{v1:"breed", v2:"bred", v3:"bred", hu:"tenyészt"},
+{v1:"bring", v2:"brought", v3:"brought", hu:"hoz"},
+{v1:"broadcast", v2:"broadcast", v3:"broadcast", hu:"sugároz"},
+{v1:"build", v2:"built", v3:"built", hu:"épít"},
+{v1:"burn", v2:"burnt/burned", v3:"burnt/burned", hu:"ég, éget"},
+{v1:"burst", v2:"burst", v3:"burst", hu:"felrobban"},
+{v1:"buy", v2:"bought", v3:"bought", hu:"vesz"},
+{v1:"catch", v2:"caught", v3:"caught", hu:"elkap"},
+{v1:"choose", v2:"chose", v3:"chosen", hu:"választ"},
+{v1:"cling", v2:"clung", v3:"clung", hu:"ragaszkodik"},
+{v1:"come", v2:"came", v3:"come", hu:"jön"},
+{v1:"cost", v2:"cost", v3:"cost", hu:"kerül vmibe"},
+{v1:"creep", v2:"crept", v3:"crept", hu:"kúszik"},
+{v1:"cut", v2:"cut", v3:"cut", hu:"vág"},
+{v1:"deal", v2:"dealt", v3:"dealt", hu:"foglalkozik vmivel"},
+{v1:"dig", v2:"dug", v3:"dug", hu:"ás"},
+{v1:"do", v2:"did", v3:"done", hu:"csinál"},
+{v1:"draw", v2:"drew", v3:"drawn", hu:"rajzol, húz"},
+{v1:"dream", v2:"dreamt/dreamed", v3:"dreamt/dreamed", hu:"álmodik"},
+{v1:"drink", v2:"drank", v3:"drunk", hu:"iszik"},
+{v1:"drive", v2:"drove", v3:"driven", hu:"vezet"},
+{v1:"fall", v2:"fell", v3:"fallen", hu:"esik"},
+{v1:"feed", v2:"fed", v3:"fed", hu:"etet"},
+{v1:"feel", v2:"felt", v3:"felt", hu:"érez"},
+{v1:"fight", v2:"fought", v3:"fought", hu:"harcol"},
+{v1:"find", v2:"found", v3:"found", hu:"talál"},
+{v1:"flee", v2:"fled", v3:"fled", hu:"menekül"},
+{v1:"fly", v2:"flew", v3:"flown", hu:"repül"},
+{v1:"forbid", v2:"forbade", v3:"forbidden", hu:"megtilt"},
+{v1:"forget", v2:"forgot", v3:"forgotten", hu:"elfelejt"},
+{v1:"forgive", v2:"forgave", v3:"forgiven", hu:"megbocsát"},
+{v1:"freeze", v2:"froze", v3:"frozen", hu:"megfagy"},
+{v1:"get", v2:"got", v3:"got/gotten", hu:"kap"},
+{v1:"grind", v2:"ground", v3:"ground", hu:"őröl"},
+{v1:"grow", v2:"grew", v3:"grown", hu:"nő"},
+{v1:"hang", v2:"hung/hanged", v3:"hung/hanged", hu:"akaszt, lóg"},
+{v1:"run", v2:"ran", v3:"run", hu:"futni"},
+{v1:"take", v2:"took", v3:"taken", hu:"venni"},
+{v1:"give", v2:"gave", v3:"given", hu:"adni"},
+{v1:"buy", v2:"bought", v3:"bought", hu:"vásárolni"},
+{v1:"walk", v2:"walked", v3:"walked", hu:"sétálni"},
+{v1:"play", v2:"played", v3:"played", hu:"játszani"},
+{v1:"help", v2:"helped", v3:"helped", hu:"segíteni"},
+{v1:"call", v2:"called", v3:"called", hu:"hívni / telefonálni"},
+{v1:"live", v2:"lived", v3:"lived", hu:"lakni"},
+{v1:"work", v2:"worked", v3:"worked", hu:"dolgozni"},
+{v1:"watch", v2:"watched", v3:"watched", hu:"nézni"},
+{v1:"look", v2:"looked", v3:"looked", hu:"nézni / kinézni"},
+{v1:"open", v2:"opened", v3:"opened", hu:"kinyitni"},
+{v1:"clean", v2:"cleaned", v3:"cleaned", hu:"takarítani"}
+    ];
+
+    let currentVerb;
+    let total = 0, fullCorrect = 0, partialCorrect = 0;
+
+    function newQuestion() {
+      document.getElementById("result").textContent = "";
+      let inputs = ["v1","v2","v3"];
+      inputs.forEach(id => {
+        let el = document.getElementById(id);
+        el.value = "";
+        el.className = "";
+        el.readOnly = false;
+      });
+
+      currentVerb = verbs[Math.floor(Math.random() * verbs.length)];
+      document.getElementById("hu").value = currentVerb.hu;
+
+      // V1–V2–V3 közül EGY mezőt adunk meg, kettőt üresen hagyunk
+      let fields = ["v1","v2","v3"];
+      let given = fields.sort(() => 0.5 - Math.random()).slice(0,1);
+      given.forEach(f => {
+        document.getElementById(f).value = currentVerb[f];
+        document.getElementById(f).readOnly = true;
+      });
+    }
+
+    document.getElementById("checkBtn").addEventListener("click", () => {
+      let correctCount = 0;
+      let attempted = 0;
+      ["v1","v2","v3"].forEach(f => {
+        let input = document.getElementById(f);
+        if (!input.readOnly) {
+          attempted++;
+          if (input.value.trim().toLowerCase() === currentVerb[f]) {
+            input.className = "correct";
+            correctCount++;
+          } else {
+            input.className = "incorrect";
+            input.value = currentVerb[f]; // átírjuk helyesre
+          }
+        }
+      });
+
+      total++;
+      if (correctCount === attempted) {
+        fullCorrect++;
+      } else if (correctCount > 0) {
+        partialCorrect++;
+      }
+
+      document.getElementById("result").textContent =
+        `Kérdés #${total}: Teljesen jó: ${fullCorrect}, Részben jó: ${partialCorrect}, Hibás: ${total - fullCorrect - partialCorrect}`;
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", newQuestion);
+
+    document.getElementById("finishBtn").addEventListener("click", () => {
+      if (total === 0) {
+        document.getElementById("result").textContent = "Még nem oldottál meg egyetlen feladatot sem!";
+        return;
+      }
+      let percent = Math.round((fullCorrect / total) * 100);
+      document.getElementById("result").textContent =
+        `Összesen: ${total} kérdés. Teljesen jó: ${fullCorrect}, Részben jó: ${partialCorrect}, Hibás: ${total - fullCorrect - partialCorrect}. Eredmény: ${percent}%`;
+    });
+
+    // indítás
+    newQuestion();
+  </script>
+
+<a href="index.html" class="home-btn">
+  <img src="https://img.icons8.com/emoji/48/000000/house-emoji.png" alt="Home" />
+  Főoldal
+</a>
+
+</body>
+</html>

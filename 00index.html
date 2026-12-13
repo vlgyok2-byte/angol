@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angol nyelv gyakorlása</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        color: #333;
+        overflow-x: hidden;
+    }
+
+    /* ANIMÁLT HÁTTÉR */
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: linear-gradient(270deg, #4a90e2, #6a1b9a, #ff4081);
+        background-size: 600% 600%;
+        animation: gradientMove 15s ease infinite;
+        z-index: -1;
+    }
+
+    @keyframes gradientMove {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    header {
+        text-align: center;
+        padding: 50px 20px 30px;
+        color: white;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+    }
+
+    header h1 {
+        font-size: 3em;
+        margin: 0;
+        font-weight: 600;
+    }
+
+    nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* 3 oszlop PC-n */
+        gap: 30px;
+        margin: 50px auto;
+        max-width: 1200px;
+        padding: 0 20px;
+    }
+
+    nav a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 20px;
+        border-radius: 15px;
+        text-decoration: none;
+        font-size: 1.2em;
+        font-weight: 500;
+        color: white;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        transition: transform 0.3s, box-shadow 0.3s, opacity 0.3s;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        text-align: center;
+    }
+
+    nav a i {
+        font-size: 1.4em;
+        flex-shrink: 0;
+    }
+
+    nav a:hover {
+        transform: translateY(-8px) scale(1.03);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+        opacity: 0.9;
+    }
+
+    /* Egyedi színek */
+    .szavak { background: #4affe2; }
+    .szavak2 { background: #26c6da; }
+    .mennyisegek { background: #43a047; }
+    .haromalak { background: #fb8c00; }
+    .nyelvvizsga { background: #8e24aa; }
+    .igeidok { background: #8e24ff; }
+    .igeidok2 { background: #ff24ff; }
+    .igeidok3 { background: #5555ff; }
+    .igeidok4 { background: #ff88ff; }
+    .mult { background: #aa0000; }
+    .mult1 { background: #cc0000; }
+    .mult2 { background: #ff0000; }
+    .jelen { background: #00aa00; }
+    .jelen1 { background: #00cc00; }
+    .jelen2 { background: #00ff00; }
+    .jovo { background: #0000aa; }
+    .jovo1 { background: #0000cc; }
+    .jovo2 { background: #0000ff; }
+    .f_t_t { background: #558855; }
+    .szotar { background: #4affe2; }
+    .mondatford { background: #ffa200; }
+
+    /* Új menüpontok színei */
+    .stories { background: #e91e63; }
+    .baby_english { background: #00acc1; }
+    .vonzatok { background: #5e35b1; }
+    .temakorok { background: #3949ab; }
+    .ellentetek { background: #00897b; }
+
+    footer {
+        text-align: center;
+        padding: 25px;
+        color: white;
+        font-size: 0.95em;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+
+    /* --- RESZPONZÍV BEÁLLÍTÁSOK --- */
+    @media (max-width: 992px) {
+        nav {
+            grid-template-columns: repeat(2, 1fr); /* tablet */
+            gap: 20px;
+        }
+
+        header h1 {
+            font-size: 2.2em;
+        }
+    }
+
+    @media (max-width: 600px) {
+        nav {
+            grid-template-columns: 1fr; /* mobil */
+            gap: 15px;
+        }
+
+        nav a {
+            font-size: 1.1em;
+            padding: 16px;
+        }
+
+        header {
+            padding: 30px 10px 15px;
+        }
+
+        header h1 {
+            font-size: 1.8em;
+        }
+
+        footer {
+            font-size: 0.85em;
+            padding: 20px 10px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Angol nyelv gyakorlása</h1>
+</header>
+
+<nav>
+    <a href="szavak.html" class="szavak"><i class="far fa-sticky-note"></i> Szavak gyakorlása (3-ból)</a>
+    <a href="2szavak.html" class="szavak2"><i class="fas fa-book"></i> Szavak gyakorlása (2-ből)</a>
+    <a href="mennyisegek.html" class="mennyisegek"><i class="fas fa-balance-scale"></i> Mennyiségek</a>
+    <a href="harom_alak.html" class="haromalak"><i class="fas fa-pencil-alt"></i> Igék három alakja</a>
+    <a href="angol_ellentetek_tananyag.html" class="ellentetek"><i class="fas fa-exchange-alt"></i> Angol ellentétek</a>
+    <a href="angol_vonzatok_teszt-v8.html" class="vonzatok"><i class="fas fa-link"></i> Angol vonzatok (Fixed Prepositions)</a>
+    <a href="igeidok_osszefoglalo.html" class="igeidok2"><i class="fas fa-folder-open"></i> Igeidők összefoglaló</a>
+    <a href="igeidok_osszefoglalo_teszt.html" class="igeidok"><i class="fas fa-bookmark"></i> Igeidők teszt</a>
+    <a href="00igeidok.html" class="igeidok3"><i class="far fa-sticky-note"></i> Angol igeidők összefoglaló</a>
+    <a href="00igeidok_osszefoglalo_teszt.html" class="igeidok4"><i class="fas fa-book"></i> Igeidők gyakorlása</a>
+    <a href="future_tenses_test.html" class="f_t_t"><i class="far fa-sticky-note"></i> Future Tenses Test</a>
+    <a href="multido.html" class="mult"><i class="far fa-sticky-note"></i> Múlt idő gyakorlása</a>
+    <a href="1.1_Past Simple_Past constinous.html" class="mult1"><i class="far fa-sticky-note"></i> Past Simple - Past Continuous</a>
+    <a href="1.2_Past Perfect_Past Perfect Continous.html" class="mult2"><i class="far fa-sticky-note"></i> Past Perfect - Past Perfect Continuous</a>
+    <a href="jelenido.html" class="jelen"><i class="far fa-sticky-note"></i> Jelen idő gyakorlása</a>
+    <a href="2.1_Present Simple_Present Continous.html" class="jelen1"><i class="far fa-sticky-note"></i> Present Simple - Present Continous</a>
+    <a href="2.2_Present Perfect_Present Perfect Continous.html" class="jelen2"><i class="far fa-sticky-note"></i> Present Perfect - Present Perfect Continous</a>
+    <a href="jovoido.html" class="jovo"><i class="far fa-sticky-note"></i> Jövő idő gyakorlása</a>
+    <a href="3.1_Future Simple-Future Continous.html" class="jovo1"><i class="far fa-sticky-note"></i> Future Simple-Future Continous</a>
+    <a href="3.2_Future Perfect-Future Perfect Continous.html" class="jovo2"><i class="far fa-sticky-note"></i> Future Perfect-Future Perfect Continous</a>
+    <a href="stories_index.html" class="stories"><i class="fas fa-book-open"></i> Stories</a>
+    <a href="Sunday English Practice_Baby English Daily With Mia.html" class="baby_english"><i class="fas fa-child"></i> Baby English Daily With Mia</a>
+    <a href="nyelvvizsga.html" class="nyelvvizsga"><i class="fas fa-graduation-cap"></i> Nyelvvizsga teszt</a>
+    <a href="3nyelvvizsga_temakorok.html" class="temakorok"><i class="fas fa-comments"></i> Nyelvvizsga témakörök</a>
+    <a href="szotar.html" class="szotar"><i class="fas fa-language"></i> Szavak gyakorlása</a>
+    <a href="forditasok_nyelvvizsga.html" class="mondatford"><i class="fas fa-pen-fancy"></i> Mondatok fordítása</a>
+</nav>
+
+<footer>
+    &copy; 2025 Angol nyelv gyakorlása (Készítette: Vég József)
+</footer>
+
+</body>
+</html>

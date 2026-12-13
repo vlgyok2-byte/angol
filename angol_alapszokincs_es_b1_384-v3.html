@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angol Alapszókincs (A1–A2) & Alapfokú Vizsga (B1) Szókincsfejlesztő</title>
+    <style>
+        :root {
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --primary: #1e3a8a;
+            --accent: #2563eb;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #d97706;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.55;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+            color: white;
+            padding: 28px 20px;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 20px rgba(30, 58, 138, 0.2);
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 1rem;
+            color: #e2e8f0;
+            max-width: 850px;
+            margin: 0 auto 16px auto;
+        }
+
+        /* Level Switcher Banner */
+        .level-switcher-box {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .lvl-btn {
+            padding: 12px 22px;
+            border-radius: 12px;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.12);
+            color: white;
+            font-weight: 800;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lvl-btn:hover {
+            background: rgba(255,255,255,0.22);
+        }
+
+        .lvl-btn.active-all {
+            background: #ffffff;
+            color: #1e3a8a;
+            border-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .lvl-btn.active-basic {
+            background: #10b981;
+            color: #ffffff;
+            border-color: #10b981;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+
+        .lvl-btn.active-b1 {
+            background: #3b82f6;
+            color: #ffffff;
+            border-color: #3b82f6;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .audio-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            background: rgba(255,255,255,0.12);
+            padding: 12px 20px;
+            border-radius: 12px;
+            max-width: 760px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .audio-controls label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .audio-controls select, .audio-controls input[type="range"] {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 10px;
+            background: white;
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 0.98rem;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .filter-card {
+            background: white;
+            padding: 18px 22px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            border-left: 6px solid #2563eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .select-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .select-group label {
+            font-weight: 800;
+            font-size: 0.92rem;
+            color: #1e3a8a;
+        }
+
+        .topic-dropdown, .search-input {
+            padding: 10px 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 10px;
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .topic-dropdown {
+            border-color: #3b82f6;
+            background: #eff6ff;
+            cursor: pointer;
+        }
+
+        .search-input:focus {
+            border-color: #2563eb;
+            background: white;
+        }
+
+        .btn-action {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.92rem;
+            transition: background 0.15s;
+        }
+
+        .btn-action:hover { background: #1d4ed8; }
+
+        .btn-stop {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.92rem;
+        }
+
+        .btn-stop:hover { background: #b91c1c; }
+
+        .count-banner {
+            background: #e0e7ff;
+            color: #1e3a8a;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+            display: inline-block;
+        }
+
+        /* Word Cards Grid */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 16px;
+        }
+
+        .vocab-card {
+            background: white;
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+            border-top: 5px solid #2563eb;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .vocab-card.level-basic {
+            border-top-color: #10b981;
+        }
+
+        .vocab-card.speaking {
+            box-shadow: 0 0 0 3px #2563eb, 0 8px 20px rgba(37,99,235,0.2);
+            transform: scale(1.01);
+        }
+
+        .vc-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .badges-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .vc-level-badge {
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .badge-basic {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-b1 {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .vc-topic-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            color: #334155;
+            display: inline-block;
+        }
+
+        .vc-en {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .vc-hu {
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: #16a34a;
+            margin-bottom: 10px;
+        }
+
+        .vc-ex-box {
+            background: #f8fafc;
+            border-left: 3px solid #94a3b8;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vc-ex-en {
+            font-weight: 600;
+            color: #1e293b;
+            display: block;
+        }
+
+        .vc-ex-hu {
+            color: #64748b;
+            font-style: italic;
+            display: block;
+            font-size: 0.83rem;
+        }
+
+        .speak-btn {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.15s;
+        }
+
+        .speak-btn:hover {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+            transform: scale(1.08);
+        }
+
+        /* Flashcard Tab */
+        .flashcard-wrapper {
+            max-width: 640px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .fc-box {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 28px 36px 28px;
+            min-height: 300px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border-top: 8px solid #2563eb;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s;
+            margin-bottom: 18px;
+        }
+
+        .fc-box:hover {
+            transform: translateY(-2px);
+        }
+
+        .fc-counter {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+
+        .fc-topic {
+            position: absolute;
+            top: 16px;
+            left: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            background: #dbeafe;
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+
+        .fc-main-word {
+            font-size: 1.95rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .fc-sub-text {
+            font-size: 1.15rem;
+            color: #16a34a;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .fc-example {
+            background: #f8fafc;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            color: #334155;
+            max-width: 92%;
+        }
+
+        .fc-hint {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-top: 16px;
+        }
+
+        .fc-controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Quiz Tab */
+        .quiz-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .quiz-controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 18px;
+        }
+
+        .score-pill {
+            background: #1e3a8a;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .quiz-item {
+            padding: 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            background: #ffffff;
+        }
+
+        .quiz-q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .quiz-prompt {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #0f172a;
+        }
+
+        .quiz-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .quiz-opt {
+            padding: 10px 18px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .quiz-opt:hover { border-color: #2563eb; background: #eff6ff; }
+        .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+        .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #b91c1c; }
+
+        .quiz-feedback {
+            margin-top: 10px;
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+
+        .next-batch-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 2px solid #3b82f6;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn-more {
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            cursor: pointer;
+            margin: 4px;
+        }
+
+        .btn-more:hover { background: #15803d; }
+
+        .btn-shuffle {
+            background: #7c3aed;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-shuffle:hover { background: #6d28d9; }
+
+        .stop-summary-box {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin: 14px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #fde68a;
+        }
+
+        .stat-val {
+            font-size: 1.4rem;
+            font-weight: 800;
+            display: block;
+        }
+
+
+        .quiz-type-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .quiz-text-input {
+            padding: 10px 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border: 2px solid #94a3b8;
+            border-radius: 8px;
+            outline: none;
+            min-width: 240px;
+            flex: 1;
+            max-width: 380px;
+            transition: all 0.2s;
+        }
+
+        .quiz-text-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .quiz-text-input.input-correct {
+            background: #dcfce7;
+            border-color: #16a34a;
+            color: #15803d;
+        }
+
+        .quiz-text-input.input-wrong {
+            background: #fee2e2;
+            border-color: #dc2626;
+            color: #b91c1c;
+        }
+
+        .cloze-sentence-box {
+            background: #f1f5f9;
+            border-left: 4px solid #2563eb;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 10px 0 12px 0;
+            font-size: 1.02rem;
+            color: #1e293b;
+        }
+
+        .cloze-blank {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            font-weight: 800;
+            padding: 1px 10px;
+            border-radius: 6px;
+            border-bottom: 2px dashed #2563eb;
+        }
+
+        /* Tips Tab */
+        .guide-card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .guide-card h2 {
+            color: #1e3a8a;
+            margin-bottom: 12px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .tip-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 14px;
+            border-radius: 10px;
+        }
+
+        .tip-item strong {
+            color: #2563eb;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🇬🇧 Angol Alapszókincs (A1–A2) & Alapfokú Vizsga (B1) Gyakorló</h1>
+        <p>Válassz szintet: gyakorold külön a mindennapi <strong>Alapszókincset (A1–A2)</strong>, a <strong>Vizsgaszókincset (B1)</strong>, vagy mindkettőt együtt (<strong>380+ kifejezés</strong>)!</p>
+        
+        <div class="level-switcher-box">
+            <button class="lvl-btn active-all" id="lvlBtnAll" onclick="onLevelChange('all')">🌐 Teljes szókincs (A1–B1, 384 db)</button>
+            <button class="lvl-btn" id="lvlBtnBasic" onclick="onLevelChange('basic')">🌱 Csak Alapszókincs (A1–A2, 140 db)</button>
+            <button class="lvl-btn" id="lvlBtnB1" onclick="onLevelChange('b1')">🎓 Csak Alapfokú Vizsgaszókincs (B1, 244 db)</button>
+        </div>
+
+        <div class="audio-controls">
+            <label for="voiceSelect">🗣️ Hangszín:</label>
+            <select id="voiceSelect"></select>
+            <label for="rateRange">⚡ Sebesség: <span id="rateVal">0.9x</span></label>
+            <input type="range" id="rateRange" min="0.6" max="1.3" step="0.1" value="0.9">
+        </div>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('vocab', this)">📚 1. Tematikus Szótár (Hangos)</button>
+        <button class="tab-btn" onclick="switchTab('flashcards', this)">🃏 2. Lapozható Szókártyák</button>
+        <button class="tab-btn" onclick="switchTab('quiz', this)">✍️ 3. Szókincs Teszt (5-ösével)</button>
+        <button class="tab-btn" onclick="switchTab('tips', this)">💡 4. Vizsgatippek & Kötőszavak</button>
+    </div>
+
+    <!-- TAB 1: VOCABULARY LIST -->
+    <div id="vocab" class="section active">
+        <div class="filter-card">
+            <div class="select-group" style="max-width: 240px;">
+                <label for="levelSelect">📊 Szint választása:</label>
+                <select id="levelSelect" class="topic-dropdown" onchange="onLevelChange(this.value)">
+                    <option value="all" selected>🌐 Minden szint (A1–B1)</option>
+                    <option value="basic">🌱 Alapszókincs (A1–A2)</option>
+                    <option value="b1">🎓 Vizsgaszókincs (B1)</option>
+                </select>
+            </div>
+            <div class="select-group">
+                <label for="topicSelect">🎯 Témakör kiválasztása:</label>
+                <select id="topicSelect" class="topic-dropdown" onchange="onTopicChange(this.value)">
+                    <option value="all" selected>🌐 Összes témakör megjelenítése</option>
+                    <option value="everyday">0. Mindennapi alapigék, melléknevek és idő (Alapszókincs)</option>
+                    <option value="family">1. Család, kapcsolatok és személyleírás</option>
+                    <option value="home">2. Lakóhely, otthon és házimunka</option>
+                    <option value="work">3. Munka, foglalkozások és tanulás</option>
+                    <option value="health">4. Egészség, életmód és étkezés</option>
+                    <option value="travel">5. Utazás, közlekedés és nyaralás</option>
+                    <option value="shopping">6. Vásárlás, pénzügyek és szolgáltatások</option>
+                    <option value="environment">7. Környezetvédelem és időjárás</option>
+                    <option value="freetime">8. Szabadidő, kultúra és média</option>
+                    <option value="tech">9. Technológia, internet és kommunikáció</option>
+                    <option value="crime">10. Közbiztonság, bűnözés és társadalom</option>
+                    <option value="feelings">11. Érzelmek, jellemvonások és vélemény</option>
+                    <option value="situations">12. Szóbeli vizsgafordulatok és levélírás</option>
+                </select>
+            </div>
+            <div class="select-group" style="max-width: 260px;">
+                <label for="searchInput">🔍 Keresés:</label>
+                <input type="text" id="searchInput" class="search-input" placeholder="Pl.: buy, luggage, számla..." oninput="renderVocab()">
+            </div>
+            <div style="display:flex; gap:8px; align-self:flex-end;">
+                <button class="btn-action" onclick="playAllVisible()">▶️ Lista felolvasása</button>
+                <button class="btn-stop" onclick="stopSpeech()">⏹️ Stop</button>
+            </div>
+        </div>
+
+        <div class="count-banner" id="visibleCountBanner">Megjelenítve: 384 kifejezés</div>
+        <div class="vocab-grid" id="vocabGrid"></div>
+    </div>
+
+    <!-- TAB 2: FLASHCARDS -->
+    <div id="flashcards" class="section">
+        <div class="filter-card">
+            <div class="select-group" style="max-width: 230px;">
+                <label for="fcLevelSelect">📊 Szint választása:</label>
+                <select id="fcLevelSelect" class="topic-dropdown" onchange="onLevelChange(this.value)">
+                    <option value="all" selected>🌐 Minden szint (A1–B1)</option>
+                    <option value="basic">🌱 Alapszókincs (A1–A2)</option>
+                    <option value="b1">🎓 Vizsgaszókincs (B1)</option>
+                </select>
+            </div>
+            <div class="select-group">
+                <label for="fcTopicSelect">🎯 Témakör kiválasztása:</label>
+                <select id="fcTopicSelect" class="topic-dropdown" onchange="onTopicChange(this.value)">
+                    <option value="all" selected>🌐 Összes témakör (Vegyes pakli)</option>
+                    <option value="everyday">0. Mindennapi alapigék, melléknevek és idő (Alapszókincs)</option>
+                    <option value="family">1. Család, kapcsolatok és személyleírás</option>
+                    <option value="home">2. Lakóhely, otthon és házimunka</option>
+                    <option value="work">3. Munka, foglalkozások és tanulás</option>
+                    <option value="health">4. Egészség, életmód és étkezés</option>
+                    <option value="travel">5. Utazás, közlekedés és nyaralás</option>
+                    <option value="shopping">6. Vásárlás, pénzügyek és szolgáltatások</option>
+                    <option value="environment">7. Környezetvédelem és időjárás</option>
+                    <option value="freetime">8. Szabadidő, kultúra és média</option>
+                    <option value="tech">9. Technológia, internet és kommunikáció</option>
+                    <option value="crime">10. Közbiztonság, bűnözés és társadalom</option>
+                    <option value="feelings">11. Érzelmek, jellemvonások és vélemény</option>
+                    <option value="situations">12. Szóbeli vizsgafordulatok és levélírás</option>
+                </select>
+            </div>
+            <div class="select-group" style="max-width: 230px;">
+                <label for="fcDirection">🔄 Kártya iránya:</label>
+                <select id="fcDirection" class="topic-dropdown" onchange="resetFlashcards()">
+                    <option value="en-hu" selected>🇬🇧 Angol → 🇭🇺 Magyar</option>
+                    <option value="hu-en">🇭🇺 Magyar → 🇬🇧 Angol</option>
+                </select>
+            </div>
+            <div style="align-self:flex-end;">
+                <button class="btn-shuffle" onclick="shuffleFlashcards()">🔀 Pakli keverése</button>
+            </div>
+        </div>
+
+        <div class="flashcard-wrapper">
+            <div class="fc-box" id="fcBox" onclick="flipFlashcard()">
+                <span class="fc-topic" id="fcTopicBadge">Témakör</span>
+                <span class="fc-counter" id="fcCounter">1 / 384</span>
+                <div class="fc-main-word" id="fcFrontText">Word</div>
+                <div class="fc-sub-text" id="fcBackText" style="display:none;">Jelentés</div>
+                <div class="fc-example" id="fcExampleBox" style="display:none;"></div>
+                <div class="fc-hint" id="fcHint">👆 Kattints a kártyára a megfordításhoz!</div>
+            </div>
+
+            <div class="fc-controls">
+                <button class="btn-action" style="background:#475569;" onclick="prevFlashcard()">⬅️ Előző</button>
+                <button class="btn-action" onclick="speakCurrentFlashcard()">🔊 Kiejtés meghallgatása</button>
+                <button class="btn-action" style="background:#16a34a;" onclick="nextFlashcard()">Következő ➡️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: QUIZ -->
+    <div id="quiz" class="section">
+        <div class="quiz-card">
+            <div class="filter-card" style="margin-bottom: 14px; border-left-color: #16a34a;">
+                <div class="select-group" style="max-width: 230px;">
+                    <label for="quizLevelSelect">📊 Szint választása:</label>
+                    <select id="quizLevelSelect" class="topic-dropdown" onchange="onLevelChange(this.value)">
+                        <option value="all" selected>🌐 Minden szint (A1–B1)</option>
+                        <option value="basic">🌱 Alapszókincs (A1–A2)</option>
+                        <option value="b1">🎓 Vizsgaszókincs (B1)</option>
+                    </select>
+                </div>
+                <div class="select-group">
+                    <label for="quizTopicSelect">🎯 Témakör kiválasztása:</label>
+                    <select id="quizTopicSelect" class="topic-dropdown" onchange="onTopicChange(this.value)">
+                        <option value="all" selected>🌐 Összes témakör (Vegyes teszt)</option>
+                        <option value="everyday">0. Mindennapi alapigék, melléknevek és idő (Alapszókincs)</option>
+                        <option value="family">1. Család, kapcsolatok és személyleírás</option>
+                        <option value="home">2. Lakóhely, otthon és házimunka</option>
+                        <option value="work">3. Munka, foglalkozások és tanulás</option>
+                        <option value="health">4. Egészség, életmód és étkezés</option>
+                        <option value="travel">5. Utazás, közlekedés és nyaralás</option>
+                        <option value="shopping">6. Vásárlás, pénzügyek és szolgáltatások</option>
+                        <option value="environment">7. Környezetvédelem és időjárás</option>
+                        <option value="freetime">8. Szabadidő, kultúra és média</option>
+                        <option value="tech">9. Technológia, internet és kommunikáció</option>
+                        <option value="crime">10. Közbiztonság, bűnözés és társadalom</option>
+                        <option value="feelings">11. Érzelmek, jellemvonások és vélemény</option>
+                        <option value="situations">12. Szóbeli vizsgafordulatok és levélírás</option>
+                    </select>
+                </div>
+                <div class="select-group" style="max-width: 240px;">
+                    <label for="quizMode">📝 Kikérdezés módja:</label>
+                    <select id="quizMode" class="topic-dropdown" onchange="resetQuiz()">
+                        <option value="type-en" selected>✍️ Beírás: Magyar jelentés + Példamondat → Angol kulcsszó</option>
+                        <option value="type-cloze">✍️ Beírás: Hiányos példamondat kiegészítése (Angol)</option>
+                        <option value="type-hu">✍️ Beírás: Angol szó → Magyar jelentés</option>
+                        <option value="en-to-hu">🔘 Feleletválasztós: Angol szó → Magyar jelentés</option>
+                        <option value="hu-to-en">🔘 Feleletválasztós: Magyar jelentés → Angol szó</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="quiz-controls-bar">
+                <div class="score-pill" id="scoreDisplay">Eredmény: 0 / 0 (0%)</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="btn-shuffle" onclick="resetQuiz()">🔀 Újrakeverés</button>
+                    <button class="btn-stop" onclick="showStopSummary()">⏹️ STOP – Eredmény összesítése</button>
+                </div>
+            </div>
+
+            <div id="stopSummaryArea"></div>
+            <div id="quizContainer"></div>
+            <div id="quizPromptArea"></div>
+        </div>
+    </div>
+
+    <!-- TAB 4: EXAM TIPS -->
+    <div id="tips" class="section">
+        <div class="guide-card">
+            <h2>💡 B1 Nyelvvizsga Szókincs-stratégia</h2>
+            <p>A szóbeli vizsgán és a levélírásnál sokat számít, ha változatosan fejezed ki magad és logikusan kapcsolod össze a mondataidat.</p>
+            <div class="tips-grid">
+                <div class="tip-item">
+                    <strong>1. Kerüld a "good" túlhasználatát!</strong>
+                    Helyette használd a szövegkörnyezethez illő szavakat:<br>
+                    • <em>useful</em> (hasznos)<br>
+                    • <em>enjoyable</em> (élvezetes)<br>
+                    • <em>convenient</em> (kényelmes, praktikus)<br>
+                    • <em>delicious</em> (finom)
+                </div>
+                <div class="tip-item">
+                    <strong>2. Kerüld a "bad" túlhasználatát!</strong>
+                    Helyette mondd ezeket:<br>
+                    • <em>terrible / awful</em> (szörnyű)<br>
+                    • <em>harmful</em> (káros – pl. környezetre, egészségre)<br>
+                    • <em>disappointing</em> (kiábrándító)<br>
+                    • <em>inconvenient</em> (kényelmetlen, alkalmatlan)
+                </div>
+                <div class="tip-item">
+                    <strong>3. Véleménynyilvánítás (Szóbeli & Esszé)</strong>
+                    • <em>In my opinion...</em> (Véleményem szerint...)<br>
+                    • <em>From my point of view...</em> (Az én nézőpontomból...)<br>
+                    • <em>I strongly believe that...</em> (Erősen hiszem, hogy...)
+                </div>
+                <div class="tip-item">
+                    <strong>4. Érvek ütköztetése és összekötése</strong>
+                    • <em>On the one hand... on the other hand...</em> (Egyrészt... másrészt...)<br>
+                    • <em>However, ...</em> (Azonban...)<br>
+                    • <em>Therefore, ...</em> (Ezért...)<br>
+                    • <em>For instance / For example...</em> (Például...)
+                </div>
+                <div class="tip-item">
+                    <strong>5. Vigyázz a megszámlálhatatlan főnevekre!</strong>
+                    Angolul nincs többes számuk (nincs <em>-s</em> a végén!):<br>
+                    • <em>furniture</em> (bútorok)<br>
+                    • <em>luggage</em> (poggyászok)<br>
+                    • <em>accommodation</em> (szállás)<br>
+                    • <em>advice / information</em> (tanács / információ)
+                </div>
+                <div class="tip-item">
+                    <strong>6. Gyakori elöljárószavas szerkezetek</strong>
+                    • <em>be keen on / fond of</em> (rajong valamiért)<br>
+                    • <em>be allergic to</em> (allergiás valamire)<br>
+                    • <em>apply for a job</em> (állásra jelentkezni)<br>
+                    • <em>be in charge of</em> (felelős valamiért)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const vocabData = [
+        // ==========================================
+        // ALAPSZÓKINCS (A1-A2) - 140 szó/kifejezés
+        // ==========================================
+        
+        // 0. MINDENNAPI ALAPIGÉK, MELLÉKNEVEK ÉS IDŐ (basic - 36)
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "always / usually / often", hu: "mindig / általában / gyakran", exEn: "I usually wake up at seven o'clock.", exHu: "Általában hét órakor ébredek." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "sometimes / rarely / never", hu: "néha / ritkán / soha", exEn: "She rarely drinks coffee in the evening.", exHu: "Este ritkán iszik kávét." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "yesterday / today / tomorrow", hu: "tegnap / ma / holnap", exEn: "Yesterday it rained, but today is sunny.", exHu: "Tegnap esett, de ma napos az idő." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "early / late", hu: "korán / későn", exEn: "We arrived early for the meeting.", exHu: "Korán érkeztünk a megbeszélésre." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "busy / free", hu: "elfoglalt / szabad", exEn: "Are you free this Saturday afternoon?", exHu: "Szabad vagy ezen a szombat délutánon?" },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "easy / difficult", hu: "könnyű / nehéz (feladat)", exEn: "The first exercise was very easy.", exHu: "Az első feladat nagyon könnyű volt." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "heavy / light", hu: "nehéz (súlyú) / könnyű (súlyú)", exEn: "This suitcase is too heavy for me to carry.", exHu: "Ez a bőrönd túl nehéz ahhoz, hogy cipeljem." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "fast / slow", hu: "gyors / lassú", exEn: "The high-speed train is very fast.", exHu: "A gyorsvonat nagyon gyors." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "clean / dirty", hu: "tiszta / piszkos", exEn: "Please wash your dirty hands before eating.", exHu: "Kérlek, mosd meg a piszkos kezed evés előtt." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "empty / full", hu: "üres / tele", exEn: "The glass is empty; would you like some more water?", exHu: "Üres a pohár; kérsz még egy kis vizet?" },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "open / closed", hu: "nyitva / zárva", exEn: "The supermarket is open until 10 PM.", exHu: "A szupermarket este 10-ig van nyitva." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "safe / dangerous", hu: "biztonságos / veszélyes", exEn: "Swimming in this river can be dangerous.", exHu: "Ebben a folyóban úszni veszélyes lehet." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "loud / quiet", hu: "hangos / halk, csendes", exEn: "Please be quiet; the baby is sleeping.", exHu: "Kérlek, maradj csendben; a baba alszik." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "important", hu: "fontos", exEn: "Learning English is very important nowadays.", exHu: "Manapság nagyon fontos az angoltanulás." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "possible / impossible", hu: "lehetséges / lehetetlen", exEn: "Is it possible to pay by card here?", exHu: "Lehetséges itt kártyával fizetni?" },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "understand / explain", hu: "megérteni / elmagyarázni", exEn: "Could you explain this grammar rule again?", exHu: "El tudnád magyarázni ezt a nyelvtani szabályt még egyszer?" },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "remember / forget", hu: "emlékezni / elfelejteni", exEn: "Don't forget to lock the front door!", exHu: "Ne felejtsd el bezárni a bejárati ajtót!" },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "choose / decide", hu: "választani / dönteni", exEn: "We haven't decided where to go on holiday yet.", exHu: "Még nem döntöttük el, hova menjünk nyaralni." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "wait (for)", hu: "várni (valakire/valamire)", exEn: "I am waiting for the bus at the station.", exHu: "A buszra várok az állomáson." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "arrive / leave", hu: "megérkezni / elindulni, elhagyni", exEn: "What time does the next train leave?", exHu: "Hánykor indul a következő vonat?" },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "begin / finish", hu: "elkezdődni / befejeződni", exEn: "The film begins at eight o'clock.", exHu: "A film nyolc órakor kezdődik." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "bring / take", hu: "hozni / vinni", exEn: "Don't forget to take an umbrella with you.", exHu: "Ne felejts el esernyőt vinni magaddal." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "find / lose", hu: "megtalálni / elveszíteni", exEn: "I lost my keys, and I can't find them anywhere.", exHu: "Elvesztettem a kulcsaimat, és sehol sem találom őket." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "help / need", hu: "segíteni / szüksége van valamire", exEn: "Do you need any help with those heavy bags?", exHu: "Szükséged van segítségre azokkal a nehéz táskákkal?" },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "agree / disagree", hu: "egyetérteni / nem egyetérteni", exEn: "I agree with you completely.", exHu: "Teljesen egyetértek veled." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "happen", hu: "történni", exEn: "What happened to your arm?", exHu: "Mi történt a karoddal?" },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "change", hu: "megváltoztatni / átszállni", exEn: "We have to change trains at the main station.", exHu: "Át kell szállnunk a főpályaudvaron." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "prepare", hu: "előkészíteni, felkészülni", exEn: "She is preparing dinner in the kitchen.", exHu: "Vacsorát készít a konyhában." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "different / the same", hu: "különböző, más / ugyanaz", exEn: "Our jackets are the same colour.", exHu: "A kabátjaink ugyanolyan színűek." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "together / alone", hu: "együtt / egyedül", exEn: "We always have dinner together as a family.", exHu: "Mindig együtt vacsorázunk, mint egy család." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "enough", hu: "elég, elegendő", exEn: "Do we have enough milk for breakfast?", exHu: "Van elég tejünk a reggelihez?" },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "almost / nearly", hu: "majdnem, szinte", exEn: "Hurry up! It's almost midnight.", exHu: "Siess! Majdnem éjfél van." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "during / until", hu: "alatt (időben) / valameddig", exEn: "Please turn off your mobile phones during the lesson.", exHu: "Kérlek, kapcsoljátok ki a mobiltelefonokat az óra alatt." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "because / so", hu: "mert / ezért, tehát", exEn: "I stayed at home because I was tired.", exHu: "Otthon maradtam, mert fáradt voltam." },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "something / anything / nothing", hu: "valami / bármi / semmi", exEn: "Would you like something to drink?", exHu: "Szeretnél valamit inni?" },
+        { level: "basic", topic: "everyday", topicName: "0. Mindennapi alapok", en: "everywhere / somewhere / nowhere", hu: "mindenhol / valahol / sehol", exEn: "Let's go somewhere quiet to talk.", exHu: "Menjünk valami csendes helyre beszélgetni." },
+
+        // ALAPSZÓKINCS: CSALÁD & EMBERSÉG (basic - 14)
+        { level: "basic", topic: "family", topicName: "1. Család & Kapcsolatok", en: "parents / grandparents", hu: "szülők / nagyszülők", exEn: "My grandparents live in the countryside.", exHu: "A nagyszüleim vidéken élnek." },
+        { level: "basic", topic: "family", topicName: "1. Család & Kapcsolatok", en: "husband / wife", hu: "férj / feleség", exEn: "Her husband works as an engineer.", exHu: "A férje mérnökként dolgozik." },
+        { level: "basic", topic: "family", topicName: "1. Család & Kapcsolatok", en: "son / daughter", hu: "fia (valakinek) / lánya (valakinek)", exEn: "They have one son and two daughters.", exHu: "Egy fiuk és két lányuk van." },
+        { level: "basic", topic: "family", topicName: "1. Család & Kapcsolatok", en: "aunt / uncle / cousin", hu: "nagynéni / nagybácsi / unokatestvér", exEn: "My cousin is visiting us this weekend.", exHu: "Az unokatestvérem meglátogat minket ezen a hétvégén." },
+        { level: "basic", topic: "family", topicName: "1. Család & Kapcsolatok", en: "neighbour", hu: "szomszéd", exEn: "Our next-door neighbour has a friendly dog.", exHu: "A közvetlen szomszédunknak barátságos kutyája van." },
+        { level: "basic", topic: "family", topicName: "1. Család & Kapcsolatok", en: "friendly / polite", hu: "barátságos / udvarias", exEn: "The shop assistant was very polite and helpful.", exHu: "Az eladó nagyon udvarias és segítőkész volt." },
+        { level: "basic", topic: "family", topicName: "1. Család & Kapcsolatok", en: "funny / clever", hu: "vicces / okos", exEn: "He tells very funny jokes.", exHu: "Nagyon vicces vicceket mesél." },
+        { level: "basic", topic: "family", topicName: "1. Család & Kapcsolatok", en: "lazy / hard-working", hu: "lusta / szorgalmas", exEn: "She is a hard-working student.", exHu: "Ő egy szorgalmas diák." },
+        { level: "basic", topic: "family", topicName: "1. Család & Kapcsolatok", en: "tall / short / slim", hu: "magas / alacsony / vékony", exEn: "My brother is very tall and slim.", exHu: "A bátyám nagyon magas és vékony." },
+        { level: "basic", topic: "family", topicName: "1. Család & Kapcsolatok", en: "beard / moustache / glasses", hu: "szakáll / bajusz / szemüveg", exEn: "My father wears glasses and has a short beard.", exHu: "Az apám szemüveget visel és rövid szakálla van." },
+        { level: "basic", topic: "family", topicName: "1. Család & Kapcsolatok", en: "married", hu: "házas", exEn: "How long have you been married?", exHu: "Mióta vagytok házasok?" },
+        { level: "basic", topic: "family", topicName: "1. Család & Kapcsolatok", en: "birthday / wedding", hu: "születésnap / esküvő", exEn: "We bought a nice present for her birthday.", exHu: "Vettünk egy szép ajándékot a születésnapjára." },
+        { level: "basic", topic: "family", topicName: "1. Család & Kapcsolatok", en: "meet / invite", hu: "találkozni / meghívni", exEn: "Let's meet in front of the cinema at six.", exHu: "Találkozzunk a mozi előtt hatkor." },
+        { level: "basic", topic: "family", topicName: "1. Család & Kapcsolatok", en: "smile / laugh / cry", hu: "mosolyogni / nevetni / sírni", exEn: "We laughed a lot during the comedy.", exHu: "Sokat nevettünk a vígjáték alatt." },
+
+        // ALAPSZÓKINCS: OTTHON & LAKÓHELY (basic - 15)
+        { level: "basic", topic: "home", topicName: "2. Lakóhely & Otthon", en: "kitchen / bathroom / bedroom", hu: "konyha / fürdőszoba / hálószoba", exEn: "Our flat has two bedrooms and a large kitchen.", exHu: "A lakásunkban két hálószoba és egy nagy konyha van." },
+        { level: "basic", topic: "home", topicName: "2. Lakóhely & Otthon", en: "living room / hall", hu: "nappali / előszoba", exEn: "We watch TV together in the living room.", exHu: "Együtt nézünk tévét a nappaliban." },
+        { level: "basic", topic: "home", topicName: "2. Lakóhely & Otthon", en: "garden / garage", hu: "kert / garázs", exEn: "There are many colourful flowers in the garden.", exHu: "Sok színes virág van a kertben." },
+        { level: "basic", topic: "home", topicName: "2. Lakóhely & Otthon", en: "stairs / lift (elevator)", hu: "lépcső / lift", exEn: "Let's take the stairs instead of the lift.", exHu: "Menjünk lépcsőn a lift helyett." },
+        { level: "basic", topic: "home", topicName: "2. Lakóhely & Otthon", en: "fridge / cooker / oven", hu: "hűtőszekrény / tűzhely / sütő", exEn: "Put the milk back into the fridge, please.", exHu: "Tedd vissza a tejet a hűtőbe, kérlek." },
+        { level: "basic", topic: "home", topicName: "2. Lakóhely & Otthon", en: "armchair / sofa", hu: "fotel / kanapé", exEn: "Grandpa likes reading in his comfortable armchair.", exHu: "Nagypapa szeret a kényelmes foteljében olvasni." },
+        { level: "basic", topic: "home", topicName: "2. Lakóhely & Otthon", en: "wardrobe / bookshelf", hu: "ruháiszekrény / könyvespolc", exEn: "Hang your coat in the wardrobe.", exHu: "Akaszd be a kabátodat a ruhásszekrénybe." },
+        { level: "basic", topic: "home", topicName: "2. Lakóhely & Otthon", en: "carpet / curtain", hu: "szőnyeg / függöny", exEn: "Close the curtains, it's getting dark.", exHu: "Húzd be a függönyöket, sötétedik." },
+        { level: "basic", topic: "home", topicName: "2. Lakóhely & Otthon", en: "mirror / lamp", hu: "tükör / lámpa", exEn: "There is a big mirror in the bathroom.", exHu: "Van egy nagy tükör a fürdőszobában." },
+        { level: "basic", topic: "home", topicName: "2. Lakóhely & Otthon", en: "pillow / blanket", hu: "párna / takaró", exEn: "It's cold tonight, so I need an extra blanket.", exHu: "Hideg van ma éjjel, úgyhogy kell egy plusz takaró." },
+        { level: "basic", topic: "home", topicName: "2. Lakóhely & Otthon", en: "village / town / capital city", hu: "falu / kisváros / főváros", exEn: "Budapest is the capital city of Hungary.", exHu: "Budapest Magyarország fővárosa." },
+        { level: "basic", topic: "home", topicName: "2. Lakóhely & Otthon", en: "city centre", hu: "városközpont, belváros", exEn: "It takes ten minutes to walk to the city centre.", exHu: "Tíz perc séta a városközpont." },
+        { level: "basic", topic: "home", topicName: "2. Lakóhely & Otthon", en: "rent a flat", hu: "lakást bérelni", exEn: "Many university students rent a flat together.", exHu: "Sok egyetemista együtt bérel lakást." },
+        { level: "basic", topic: "home", topicName: "2. Lakóhely & Otthon", en: "clean the house", hu: "kitakarítani a házat", exEn: "We always clean the house on Saturday morning.", exHu: "Szombat reggel mindig kitakarítjuk a házat." },
+        { level: "basic", topic: "home", topicName: "2. Lakóhely & Otthon", en: "key / lock", hu: "kulcs / zár, bezárni", exEn: "Where did I put my house keys?", exHu: "Hová tettem a lakáskulcsaimat?" },
+
+        // ALAPSZÓKINCS: MUNKA & ISKOLA (basic - 15)
+        { level: "basic", topic: "work", topicName: "3. Munka & Tanulás", en: "primary / secondary school", hu: "általános iskola / középiskola", exEn: "My younger brother goes to primary school.", exHu: "Az öcsém általános iskolába jár." },
+        { level: "basic", topic: "work", topicName: "3. Munka & Tanulás", en: "university / college", hu: "egyetem / főiskola", exEn: "She wants to study medicine at university.", exHu: "Orvostudományt szeretne tanulni az egyetemen." },
+        { level: "basic", topic: "work", topicName: "3. Munka & Tanulás", en: "classroom / blackboard", hu: "tanterem / tábla", exEn: "The teacher wrote the new words on the blackboard.", exHu: "A tanár felírta az új szavakat a táblára." },
+        { level: "basic", topic: "work", topicName: "3. Munka & Tanulás", en: "homework / exercise", hu: "házi feladat / gyakorlat", exEn: "Have you done your English homework yet?", exHu: "Megcsináltad már az angol házi feladatodat?" },
+        { level: "basic", topic: "work", topicName: "3. Munka & Tanulás", en: "dictionary / notebook", hu: "szótár / füzet", exEn: "Look up the unknown words in a dictionary.", exHu: "Keresd ki az ismeretlen szavakat a szótárban." },
+        { level: "basic", topic: "work", topicName: "3. Munka & Tanulás", en: "foreign language", hu: "idegen nyelv", exEn: "How many foreign languages do you speak?", exHu: "Hány idegen nyelvet beszélsz?" },
+        { level: "basic", topic: "work", topicName: "3. Munka & Tanulás", en: "mark / grade", hu: "osztályzat, jegy", exEn: "I got a good mark in my history test.", exHu: "Jó jegyet kaptam a történelem dolgozatomra." },
+        { level: "basic", topic: "work", topicName: "3. Munka & Tanulás", en: "office / factory", hu: "iroda / gyár", exEn: "My mother works in a big office downtown.", exHu: "Édesanyám egy nagy belvárosi irodában dolgozik." },
+        { level: "basic", topic: "work", topicName: "3. Munka & Tanulás", en: "boss / manager", hu: "főnök / vezető", exEn: "Our manager is very fair and supportive.", exHu: "A vezetőnk nagyon igazságos és támogató." },
+        { level: "basic", topic: "work", topicName: "3. Munka & Tanulás", en: "meeting", hu: "megbeszélés, értekezlet", exEn: "I have an important meeting at 10 o'clock.", exHu: "10 órakor fontos megbeszélésem van." },
+        { level: "basic", topic: "work", topicName: "3. Munka & Tanulás", en: "earn money", hu: "pénzt keresni (munkával)", exEn: "He works in a restaurant to earn some money.", exHu: "Egy étteremben dolgozik, hogy keressen egy kis pénzt." },
+        { level: "basic", topic: "work", topicName: "3. Munka & Tanulás", en: "shop assistant / waiter", hu: "bolti eladó / pincér", exEn: "The waiter brought our drinks quickly.", exHu: "A pincér gyorsan kihozta az italainkat." },
+        { level: "basic", topic: "work", topicName: "3. Munka & Tanulás", en: "nurse / dentist / vet", hu: "ápolónő / fogorvos / állatorvos", exEn: "I have to go to the dentist tomorrow.", exHu: "Holnap fogorvoshoz kell mennem." },
+        { level: "basic", topic: "work", topicName: "3. Munka & Tanulás", en: "lawyer / accountant", hu: "ügyvéd / könyvelő", exEn: "My sister is studying to become a lawyer.", exHu: "A nővérem ügyvédnek tanul." },
+        { level: "basic", topic: "work", topicName: "3. Munka & Tanulás", en: "term / break", hu: "tanítási félév / szünet", exEn: "Students talk and eat snacks during the break.", exHu: "A diákok beszélgetnek és nassolnak a szünetben." },
+
+        // ALAPSZÓKINCS: EGÉSZSÉG & ÉTEL (basic - 18)
+        { level: "basic", topic: "health", topicName: "4. Egészség & Étkezés", en: "breakfast / lunch / dinner", hu: "reggeli / ebéd / vacsora", exEn: "What do you usually have for breakfast?", exHu: "Mit szoktál reggelizni?" },
+        { level: "basic", topic: "health", topicName: "4. Egészség & Étkezés", en: "hungry / thirsty", hu: "éhes / szomjas", exEn: "I'm really thirsty; can I have a glass of water?", exHu: "Nagyon szomjas vagyok; kaphatok egy pohár vizet?" },
+        { level: "basic", topic: "health", topicName: "4. Egészség & Étkezés", en: "vegetables / fruit", hu: "zöldségek / gyümölcs", exEn: "You should eat fresh fruit and vegetables every day.", exHu: "Minden nap friss gyümölcsöt és zöldséget kellene enned." },
+        { level: "basic", topic: "health", topicName: "4. Egészség & Étkezés", en: "meat / fish / poultry", hu: "hús / hal / baromfi", exEn: "We usually eat fish on Fridays.", exHu: "Péntekenként általában halat eszünk." },
+        { level: "basic", topic: "health", topicName: "4. Egészség & Étkezés", en: "bread / butter / cheese", hu: "kenyér / vaj / sajt", exEn: "I made a cheese sandwich for lunch.", exHu: "Sajtos szendvicset csináltam ebédre." },
+        { level: "basic", topic: "health", topicName: "4. Egészség & Étkezés", en: "sugar / salt / pepper", hu: "cukor / só / bors", exEn: "Do you take sugar in your tea?", exHu: "Kérsz cukrot a teádba?" },
+        { level: "basic", topic: "health", topicName: "4. Egészség & Étkezés", en: "knife / fork / spoon", hu: "kés / villa / kanál", exEn: "Put the knives and forks on the table.", exHu: "Tedd a késeket és a villákat az asztalra." },
+        { level: "basic", topic: "health", topicName: "4. Egészség & Étkezés", en: "plate / bowl / cup", hu: "tányér / tál / csésze", exEn: "Would you like a cup of hot tea?", exHu: "Kérsz egy csésze forró teát?" },
+        { level: "basic", topic: "health", topicName: "4. Egészség & Étkezés", en: "delicious / tasty", hu: "finom, ízletes", exEn: "This chocolate cake is absolutely delicious!", exHu: "Ez a csokitorta egyszerűen isteni!" },
+        { level: "basic", topic: "health", topicName: "4. Egészség & Étkezés", en: "healthy / unhealthy", hu: "egészséges / egészségtelen", exEn: "Walking every day is a very healthy habit.", exHu: "A mindennapi séta nagyon egészséges szokás." },
+        { level: "basic", topic: "health", topicName: "4. Egészség & Étkezés", en: "headache / stomachache / toothache", hu: "fejfájás / hasfájás / fogfájás", exEn: "I have a bad headache, so I'm going to lie down.", exHu: "Erősen fáj a fejem, ezért lefekszem." },
+        { level: "basic", topic: "health", topicName: "4. Egészség & Étkezés", en: "sick / ill", hu: "beteg, rosszul van", exEn: "Tom didn't come to school because he is ill.", exHu: "Tom nem jött iskolába, mert beteg." },
+        { level: "basic", topic: "health", topicName: "4. Egészség & Étkezés", en: "hospital / ambulance", hu: "kórház / mentő", exEn: "He spent three days in hospital after the operation.", exHu: "Három napot töltött kórházban a műtét után." },
+        { level: "basic", topic: "health", topicName: "4. Egészség & Étkezés", en: "medicine / pill", hu: "gyógyszer / tabletta", exEn: "Take this medicine three times a day after meals.", exHu: "Vegye be ezt a gyógyszert naponta háromszor étkezés után." },
+        { level: "basic", topic: "health", topicName: "4. Egészség & Étkezés", en: "hurt / pain", hu: "fáj / fájdalom", exEn: "My back hurts when I sit for too long.", exHu: "Fáj a hátam, ha túl sokat ülök." },
+        { level: "basic", topic: "health", topicName: "4. Egészség & Étkezés", en: "tired / sleepy", hu: "fáradt / álmos", exEn: "I'm really tired; I need to get some sleep.", exHu: "Nagyon fáradt vagyok; aludnom kell egy keveset." },
+        { level: "basic", topic: "health", topicName: "4. Egészség & Étkezés", en: "menu / bill", hu: "étlap / számla (étteremben)", exEn: "Could we have the bill, please?", exHu: "Kérhetnénk a számlát?" },
+        { level: "basic", topic: "health", topicName: "4. Egészség & Étkezés", en: "order food", hu: "ételt rendelni", exEn: "Are you ready to order, sir?", exHu: "Készen áll a rendelésre, uram?" },
+
+        // ALAPSZÓKINCS: UTAZÁS & IRÁNYOK (basic - 14)
+        { level: "basic", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "airport / railway station", hu: "repülőtér / vasútállomás", exEn: "We arrived at the airport two hours before the flight.", exHu: "Két órával a járat előtt érkeztünk a repülőtérre." },
+        { level: "basic", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "passport / ID card", hu: "útlevél / személyi igazolvány", exEn: "Don't forget to pack your passport!", exHu: "Ne felejtsd el becsomagolni az útleveledet!" },
+        { level: "basic", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "suitcase / backpack", hu: "bőrönd / hátizsák", exEn: "I packed all my clothes into a blue suitcase.", exHu: "Minden ruhámat egy kék bőröndbe pakoltam." },
+        { level: "basic", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "map / guidebook", hu: "térkép / útikönyv", exEn: "We bought a city map at the tourist office.", exHu: "Vettünk egy várostérképet a turisztikai irodában." },
+        { level: "basic", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "turn left / turn right / go straight on", hu: "fordulj balra / jobbra / menj egyenesen", exEn: "Go straight on and turn left at the traffic lights.", exHu: "Menj egyenesen, és fordulj balra a közlekedési lámpánál." },
+        { level: "basic", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "bridge / square / street", hu: "híd / tér / utca", exEn: "There is a famous old bridge over the river.", exHu: "Van egy híres régi híd a folyó felett." },
+        { level: "basic", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "underground / subway / metro", hu: "metró, földalatti", exEn: "Taking the underground is the fastest way to travel.", exHu: "A metró a leggyorsabb közlekedési mód." },
+        { level: "basic", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "bicycle / motorbike", hu: "kerékpár / motorkerékpár", exEn: "I ride my bicycle to school when the weather is nice.", exHu: "Biciklivel járok iskolába, ha szép az idő." },
+        { level: "basic", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "drive / ride / fly", hu: "vezetni (autót) / hajtani (biciklit) / repülni", exEn: "She learned to drive when she was eighteen.", exHu: "Tizennyolc éves korában tanult meg vezetni." },
+        { level: "basic", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "far / near", hu: "messze / közel", exEn: "Is the train station far from here?", exHu: "Messze van innen a vasútállomás?" },
+        { level: "basic", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "opposite / next to / between", hu: "szemben / mellett / között", exEn: "The bank is opposite the post office.", exHu: "A bank a postával szemben van." },
+        { level: "basic", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "beach / island / mountain", hu: "tengerpart, strand / sziget / hegy", exEn: "We spent a wonderful week on a Greek island.", exHu: "Csodálatos hetet töltöttünk egy görög szigeten." },
+        { level: "basic", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "passenger / driver", hu: "utas / sofőr", exEn: "All passengers must show their tickets.", exHu: "Minden utasnak fel kell mutatnia a jegyét." },
+        { level: "basic", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "pack / unpack", hu: "bepakolni / kipakolni", exEn: "I have to pack my bags tonight.", exHu: "Ma este be kell pakolnom a táskáimat." },
+
+        // ALAPSZÓKINCS: VÁSÁRLÁS & RUHÁZKODÁS (basic - 14)
+        { level: "basic", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "buy / sell", hu: "vásárolni / eladni", exEn: "Where can I buy a bus ticket?", exHu: "Hol tudok buszjegyet venni?" },
+        { level: "basic", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "cheap / expensive", hu: "olcsó / drága", exEn: "This restaurant is good, and it's not too expensive.", exHu: "Ez az étterem jó, és nem is túl drága." },
+        { level: "basic", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "pay / cost / spend", hu: "fizetni / kerül valamibe / költeni", exEn: "How much does this blue T-shirt cost?", exHu: "Mennyibe kerül ez a kék póló?" },
+        { level: "basic", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "wallet / purse", hu: "pénztárca (férfi) / pénztárca (női)", exEn: "I left my wallet at home, so I have no money.", exHu: "Otthon hagytam a pénztárcámat, így nincs nálam pénz." },
+        { level: "basic", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "customer", hu: "vásárló, ügyfél", exEn: "There were many customers in the shop.", exHu: "Sok vásárló volt a boltban." },
+        { level: "basic", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "size / price", hu: "méret / ár", exEn: "Do you have this sweater in a medium size?", exHu: "Van ebből a pulóverből közepes méretben?" },
+        { level: "basic", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "bakery / butcher's / greengrocer's", hu: "pékség / hentes / zöldséges", exEn: "I bought fresh bread at the bakery.", exHu: "Friss kenyeret vettem a pékségben." },
+        { level: "basic", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "shopping centre / mall", hu: "bevásárlóközpont", exEn: "Let's meet at the new shopping centre.", exHu: "Találkozzunk az új bevásárlóközpontban." },
+        { level: "basic", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "trousers / jeans / skirt", hu: "nadrág / farmer / szoknya", exEn: "He always wears blue jeans and a T-shirt.", exHu: "Mindig kék farmert és pólót visel." },
+        { level: "basic", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "shirt / sweater / coat", hu: "ing / pulóver / kabát", exEn: "Put on your winter coat; it's snowing outside.", exHu: "Vedd fel a télikabátodat; kint havazik." },
+        { level: "basic", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "shoes / boots / trainers", hu: "cipő / csizma / edzőcipő", exEn: "You need comfortable trainers for running.", exHu: "Kényelmes edzőcipőre van szükséged a futáshoz." },
+        { level: "basic", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "gloves / scarf / hat", hu: "kesztyű / sál / sapka, kalap", exEn: "I lost one of my warm gloves on the bus.", exHu: "Elvesztettem az egyik meleg kesztyűmet a buszon." },
+        { level: "basic", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "market", hu: "piac", exEn: "We buy fresh vegetables at the local market.", exHu: "A helyi piacon veszünk friss zöldségeket." },
+        { level: "basic", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "gift / present", hu: "ajándék", exEn: "Thank you so much for the lovely present!", exHu: "Nagyon köszönöm a kedves ajándékot!" },
+
+        // ALAPSZÓKINCS: IDŐJÁRÁS & TERMÉSZET (basic - 7)
+        { level: "basic", topic: "environment", topicName: "7. Környezet & Időjárás", en: "sunny / cloudy / windy", hu: "napos / felhős / szeles", exEn: "It's very windy today, so we can't play badminton.", exHu: "Ma nagyon szeles az idő, így nem tudunk tollasozni." },
+        { level: "basic", topic: "environment", topicName: "7. Környezet & Időjárás", en: "rain / snow", hu: "eső (esik) / hó (havazik)", exEn: "Look out the window! It's starting to snow.", exHu: "Nézz ki az ablakon! Elkezdett havazni." },
+        { level: "basic", topic: "environment", topicName: "7. Környezet & Időjárás", en: "warm / cool / wet / dry", hu: "meleg / hűvös / nedves / száraz", exEn: "Autumn evenings are usually cool.", exHu: "Az őszi esték általában hűvösek." },
+        { level: "basic", topic: "environment", topicName: "7. Környezet & Időjárás", en: "spring / summer / autumn / winter", hu: "tavasz / nyár / ősz / tél", exEn: "Summer is my favourite season of the year.", exHu: "A nyár a kedvenc évszakom." },
+        { level: "basic", topic: "environment", topicName: "7. Környezet & Időjárás", en: "forest / river / lake", hu: "erdő / folyó / tó", exEn: "Lake Balaton is the largest lake in Central Europe.", exHu: "A Balaton Közép-Európa legnagyobb tava." },
+        { level: "basic", topic: "environment", topicName: "7. Környezet & Időjárás", en: "plant / tree / flower", hu: "növény / fa / virág", exEn: "Remember to water the plants twice a week.", exHu: "Ne felejtsd el hetente kétszer megöntözni a növényeket." },
+        { level: "basic", topic: "environment", topicName: "7. Környezet & Időjárás", en: "nature / countryside", hu: "természet / vidék", exEn: "I love spending time in nature at weekends.", exHu: "Szeretek a természetben időt tölteni hétvégente." },
+
+        // ALAPSZÓKINCS: SZABADIDŐ & TECHNOLÓGIA (basic - 7)
+        { level: "basic", topic: "freetime", topicName: "8. Szabadidő & Média", en: "hobby / interest", hu: "hobbi / érdeklődési kör", exEn: "Reading and swimming are my main hobbies.", exHu: "Az olvasás és az úszás a fő hobbijaim." },
+        { level: "basic", topic: "freetime", topicName: "8. Szabadidő & Média", en: "newspaper / magazine", hu: "újság / magazin", exEn: "My dad reads the morning newspaper every day.", exHu: "Apukám minden nap elolvassa a reggeli újságot." },
+        { level: "basic", topic: "freetime", topicName: "8. Szabadidő & Média", en: "theatre / museum / library", hu: "színház / múzeum / könyvtár", exEn: "I borrowed three books from the library.", exHu: "Kikölcsönöztem három könyvet a könyvtárból." },
+        { level: "basic", topic: "freetime", topicName: "8. Szabadidő & Média", en: "concert / festival", hu: "koncert / fesztivál", exEn: "We went to an open-air rock concert.", exHu: "Elmentünk egy szabadtéri rockkoncertre." },
+        { level: "basic", topic: "tech", topicName: "9. Technológia & Internet", en: "send a message / call", hu: "üzenetet küldeni / felhívni", exEn: "Send me a text message when you get home.", exHu: "Küldj egy SMS-t, amikor hazaérsz." },
+        { level: "basic", topic: "tech", topicName: "9. Technológia & Internet", en: "website / email address", hu: "weboldal / e-mail cím", exEn: "You can find all the details on our website.", exHu: "Minden részletet megtalálsz a weboldalunkon." },
+        { level: "basic", topic: "tech", topicName: "9. Technológia & Internet", en: "turn on / turn off", hu: "bekapcsolni / kikapcsolni", exEn: "Please turn off the TV before you go to bed.", exHu: "Kérlek, kapcsold ki a tévét, mielőtt lefekszel." },
+
+
+        // ==========================================
+        // ALAPFOKÚ VIZSGASZÓKINCS (B1) - 244 szó/kifejezés
+        // ==========================================
+
+        // 1. FAMILY & RELATIONSHIPS (22)
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "relatives", hu: "rokonok", exEn: "All our relatives came to the wedding.", exHu: "Minden rokonunk eljött az esküvőre." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "only child", hu: "egyke", exEn: "She is an only child, so she has no brothers or sisters.", exHu: "Ő egyke, így nincsenek fiú- vagy lánytestvérei." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "sibling", hu: "testvér (nemtől függetlenül)", exEn: "Do you have any siblings?", exHu: "Vannak testvéreid?" },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "stepfather / stepmother", hu: "mostohaapa / mostohaanya", exEn: "My stepfather is very kind and helpful.", exHu: "A mostohaapám nagyon kedves és segítőkész." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "fiancé / fiancée", hu: "vőlegény / menyasszony", exEn: "She introduced her fiancé to her parents.", exHu: "Bemutatta a vőlegényét a szüleinek." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "bring up children", hu: "gyerekeket felnevelni", exEn: "They brought up three children in a small village.", exHu: "Három gyereket neveltek fel egy kis faluban." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "take after someone", hu: "hasonlít valakire", exEn: "Tom takes after his father in personality.", exHu: "Tom a személyiségében az apjára hasonlít." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "get on well with", hu: "jól kijön valakivel", exEn: "I get on well with my older sister.", exHu: "Jól kijövök a nővéremmel." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "fall out with", hu: "összeveszik valakivel", exEn: "He fell out with his best friend last week.", exHu: "Múlt héten összeveszett a legjobb barátjával." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "reliable", hu: "megbízható", exEn: "Anna is very reliable; she is never late.", exHu: "Anna nagyon megbízható; sosem késik." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "stubborn", hu: "makacs", exEn: "He is too stubborn to admit his mistake.", exHu: "Túl makacs ahhoz, hogy beismerje a hibáját." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "generous", hu: "nagylelkű", exEn: "My grandparents are always very generous.", exHu: "A nagyszüleim mindig nagyon nagylelkűek." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "cheerful", hu: "vidám, jókedvű", exEn: "She always has a cheerful smile on her face.", exHu: "Mindig vidám mosoly van az arcán." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "sense of humour", hu: "humorérzék", exEn: "I like people with a good sense of humour.", exHu: "Kedvelem a jó humorérzékű embereket." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "nephew / niece", hu: "unokaöcs / unokahúg", exEn: "My sister has two kids: a nephew and a niece for me.", exHu: "A nővéremnek két gyereke van: nekem egy unokaöcsém és egy unokahúgom." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "mother-in-law / father-in-law", hu: "anyós / após", exEn: "I have a great relationship with my mother-in-law.", exHu: "Remek a kapcsolatom az anyósommal." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "divorced / single", hu: "elvált / egyedülálló", exEn: "His parents got divorced five years ago.", exHu: "A szülei öt évvel ezelőtt elváltak." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "generation gap", hu: "generációs szakadék", exEn: "The generation gap sometimes causes misunderstandings.", exHu: "A generációs szakadék néha félreértéseket okoz." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "look forward to", hu: "alig vár valamit", exEn: "I am really looking forward to our family reunion.", exHu: "Nagyon várom már a családi összejövetelünket." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "keep in touch", hu: "tartani a kapcsolatot", exEn: "We always keep in touch via video calls.", exHu: "Mindig tartjuk a kapcsolatot videohívásokon keresztül." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "curly / wavy / straight hair", hu: "göndör / hullámos / egyenes haj", exEn: "She has long, wavy brown hair.", exHu: "Hosszú, hullámos barna haja van." },
+        { level: "b1", topic: "family", topicName: "1. Család & Kapcsolatok", en: "middle-aged / elderly", hu: "középkorú / idős", exEn: "We should help elderly neighbours with shopping.", exHu: "Segítenünk kellene az idős szomszédoknak a bevásárlásban." },
+
+        // 2. HOME & LIVING (21)
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "suburb", hu: "külváros", exEn: "They live in a quiet suburb of Budapest.", exHu: "Budapest egy csendes külvárosában élnek." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "block of flats", hu: "társasház, panelház", exEn: "We live on the fourth floor of a block of flats.", exHu: "Egy társasház negyedik emeletén lakunk." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "detached house", hu: "önálló családi ház", exEn: "My dream is to buy a detached house with a garden.", exHu: "Az az álmom, hogy vegyek egy kertes családi házat." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "attic / cellar", hu: "padlás / pince", exEn: "We keep old boxes in the attic.", exHu: "A régi dobozokat a padláson tartjuk." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "furniture", hu: "bútor(ok)", exEn: "They bought new furniture for the living room.", exHu: "Új bútorokat vettek a nappaliba." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "household appliances", hu: "háztartási gépek", exEn: "Modern household appliances save a lot of time.", exHu: "A modern háztartási gépek sok időt spórolnak." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "tenant / landlord", hu: "bérlő / főbérlő", exEn: "The tenant pays the rent to the landlord every month.", exHu: "A bérlő minden hónapban fizeti a lakbért a főbérlőnek." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "utility bills", hu: "rezsiszámlák", exEn: "Utility bills are usually higher in winter.", exHu: "A rezsiszámlák télen általában magasabbak." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "do the vacuuming", hu: "porszívózni", exEn: "I usually do the vacuuming on Saturday mornings.", exHu: "Általában szombat reggelenként porszívózok." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "do the washing-up", hu: "mosogatni", exEn: "It's your turn to do the washing-up tonight.", exHu: "Ma este te jössz mosogatni." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "do the laundry", hu: "mosni (ruhákat)", exEn: "She does the laundry twice a week.", exHu: "Hetente kétszer mos." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "tidy up", hu: "rendet rakni", exEn: "Please tidy up your room before dinner.", exHu: "Kérlek, rakj rendet a szobádban vacsora előtt." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "spacious / cosy", hu: "tágas / otthonos", exEn: "Our kitchen is small, but very cosy.", exHu: "A konyhánk kicsi, de nagyon otthonos." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "neighbourhood", hu: "környék, szomszédság", exEn: "It is a safe and friendly neighbourhood for families.", exHu: "Ez egy biztonságos és barátságos környék családok számára." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "move house", hu: "elköltözni", exEn: "We are planning to move house next month.", exHu: "Jövő hónapban tervezzük, hogy elköltözünk." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "central heating / air conditioning", hu: "központi fűtés / légkondicionálás", exEn: "The flat has central heating and air conditioning.", exHu: "A lakásban van központi fűtés és légkondicionáló is." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "dishwasher / washing machine", hu: "mosogatógép / mosógép", exEn: "Put the dirty plates into the dishwasher.", exHu: "Tedd a piszkos tányérokat a mosogatógépbe." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "take out the rubbish", hu: "kivinni a szemetet", exEn: "Could you take out the rubbish on your way out?", exHu: "Kivinnéd a szemetet, amikor mész ki?" },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "iron the clothes", hu: "vasalni a ruhákat", exEn: "I hate ironing shirts.", exHu: "Utálok ingeket vasalni." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "furnished / unfurnished", hu: "bútorozott / bútorozatlan", exEn: "We rented a fully furnished apartment.", exHu: "Egy teljesen bútorozott lakást vettünk ki." },
+        { level: "b1", topic: "home", topicName: "2. Lakóhely & Otthon", en: "balcony / terrace", hu: "erkély / terasz", exEn: "We love having breakfast on the balcony.", exHu: "Szeretünk az erkélyen reggelizni." },
+
+        // 3. WORK & EDUCATION (22)
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "apply for a job", hu: "állásra jelentkezni", exEn: "He applied for a job at an international company.", exHu: "Jelentkezett egy állásra egy nemzetközi cégnél." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "CV / cover letter", hu: "önéletrajz / motivációs levél", exEn: "You need to send your CV and a cover letter.", exHu: "El kell küldened az önéletrajzodat és egy motivációs levelet." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "salary / wage", hu: "fizetés (havi) / bér", exEn: "She gets a good monthly salary.", exHu: "Jó havi fizetést kap." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "part-time / full-time", hu: "részmunkaidős / teljes munkaidős", exEn: "Many students have a part-time job.", exHu: "Sok diáknak van részmunkaidős állása." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "shift work", hu: "műszakos munka", exEn: "Nurses often have to do shift work.", exHu: "Az ápolónőknek gyakran kell műszakban dolgozniuk." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "overtime", hu: "túlóra", exEn: "I had to work overtime yesterday.", exHu: "Tegnap túlóráznom kellett." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "unemployed / retired", hu: "munkanélküli / nyugdíjas", exEn: "My grandfather is retired, so he has lots of free time.", exHu: "A nagyapám nyugdíjas, így sok szabadideje van." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "colleague", hu: "munkatárs", exEn: "I often have lunch with my colleagues.", exHu: "Gyakran ebédelek együtt a munkatársaimmal." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "be in charge of", hu: "felelős valamiért", exEn: "She is in charge of the marketing team.", exHu: "Ő felel a marketingcsapatért." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "compulsory subject", hu: "kötelező tantárgy", exEn: "Mathematics is a compulsory subject in every school.", exHu: "A matematika minden iskolában kötelező tantárgy." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "pass / fail an exam", hu: "átmenni / megbukni a vizsgán", exEn: "I studied hard because I didn't want to fail the exam.", exHu: "Sokat tanultam, mert nem akartam megbukni a vizsgán." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "graduate from", hu: "lediplomázni valahol", exEn: "She graduated from university last summer.", exHu: "Tavaly nyáron diplomázott le az egyetemen." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "job interview", hu: "állásinterjú", exEn: "I have a job interview tomorrow morning at 9.", exHu: "Holnap reggel 9-kor állásinterjúm van." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "work experience", hu: "munkatapasztalat", exEn: "Do you have any previous work experience?", exHu: "Van bármilyen korábbi munkatapasztalatod?" },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "employer / employee", hu: "munkaadó / munkavállaló", exEn: "The company has over 200 employees.", exHu: "A cégnek több mint 200 alkalmazottja van." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "resign / get fired", hu: "felmondani / kirúgva lenni", exEn: "He decided to resign and look for a better job.", exHu: "Úgy döntött, felmond és jobb állást keres." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "scholarship", hu: "ösztöndíj", exEn: "She won a scholarship to study in England.", exHu: "Ösztöndíjat nyert, hogy Angliában tanulhasson." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "revise for an exam", hu: "ismételni, tanulni a vizsgára", exEn: "I need to revise for my English exam this weekend.", exHu: "Ezen a hétvégén az angol vizsgámra kell tanulnom." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "cheat in an exam", hu: "puskázni, csalni a vizsgán", exEn: "Students who cheat in an exam get a zero.", exHu: "Azok a diákok, akik csalnak a vizsgán, nullát kapnak." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "degree", hu: "egyetemi diploma / fokozat", exEn: "He has a degree in economics.", exHu: "Közgazdasági diplomája van." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "deadline", hu: "határidő", exEn: "The deadline for the project is next Friday.", exHu: "A projekt határideje jövő péntek." },
+        { level: "b1", topic: "work", topicName: "3. Munka & Tanulás", en: "self-employed", hu: "egyéni vállalkozó", exEn: "My uncle is self-employed; he works as a graphic designer.", exHu: "A nagybátyám egyéni vállalkozó; grafikusként dolgozik." },
+
+        // 4. HEALTH & FOOD (22)
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "balanced diet", hu: "kiegyensúlyozott étrend", exEn: "Eating fruit and vegetables is part of a balanced diet.", exHu: "A zöldség- és gyümölcsfogyasztás a kiegyensúlyozott étrend része." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "junk food", hu: "egészségtelen étel", exEn: "Eating too much junk food is bad for your health.", exHu: "A túl sok egészségtelen étel árt az egészségnek." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "ingredients / recipe", hu: "hozzávalók / recept", exEn: "First, prepare all the ingredients for the recipe.", exHu: "Először készítsd elő a recept összes hozzávalóját." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "vegetarian", hu: "vegetáriánus", exEn: "My sister is a vegetarian, so she doesn't eat meat.", exHu: "A nővérem vegetáriánus, ezért nem eszik húst." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "catch a cold", hu: "megfázni", exEn: "Put on a warm scarf or you will catch a cold.", exHu: "Vegyél fel meleg sálat, különben megfázol." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "have the flu", hu: "influenzásnak lenni", exEn: "He stayed in bed because he had the flu.", exHu: "Ágyban maradt, mert influenzás volt." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "sore throat / fever", hu: "torokfájás / láz", exEn: "I have a terrible sore throat and a high fever.", exHu: "Szörnyű torokfájásom és magas lázam van." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "prescription", hu: "orvosi recept", exEn: "The doctor gave me a prescription for antibiotics.", exHu: "Az orvos adott egy receptet antibiotikumra." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "painkiller", hu: "fájdalomcsillapító", exEn: "I took a painkiller for my headache.", exHu: "Bevettem egy fájdalomcsillapítót a fejfájásomra." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "work out / keep fit", hu: "edzeni / formában maradni", exEn: "I work out at the gym twice a week to keep fit.", exHu: "Hetente kétszer edzem az edzőteremben, hogy formában maradjak." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "give up smoking", hu: "leszokni a dohányzásról", exEn: "It is not easy to give up smoking.", exHu: "Nem könnyű leszokni a dohányzásról." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "be allergic to", hu: "allergiás valamire", exEn: "I am allergic to nuts and dairy products.", exHu: "Allergiás vagyok a diófélékre és a tejtermékekre." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "put on weight / lose weight", hu: "hízni / fogyni", exEn: "She went on a diet to lose weight.", exHu: "Diétázni kezdett, hogy lefogyjon." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "make an appointment", hu: "időpontot kérni (orvoshoz)", exEn: "You need to call the clinic to make an appointment.", exHu: "Fel kell hívnod a rendelőt, hogy időpontot kérj." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "sprain one's ankle", hu: "kificamítja a bokáját", exEn: "He sprained his ankle while playing football.", exHu: "Kificamította a bokáját focizás közben." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "cough / sneeze", hu: "köhögni / tüsszenteni", exEn: "Cover your mouth when you cough or sneeze.", exHu: "Takard el a szádat, amikor köhögsz vagy tüsszentesz." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "starter / main course / dessert", hu: "előétel / főétel / desszert", exEn: "For the main course, I'd like grilled chicken.", exHu: "Főételnek grillezett csirkét kérek." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "spicy / salty / sour", hu: "csípős / sós / savanyú", exEn: "Indian food is often very spicy.", exHu: "Az indiai ételek gyakran nagyon csípősek." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "boil / fry / bake", hu: "főzni (vízben) / olajban sütni / sütőben sütni", exEn: "Do you prefer boiled potatoes or fried potatoes?", exHu: "A főtt krumplit vagy a sült krumplit szereted jobban?" },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "chemist's / pharmacy", hu: "gyógyszertár", exEn: "I bought some cough syrup at the pharmacy.", exHu: "Vettem köhögés elleni szirupot a gyógyszertárban." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "recovered", hu: "felépült, meggyógyult", exEn: "She has fully recovered from her illness.", exHu: "Teljesen felépült a betegségéből." },
+        { level: "b1", topic: "health", topicName: "4. Egészség & Étkezés", en: "takeaway", hu: "elvitelre kért étel", exEn: "Let's order a Chinese takeaway tonight.", exHu: "Rendeljünk ma este kínai kaját elvitelre." },
+
+        // 5. TRAVEL & TRANSPORT (22)
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "public transport", hu: "tömegközlekedés", exEn: "Public transport is very fast in this city.", exHu: "Ebben a városban nagyon gyors a tömegközlekedés." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "rush hour", hu: "csúcsforgalom", exEn: "Buses are always crowded during rush hour.", exHu: "Csúcsforgalomban mindig zsúfoltak a buszok." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "traffic jam", hu: "forgalmi dugó", exEn: "We were late because we got stuck in a traffic jam.", exHu: "Késtünk, mert forgalmi dugóba kerültünk." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "timetable", hu: "menetrend", exEn: "Let's check the train timetable online.", exHu: "Nézzük meg a vonatmenetrendet az interneten." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "single / return ticket", hu: "egyirányú / retúrjegy", exEn: "I'd like a return ticket to London, please.", exHu: "Egy retúrjegyet kérek Londonba." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "delayed / cancelled", hu: "késik / törölt (járat)", exEn: "Our flight was delayed by two hours.", exHu: "A járatunk két órát késett." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "accommodation", hu: "szállás", exEn: "We found cheap accommodation near the beach.", exHu: "Olcsó szállást találtunk a tengerpart közelében." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "book in advance", hu: "előre lefoglalni", exEn: "It's cheaper if you book your hotel in advance.", exHu: "Olcsóbb, ha előre lefoglalod a szállodát." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "sightseeing", hu: "városnézés", exEn: "We spent the whole afternoon sightseeing in Rome.", exHu: "Az egész délutánt városnézéssel töltöttük Rómában." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "luggage", hu: "poggyász", exEn: "You can only take one piece of hand luggage.", exHu: "Csak egy darab kézipoggyászt vihetsz fel." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "boarding pass", hu: "beszállókártya", exEn: "Please show your passport and boarding pass.", exHu: "Kérem, mutassa be az útlevelét és a beszállókártyáját." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "abroad", hu: "külföldön / külföldre", exEn: "Have you ever travelled abroad?", exHu: "Utaztál már valaha külföldre?" },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "departure / arrival", hu: "indulás / érkezés", exEn: "Check the departure board for your gate number.", exHu: "Nézd meg az indulási táblán a kapud számát." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "customs / border", hu: "vám / határ", exEn: "We had to show our ID cards at the border.", exHu: "Meg kellett mutatnunk a személyinket a határon." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "platform", hu: "vágány, peron", exEn: "The train to Vienna leaves from platform 4.", exHu: "A bécsi vonat a 4-es vágányról indul." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "miss the bus / catch the train", hu: "lekésni a buszt / elérni a vonatot", exEn: "Hurry up, or we will miss the last bus!", exHu: "Siess, különben lekéssük az utolsó buszt!" },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "destination", hu: "úticél", exEn: "Spain is a very popular holiday destination.", exHu: "Spanyolország nagyon népszerű nyaralási úticél." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "souvenir", hu: "ajándéktárgy, szuvenír", exEn: "I bought some fridge magnets as souvenirs.", exHu: "Vettem néhány hűtőmágnest szuvenírként." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "pedestrian crossing", hu: "gyalogátkelőhely (zebra)", exEn: "Always cross the street at the pedestrian crossing.", exHu: "Mindig a gyalogátkelőhelyen kelj át az utcán." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "get lost", hu: "eltévedni", exEn: "We didn't have a map, so we got lost in the old town.", exHu: "Nem volt térképünk, így eltévedtünk az óvárosban." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "half board / full board", hu: "félpanzió / teljes ellátás", exEn: "We booked a room with half board.", exHu: "Félpanziós szobát foglaltunk." },
+        { level: "b1", topic: "travel", topicName: "5. Utazás & Közlekedés", en: "take off / land", hu: "felszállni / leszállni (repülő)", exEn: "The plane took off on time.", exHu: "A repülőgép időben felszállt." },
+
+        // 6. SHOPPING & MONEY (20)
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "bargain", hu: "alkalmi vétel, jó üzlet", exEn: "This jacket was only 20 euros – what a bargain!", exHu: "Ez a kabát csak 20 euró volt – micsoda alkalmi vétel!" },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "discount / on sale", hu: "kedvezmény / akciós", exEn: "Students get a 10% discount in this bookshop.", exHu: "A diákok 10% kedvezményt kapnak ebben a könyvesboltban." },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "receipt", hu: "nyugta, blokk", exEn: "Keep the receipt in case you want to return it.", exHu: "Tartsd meg a blokkot, ha esetleg vissza akarod vinni." },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "refund / exchange", hu: "pénzvisszatérítés / csere", exEn: "The shirt didn't fit, so I asked for a refund.", exHu: "Nem volt jó az ing, ezért pénzvisszatérítést kértem." },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "fitting room", hu: "próbafülke", exEn: "Excuse me, where are the fitting rooms?", exHu: "Elnézést, merre vannak a próbafülkék?" },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "afford", hu: "megengedhet magának (anyagilag)", exEn: "I can't afford to buy a new car right now.", exHu: "Most nem engedhetek meg magamnak egy új autót." },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "owe money", hu: "pénzzel tartozni", exEn: "I still owe you 10 pounds for the cinema tickets.", exHu: "Még tartozom neked 10 fonttal a mozijegyekért." },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "borrow / lend", hu: "kölcsönkérni / kölcsönadni", exEn: "Could you lend me your pen? / Can I borrow your pen?", exHu: "Kölcsönadnád a tolladat? / Kölcsönkérhetem a tolladat?" },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "cash / credit card", hu: "készpénz / bankkártya", exEn: "Can I pay by credit card or only in cash?", exHu: "Fizethetek bankkártyával, vagy csak készpénzzel?" },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "complaint", hu: "panasz, reklamáció", exEn: "We made a complaint about the noisy room.", exHu: "Panaszt tettünk a zajos szoba miatt." },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "save up (for)", hu: "félretenni, spórolni (valamire)", exEn: "She is saving up for a summer holiday.", exHu: "Nyári nyaralásra spórol." },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "waste money", hu: "pénzt pazarolni", exEn: "Don't waste your money on useless things.", exHu: "Ne pazarold a pénzed haszontalan dolgokra." },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "queue", hu: "sor (boltban, pénztárnál)", exEn: "There was a long queue at the checkout.", exHu: "Hosszú sor állt a pénztárnál." },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "try on", hu: "felpróbálni (ruhát)", exEn: "Can I try on these jeans in a larger size?", exHu: "Felpróbálhatom ezt a farmert nagyobb méretben?" },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "suit / fit", hu: "jól áll (szín/stílus) / jó a mérete", exEn: "That blue dress really suits you!", exHu: "Az a kék ruha nagyon jól áll neked!" },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "cash machine / ATM", hu: "bankautomata", exEn: "I need to find a cash machine to withdraw some money.", exHu: "Találnom kell egy bankautomatát, hogy vegyek fel pénzt." },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "currency", hu: "valuta, pénznem", exEn: "What is the local currency in Switzerland?", exHu: "Mi a helyi pénznem Svájcban?" },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "delivery", hu: "házhozszállítás", exEn: "Online orders over 50 euros have free delivery.", exHu: "Az 50 euró feletti online rendeléseknél ingyenes a szállítás." },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "out of stock", hu: "elfogyott, nincs raktáron", exEn: "Sorry, this laptop is currently out of stock.", exHu: "Sajnálom, ez a laptop jelenleg nincs raktáron." },
+        { level: "b1", topic: "shopping", topicName: "6. Vásárlás & Pénzügyek", en: "tip", hu: "borravaló", exEn: "We left a 10% tip for the waiter.", exHu: "10% borravalót hagytunk a pincérnek." },
+
+        // 7. ENVIRONMENT & WEATHER (20)
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "global warming", hu: "globális felmelegedés", exEn: "Global warming is a serious problem for our planet.", exHu: "A globális felmelegedés komoly probléma a bolygónk számára." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "climate change", hu: "klímaváltozás", exEn: "Climate change causes extreme weather events.", exHu: "A klímaváltozás szélsőséges időjárási jelenségeket okoz." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "air / water pollution", hu: "levegő- / vízszennyezés", exEn: "Too many cars cause heavy air pollution in big cities.", exHu: "A túl sok autó súlyos légszennyezést okoz a nagyvárosokban." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "recycle", hu: "újrahasznosítani", exEn: "We always recycle paper, glass and plastic.", exHu: "Mindig újrahasznosítjuk a papírt, az üveget és a műanyagot." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "renewable energy", hu: "megújuló energia", exEn: "Solar and wind power are forms of renewable energy.", exHu: "A nap- és szélenergia a megújuló energia formái." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "protect the environment", hu: "védeni a környezetet", exEn: "Everyone should do something to protect the environment.", exHu: "Mindenkinek tennie kellene valamit a környezet védelméért." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "endangered species", hu: "veszélyeztetett fajok", exEn: "Pandas and tigers are endangered species.", exHu: "A pandák és a tigrisek veszélyeztetett fajok." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "humid", hu: "párás, fülledt", exEn: "The weather is very hot and humid in August.", exHu: "Augusztusban nagyon meleg és párás az idő." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "mild / freezing", hu: "enyhe / fagyos", exEn: "Yesterday was mild, but today it is freezing cold.", exHu: "Tegnap enyhe idő volt, de ma fagyos hideg van." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "shower", hu: "zápor", exEn: "Take a raincoat, there might be a shower later.", exHu: "Vigyél esőkabátot, később lehet egy zápor." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "thunderstorm", hu: "zivatar", exEn: "Our dog is always scared during a thunderstorm.", exHu: "A kutyánk mindig fél zivatar idején." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "exhaust fumes", hu: "kipufogógázok", exEn: "Exhaust fumes are harmful to our lungs.", exHu: "A kipufogógázok károsak a tüdőnkre." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "cut down trees / deforestation", hu: "fák kivágása / erdőirtás", exEn: "Cutting down rainforests destroys animal habitats.", exHu: "Az esőerdők kivágása elpusztítja az állatok élőhelyét." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "flood / drought", hu: "árvíz / szárazság, aszály", exEn: "Heavy rain caused serious floods in the region.", exHu: "A heves esőzés komoly árvizeket okozott a térségben." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "weather forecast", hu: "időjárás-előrejelzés", exEn: "According to the weather forecast, it will snow tomorrow.", exHu: "Az időjárás-előrejelzés szerint holnap havazni fog." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "foggy / misty", hu: "ködös / párás", exEn: "Drive carefully because it is very foggy this morning.", exHu: "Vezess óvatosan, mert ma reggel nagyon ködös az idő." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "lightning / thunder", hu: "villámlás / mennydörgés", exEn: "We saw a bright flash of lightning in the sky.", exHu: "Fényes villámlást láttunk az égen." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "save water / electricity", hu: "spórolni a vízzel / árammal", exEn: "Turn off the lights when you leave to save electricity.", exHu: "Kapcsold le a villanyt, amikor kimész, hogy spórolj az árammal." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "plastic waste", hu: "műanyag hulladék", exEn: "We should use reusable bags to reduce plastic waste.", exHu: "Újrahasználható táskákat kellene használnunk a műanyaghulladék csökkentésére." },
+        { level: "b1", topic: "environment", topicName: "7. Környezet & Időjárás", en: "heatwave", hu: "hőhullám", exEn: "During the summer heatwave, temperatures reached 40 degrees.", exHu: "A nyári hőhullám idején a hőmérséklet elérte a 40 fokot." },
+
+        // 8. FREE TIME & MEDIA (20)
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "spare time / leisure time", hu: "szabadidő", exEn: "What do you like doing in your spare time?", exHu: "Mit szeretsz csinálni a szabadidődben?" },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "be keen on / fond of", hu: "rajong valamiért", exEn: "My brother is very keen on photography.", exHu: "A bátyám nagyon rajong a fotózásért." },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "take up a hobby", hu: "belekezdeni egy új hobbiba", exEn: "I decided to take up yoga this year.", exHu: "Úgy döntöttem, idén elkezdek jógázni." },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "exhibition", hu: "kiállítás", exEn: "We visited an interesting art exhibition on Sunday.", exHu: "Vasárnap megnéztünk egy érdekes művészeti kiállítást." },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "performance / audience", hu: "előadás / közönség", exEn: "The audience clapped loudly at the end of the performance.", exHu: "A közönség hangosan tapsolt az előadás végén." },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "plot / soundtrack", hu: "cselekmény / filmzene", exEn: "The plot was exciting and the soundtrack was amazing.", exHu: "A cselekmény izgalmas volt, a filmzene pedig lenyűgöző." },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "social media", hu: "közösségi média", exEn: "Young people spend too much time on social media.", exHu: "A fiatalok túl sok időt töltenek a közösségi médián." },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "current affairs", hu: "aktuális hírek, közélet", exEn: "He reads the newspaper every day to follow current affairs.", exHu: "Minden nap újságot olvas, hogy kövesse az aktuális híreket." },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "board game", hu: "társasjáték", exEn: "We often play board games on rainy evenings.", exHu: "Esős estéken gyakran társasjátékozunk." },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "go hiking", hu: "túrázni menni", exEn: "We love going hiking in the mountains.", exHu: "Szeretünk a hegyekbe túrázni menni." },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "commercial / advertisement", hu: "reklám", exEn: "There are too many commercials during the film.", exHu: "Túl sok a reklám a film közben." },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "subtitles / dubbed", hu: "feliratos / szinkronizált", exEn: "I prefer watching English films with subtitles.", exHu: "Jobban szeretem az angol filmeket felirattal nézni." },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "review", hu: "kritika, értékelés (filmről/könyvről)", exEn: "The new sci-fi movie got very good reviews.", exHu: "Az új sci-fi film nagyon jó kritikákat kapott." },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "documentary", hu: "dokumentumfilm", exEn: "I watched a fascinating documentary about wildlife.", exHu: "Néztem egy lenyűgöző dokumentumfilmet a vadvilágról." },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "celebrity", hu: "híresség, sztár", exEn: "Many young people follow celebrities on Instagram.", exHu: "Sok fiatal követ hírességeket az Instagramon." },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "bestseller", hu: "sikerlista-vezető könyv", exEn: "Her first novel became an international bestseller.", exHu: "Az első regénye nemzetközi bestseller lett." },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "championship / tournament", hu: "bajnokság / torna", exEn: "Our school team won the football tournament.", exHu: "Az iskolai csapatunk megnyerte a focitornát." },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "spectator", hu: "néző (sporteseményen)", exEn: "There were 50,000 spectators in the stadium.", exHu: "50 000 néző volt a stadionban." },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "entertainment", hu: "szórakozás, szórakoztatás", exEn: "Cinema is a popular form of entertainment.", exHu: "A mozi a szórakozás népszerű formája." },
+        { level: "b1", topic: "freetime", topicName: "8. Szabadidő & Média", en: "headline", hu: "szalagcím (újságban)", exEn: "I only had time to read the headlines this morning.", exHu: "Ma reggel csak a szalagcímek elolvasására volt időm." },
+
+        // 9. TECHNOLOGY & INTERNET (20)
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "download / upload", hu: "letölteni / feltölteni", exEn: "You can download the application for free.", exHu: "Ingyenesen letöltheted az alkalmazást." },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "password / username", hu: "jelszó / felhasználónév", exEn: "Never share your password with anyone.", exHu: "Soha ne oszd meg a jelszavadat senkivel." },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "attachment", hu: "melléklet (e-mailben)", exEn: "Please find my CV in the attachment.", exHu: "Kérem, tekintse meg az önéletrajzomat a mellékletben." },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "device / gadget", hu: "eszköz / kütyü", exEn: "Smartphones are the most popular electronic devices.", exHu: "Az okostelefonok a legnépszerűbb elektronikus eszközök." },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "charge the battery / charger", hu: "feltölteni az akkumulátort / töltő", exEn: "My phone is dead; do you have a charger?", exHu: "Lemerült a telefonom; van nálad töltő?" },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "wireless / Wi-Fi connection", hu: "vezeték nélküli / Wi-Fi kapcsolat", exEn: "The hotel offers free wireless internet access.", exHu: "A szálloda ingyenes vezeték nélküli internet-hozzáférést kínál." },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "delete / save", hu: "törölni / elmenteni", exEn: "Remember to save your document before closing it.", exHu: "Ne felejtsd el elmenteni a dokumentumodat, mielőtt bezárod." },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "search engine", hu: "keresőmotor (pl. Google)", exEn: "I used a search engine to find information for my essay.", exHu: "Keresőmotort használtam, hogy információt találjak az esszémhez." },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "install / update", hu: "telepíteni / frissíteni", exEn: "You need to update your antivirus software regularly.", exHu: "Rendszeresen frissítened kell a vírusirtó szoftveredet." },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "crash / freeze", hu: "összeomlik / lefagy (számítógép)", exEn: "My computer crashed and I lost all my unsaved work.", exHu: "Lefagyott a gépem, és elveszett minden nem mentett munkám." },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "sign up / log in", hu: "regisztrálni / bejelentkezni", exEn: "You have to sign up first to use this website.", exHu: "Először regisztrálnod kell, hogy használd ezt a weboldalt." },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "user-friendly", hu: "felhasználóbarát, könnyen kezelhető", exEn: "This new website is very clean and user-friendly.", exHu: "Ez az új weboldal nagyon átlátható és felhasználóbarát." },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "screen / keyboard", hu: "képernyő / billentyűzet", exEn: "Looking at a computer screen all day is bad for your eyes.", exHu: "Egész nap a számítógép képernyőjét nézni árt a szemednek." },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "artificial intelligence (AI)", hu: "mesterséges intelligencia", exEn: "Artificial intelligence is changing the way we work and learn.", exHu: "A mesterséges intelligencia megváltoztatja a munka és a tanulás módját." },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "cyberbullying", hu: "internetes zaklatás", exEn: "Schools teach students how to stay safe from cyberbullying.", exHu: "Az iskolák megtanítják a diákoknak, hogyan védjék meg magukat az internetes zaklatástól." },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "online shopping", hu: "internetes vásárlás", exEn: "Online shopping is very convenient, especially before Christmas.", exHu: "Az online vásárlás nagyon kényelmes, különösen karácsony előtt." },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "touchscreen", hu: "érintőképernyő", exEn: "Almost all modern phones have a touchscreen.", exHu: "Szinte minden modern telefonnak érintőképernyője van." },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "privacy settings", hu: "adatvédelmi beállítások", exEn: "Check your privacy settings on social media.", exHu: "Ellenőrizd az adatvédelmi beállításaidat a közösségi médián." },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "headphones / speakers", hu: "fejhallgató / hangszórók", exEn: "I always wear headphones when I listen to music on the train.", exHu: "Mindig fejhallgatót viselek, amikor zenét hallgatok a vonaton." },
+        { level: "b1", topic: "tech", topicName: "9. Technológia & Internet", en: "out of order", hu: "nem működik, elromlott (gép)", exEn: "The coffee machine in the office is out of order.", exHu: "Az irodai kávéfőző elromlott." },
+
+        // 10. CRIME, SAFETY & SOCIETY (18)
+        { level: "b1", topic: "crime", topicName: "10. Biztonság & Társadalom", en: "burglary / burglar", hu: "betörés / betörő", exEn: "We installed an alarm system to prevent burglary.", exHu: "Riasztórendszert szereltettünk fel a betörés megelőzésére." },
+        { level: "b1", topic: "crime", topicName: "10. Biztonság & Társadalom", en: "pickpocket", hu: "zsebtolvaj", exEn: "Watch your bag on the metro because of pickpockets.", exHu: "Vigyázz a táskádra a metrón a zsebtolvajok miatt." },
+        { level: "b1", topic: "crime", topicName: "10. Biztonság & Társadalom", en: "shoplifting", hu: "bolti lopás", exEn: "Security cameras help stop shoplifting.", exHu: "A biztonsági kamerák segítenek megállítani a bolti lopást." },
+        { level: "b1", topic: "crime", topicName: "10. Biztonság & Társadalom", en: "steal / rob", hu: "ellopni (tárgyat) / kirabolni (helyet/személyt)", exEn: "Someone stole my bicycle from the street.", exHu: "Valaki ellopta a biciklimet az utcáról." },
+        { level: "b1", topic: "crime", topicName: "10. Biztonság & Társadalom", en: "witness", hu: "szemtanú", exEn: "The police interviewed several witnesses after the accident.", exHu: "A rendőrség több szemtanút is kihallgatott a baleset után." },
+        { level: "b1", topic: "crime", topicName: "10. Biztonság & Társadalom", en: "fine", hu: "pénzbírság, büntetés", exEn: "He had to pay a fine for speeding.", exHu: "Pénzbírságot kellett fizetnie gyorshajtásért." },
+        { level: "b1", topic: "crime", topicName: "10. Biztonság & Társadalom", en: "break the law", hu: "törvényt szegni", exEn: "People who break the law must be punished.", exHu: "Azokat, akik megszegik a törvényt, meg kell büntetni." },
+        { level: "b1", topic: "crime", topicName: "10. Biztonság & Társadalom", en: "report a crime", hu: "bejelenteni egy bűncselekményt", exEn: "You should report the theft to the police immediately.", exHu: "Azonnal jelentened kell a lopást a rendőrségen." },
+        { level: "b1", topic: "crime", topicName: "10. Biztonság & Társadalom", en: "emergency", hu: "vészhelyzet", exEn: "Call 112 in case of an emergency.", exHu: "Vészhelyzet esetén hívd a 112-t." },
+        { level: "b1", topic: "crime", topicName: "10. Biztonság & Társadalom", en: "volunteer / charity", hu: "önkéntes / jótékonysági szervezet", exEn: "She works as a volunteer for an animal charity.", exHu: "Önkéntesként dolgozik egy állatvédő jótékonysági szervezetnél." },
+        { level: "b1", topic: "crime", topicName: "10. Biztonság & Társadalom", en: "donate money", hu: "pénzt adományozni", exEn: "Many people donate money to help poor families.", exHu: "Sokan adományoznak pénzt, hogy segítsenek a szegény családokon." },
+        { level: "b1", topic: "crime", topicName: "10. Biztonság & Társadalom", en: "homeless", hu: "hajléktalan", exEn: "The city built a new shelter for homeless people.", exHu: "A város új szállót épített a hajléktalan embereknek." },
+        { level: "b1", topic: "crime", topicName: "10. Biztonság & Társadalom", en: "citizen", hu: "állampolgár", exEn: "Every citizen has the right to vote.", exHu: "Minden állampolgárnak joga van szavazni." },
+        { level: "b1", topic: "crime", topicName: "10. Biztonság & Társadalom", en: "accident / injury", hu: "baleset / sérülés", exEn: "Fortunately, nobody suffered a serious injury in the crash.", exHu: "Szerencsére senki sem szenvedett súlyos sérülést az ütközésben." },
+        { level: "b1", topic: "crime", topicName: "10. Biztonság & Társadalom", en: "fire brigade / ambulance", hu: "tűzoltóság / mentőautó", exEn: "The ambulance arrived within five minutes.", exHu: "A mentő öt percen belül megérkezett." },
+        { level: "b1", topic: "crime", topicName: "10. Biztonság & Társadalom", en: "seatbelt", hu: "biztonsági öv", exEn: "Always fasten your seatbelt before driving.", exHu: "Indulás előtt mindig kapcsold be a biztonsági övedet." },
+        { level: "b1", topic: "crime", topicName: "10. Biztonság & Társadalom", en: "suspect", hu: "gyanúsított", exEn: "The police arrested the suspect near the station.", exHu: "A rendőrség letartóztatta a gyanúsítottat az állomás közelében." },
+        { level: "b1", topic: "crime", topicName: "10. Biztonság & Társadalom", en: "equal rights", hu: "egyenlő jogok", exEn: "Men and women should have equal rights and equal pay.", exHu: "A férfiaknak és a nőknek egyenlő jogokkal és egyenlő bérrel kell rendelkezniük." },
+
+        // 11. FEELINGS, PERSONALITY & OPINIONS (19)
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "disappointed", hu: "csalódott", exEn: "I was disappointed when our trip was cancelled.", exHu: "Csalódott voltam, amikor törölték az utazásunkat." },
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "embarrassed", hu: "zavarban lévő, szégyenlős", exEn: "I felt so embarrassed when I forgot his name.", exHu: "Nagyon zavarban éreztem magam, amikor elfelejtettem a nevét." },
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "anxious / nervous", hu: "szorongó, ideges", exEn: "It is completely normal to feel nervous before an exam.", exHu: "Teljesen normális, ha idegesnek érzed magad vizsga előtt." },
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "proud of", hu: "büszke valamire/valakire", exEn: "Her parents are very proud of her achievements.", exHu: "A szülei nagyon büszkék az eredményeire." },
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "jealous (of)", hu: "féltékeny, irigy", exEn: "He was a bit jealous of his friend's new car.", exHu: "Kicsit irigy volt a barátja új autójára." },
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "exhausted", hu: "kimerült, hulla fáradt", exEn: "After the 15-kilometre hike, we were completely exhausted.", exHu: "A 15 kilométeres túra után teljesen kimerültünk." },
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "confident", hu: "magabiztos", exEn: "Practice makes you feel more confident when speaking English.", exHu: "A gyakorlástól magabiztosabbnak érzed magad angol beszéd közben." },
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "ambitious", hu: "ambiciózus, törekvő", exEn: "She is very ambitious and wants to become a manager.", exHu: "Nagyon ambiciózus, és menedzser szeretne lenni." },
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "patient / impatient", hu: "türelmes / türelmetlen", exEn: "A good teacher must be very patient with students.", exHu: "Egy jó tanárnak nagyon türelmesnek kell lennie a diákokkal." },
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "selfish / unselfish", hu: "önző / önzetlen", exEn: "Don't be selfish; share the cake with your brother.", exHu: "Ne légy önző; oszd meg a sütit az öcséddel." },
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "frightened / terrified", hu: "megijedt / rémült", exEn: "I am terrified of spiders and snakes.", exHu: "Rettegek a pókoktól és a kígyóktól." },
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "grateful (for)", hu: "hálás (valamiért)", exEn: "I am very grateful for all your help.", exHu: "Nagyon hálás vagyok minden segítségedért." },
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "curious", hu: "kíváncsi", exEn: "Children are naturally curious about the world.", exHu: "A gyerekek természetüknél fogva kíváncsiak a világra." },
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "honest / dishonest", hu: "őszinte, becsületes / becstelen", exEn: "To be honest, I didn't really enjoy the concert.", exHu: "Hogy őszinte legyek, nem igazán élveztem a koncertet." },
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "lonely", hu: "magányos", exEn: "Moving to a new city can make you feel lonely at first.", exHu: "Egy új városba költözés eleinte magányossá tehet." },
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "annoyed / irritating", hu: "bosszús / idegesítő", exEn: "She was annoyed because the train was late again.", exHu: "Bosszús volt, mert a vonat megint késett." },
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "calm / relaxed", hu: "nyugodt / ellazult", exEn: "Listening to classical music helps me feel relaxed.", exHu: "A komolyzene hallgatása segít ellazulni." },
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "in a good / bad mood", hu: "jó / rossz kedvben van", exEn: "He is always in a good mood on Friday afternoons.", exHu: "Péntek délutánonként mindig jó kedve van." },
+        { level: "b1", topic: "feelings", topicName: "11. Érzelmek & Vélemény", en: "change one's mind", hu: "meggondolja magát", exEn: "I wanted to stay home, but I changed my mind.", exHu: "Otthon akartam maradni, de meggondoltam magam." },
+
+        // 12. ORAL EXAM & LETTER PHRASES (18)
+        { level: "b1", topic: "situations", topicName: "12. Vizsgafordulatok & Levélírás", en: "Could you repeat that, please?", hu: "Megismételné ezt, kérem?", exEn: "Sorry, I didn't catch that. Could you repeat that, please?", exHu: "Elnézést, nem értettem. Megismételné ezt, kérem?" },
+        { level: "b1", topic: "situations", topicName: "12. Vizsgafordulatok & Levélírás", en: "What I mean is...", hu: "Úgy értem, hogy...", exEn: "It's complicated. What I mean is, we need more time.", exHu: "Ez bonyolult. Úgy értem, több időre van szükségünk." },
+        { level: "b1", topic: "situations", topicName: "12. Vizsgafordulatok & Levélírás", en: "Let me think for a moment.", hu: "Hadd gondolkodjak egy pillanatig.", exEn: "That's an interesting question. Let me think for a moment.", exHu: "Ez egy érdekes kérdés. Hadd gondolkodjak egy pillanatig." },
+        { level: "b1", topic: "situations", topicName: "12. Vizsgafordulatok & Levélírás", en: "In my opinion / From my point of view", hu: "Véleményem szerint / Az én nézőpontomból", exEn: "In my opinion, learning foreign languages is essential.", exHu: "Véleményem szerint az idegen nyelvek tanulása elengedhetetlen." },
+        { level: "b1", topic: "situations", topicName: "12. Vizsgafordulatok & Levélírás", en: "On the one hand... on the other hand...", hu: "Egyrészt... másrészt...", exEn: "On the one hand it's expensive, on the other hand it's fast.", exHu: "Egyrészt drága, másrészt viszont gyors." },
+        { level: "b1", topic: "situations", topicName: "12. Vizsgafordulatok & Levélírás", en: "I totally agree / I'm afraid I disagree", hu: "Teljesen egyetértek / Attól tartok, nem értek egyet", exEn: "I'm afraid I disagree with that idea.", exHu: "Attól tartok, nem értek egyet ezzel az ötlettel." },
+        { level: "b1", topic: "situations", topicName: "12. Vizsgafordulatok & Levélírás", en: "Why don't we...? / How about...?", hu: "Miért ne... (javaslat)? / Mit szólnál ahhoz, ha...?", exEn: "How about going to the cinema this evening?", exHu: "Mit szólnál ahhoz, ha ma este moziba mennénk?" },
+        { level: "b1", topic: "situations", topicName: "12. Vizsgafordulatok & Levélírás", en: "I'd rather...", hu: "Inkább... (választásnál)", exEn: "I'd rather stay at home than go to a noisy party.", exHu: "Inkább otthon maradnék, mint hogy egy zajos buliba menjek." },
+        { level: "b1", topic: "situations", topicName: "12. Vizsgafordulatok & Levélírás", en: "It depends on...", hu: "Ez attól függ, hogy...", exEn: "It depends on the weather whether we go hiking.", exHu: "Az időjárástól függ, hogy elmegyünk-e túrázni." },
+        { level: "b1", topic: "situations", topicName: "12. Vizsgafordulatok & Levélírás", en: "For instance / For example", hu: "Például", exEn: "You can do many sports here, for instance tennis or swimming.", exHu: "Sok sportot űzhetsz itt, például teniszezhetsz vagy úszhatsz." },
+        { level: "b1", topic: "situations", topicName: "12. Vizsgafordulatok & Levélírás", en: "However / Nevertheless", hu: "Azonban / Mindazonáltal", exEn: "The hotel was old; however, the staff was very friendly.", exHu: "A szálloda régi volt; azonban a személyzet nagyon barátságos volt." },
+        { level: "b1", topic: "situations", topicName: "12. Vizsgafordulatok & Levélírás", en: "Therefore / As a result", hu: "Ezért / Ennek következtében", exEn: "He didn't study; therefore, he failed the test.", exHu: "Nem tanult; ezért megbukott a dolgozaton." },
+        { level: "b1", topic: "situations", topicName: "12. Vizsgafordulatok & Levélírás", en: "I am writing to inquire about...", hu: "Azért írok, hogy érdeklődjek... (hivatalos levél)", exEn: "I am writing to inquire about your summer language courses.", exHu: "Azért írok, hogy érdeklődjek a nyári nyelvtanfolyamaikról." },
+        { level: "b1", topic: "situations", topicName: "12. Vizsgafordulatok & Levélírás", en: "I am writing to complain about...", hu: "Azért írok, hogy panaszt tegyek... (reklamáció)", exEn: "I am writing to complain about the poor service at your restaurant.", exHu: "Azért írok, hogy panaszt tegyek az éttermükben tapasztalt gyenge kiszolgálásra." },
+        { level: "b1", topic: "situations", topicName: "12. Vizsgafordulatok & Levélírás", en: "Thank you in advance for your help.", hu: "Előre is köszönöm a segítségét.", exEn: "Thank you in advance for your help and quick reply.", exHu: "Előre is köszönöm a segítségét és a gyors válaszát." },
+        { level: "b1", topic: "situations", topicName: "12. Vizsgafordulatok & Levélírás", en: "I look forward to hearing from you.", hu: "Várom mielőbbi válaszát. (hivatalos zárás)", exEn: "I look forward to hearing from you soon.", exHu: "Várom mielőbbi válaszát." },
+        { level: "b1", topic: "situations", topicName: "12. Vizsgafordulatok & Levélírás", en: "Yours faithfully / Yours sincerely", hu: "Tisztelettel (levélzárás)", exEn: "Yours faithfully, János Kovács.", exHu: "Tisztelettel: Kovács János." },
+        { level: "b1", topic: "situations", topicName: "12. Vizsgafordulatok & Levélírás", en: "Drop me a line / Write back soon!", hu: "Írj pár sort! / Írj vissza hamar! (baráti levél)", exEn: "Anyway, I have to go now. Write back soon!", exHu: "Mindenesetre most mennem kell. Írj vissza hamar!" }
+    ];
+
+    // Speech Synthesis
+    let synth = window.speechSynthesis;
+    let voices = [];
+    let currentLevel = 'all';
+    let currentTopic = 'all';
+    let isPlayingAll = false;
+
+    function populateVoices() {
+        voices = synth.getVoices().filter(v => v.lang.startsWith('en'));
+        const voiceSelect = document.getElementById('voiceSelect');
+        voiceSelect.innerHTML = '';
+        if (voices.length === 0) {
+            const opt = document.createElement('option');
+            opt.textContent = 'Alapértelmezett angol hang';
+            voiceSelect.appendChild(opt);
+            return;
+        }
+        voices.forEach((voice, index) => {
+            const option = document.createElement('option');
+            option.textContent = `${voice.name} (${voice.lang})`;
+            option.value = index;
+            if (voice.lang === 'en-GB' || voice.lang === 'en-US') {
+                option.selected = true;
+            }
+            voiceSelect.appendChild(option);
+        });
+    }
+
+    populateVoices();
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    document.getElementById('rateRange').addEventListener('input', function() {
+        document.getElementById('rateVal').textContent = this.value + 'x';
+    });
+
+    function speakText(text, callback) {
+        synth.cancel();
+        const cleanText = text.replace(/\//g, ' or ').replace(/\.\.\./g, ' ');
+        const utterThis = new SpeechSynthesisUtterance(cleanText);
+        const selectedIndex = document.getElementById('voiceSelect').value;
+        if (voices[selectedIndex]) {
+            utterThis.voice = voices[selectedIndex];
+        } else {
+            utterThis.lang = 'en-US';
+        }
+        utterThis.rate = parseFloat(document.getElementById('rateRange').value);
+        if (callback) {
+            utterThis.onend = callback;
+        }
+        synth.speak(utterThis);
+    }
+
+    function stopSpeech() {
+        isPlayingAll = false;
+        synth.cancel();
+        document.querySelectorAll('.vocab-card').forEach(c => c.classList.remove('speaking'));
+    }
+
+    function onLevelChange(newLevel) {
+        stopSpeech();
+        currentLevel = newLevel;
+
+        // Sync header buttons
+        document.getElementById('lvlBtnAll').className = 'lvl-btn' + (newLevel === 'all' ? ' active-all' : '');
+        document.getElementById('lvlBtnBasic').className = 'lvl-btn' + (newLevel === 'basic' ? ' active-basic' : '');
+        document.getElementById('lvlBtnB1').className = 'lvl-btn' + (newLevel === 'b1' ? ' active-b1' : '');
+
+        // Sync dropdowns across tabs
+        document.getElementById('levelSelect').value = newLevel;
+        document.getElementById('fcLevelSelect').value = newLevel;
+        document.getElementById('quizLevelSelect').value = newLevel;
+
+        // If current topic has 0 items in the selected level, reset topic to 'all'
+        const testBase = getBaseByLevelAndTopic(newLevel, currentTopic);
+        if (testBase.length === 0) {
+            currentTopic = 'all';
+            document.getElementById('topicSelect').value = 'all';
+            document.getElementById('fcTopicSelect').value = 'all';
+            document.getElementById('quizTopicSelect').value = 'all';
+        }
+
+        renderVocab();
+        resetFlashcards();
+        resetQuiz();
+    }
+
+    function onTopicChange(newTopic) {
+        stopSpeech();
+        currentTopic = newTopic;
+        document.getElementById('topicSelect').value = newTopic;
+        document.getElementById('fcTopicSelect').value = newTopic;
+        document.getElementById('quizTopicSelect').value = newTopic;
+
+        renderVocab();
+        resetFlashcards();
+        resetQuiz();
+    }
+
+    function getBaseByLevelAndTopic(lvl, top) {
+        return vocabData.filter(item => {
+            const matchLevel = (lvl === 'all' || item.level === lvl);
+            const matchTopic = (top === 'all' || item.topic === top);
+            return matchLevel && matchTopic;
+        });
+    }
+
+    function getFilteredVocab() {
+        const search = document.getElementById('searchInput').value.trim().toLowerCase();
+        const base = getBaseByLevelAndTopic(currentLevel, currentTopic);
+        if (!search) return base;
+        return base.filter(item =>
+            item.en.toLowerCase().includes(search) ||
+            item.hu.toLowerCase().includes(search) ||
+            item.exEn.toLowerCase().includes(search)
+        );
+    }
+
+    function renderVocab() {
+        const grid = document.getElementById('vocabGrid');
+        const banner = document.getElementById('visibleCountBanner');
+        grid.innerHTML = '';
+        const list = getFilteredVocab();
+
+        const levelNameMap = {
+            'all': 'Teljes szókincs (A1–B1)',
+            'basic': 'Alapszókincs (A1–A2)',
+            'b1': 'Alapfokú Vizsgaszókincs (B1)'
+        };
+
+        banner.textContent = `Szint: ${levelNameMap[currentLevel]} | Megjelenítve: ${list.length} kifejezés`;
+
+        if (list.length === 0) {
+            grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:30px; color:#64748b; font-weight:600;">Ebben a témakörben/szinten nincs találat. Válts másik témakörre vagy szintre!</p>';
+            return;
+        }
+
+        list.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'vocab-card' + (item.level === 'basic' ? ' level-basic' : '');
+            card.id = 'vocab-card-' + idx;
+
+            const safeEn = item.en.replace(/'/g, "\'");
+            const safeEx = item.exEn.replace(/'/g, "\'");
+            const lvlBadge = item.level === 'basic'
+                ? '<span class="vc-level-badge badge-basic">🌱 Alap (A1–A2)</span>'
+                : '<span class="vc-level-badge badge-b1">🎓 Vizsga (B1)</span>';
+
+            card.innerHTML = `
+                <div>
+                    <div class="vc-top">
+                        <div>
+                            <div class="badges-row">
+                                ${lvlBadge}
+                                <span class="vc-topic-badge">${item.topicName}</span>
+                            </div>
+                            <div class="vc-en">${item.en}</div>
+                        </div>
+                        <button class="speak-btn" title="Szó kiejtése" onclick="speakText('${safeEn}')">🔊</button>
+                    </div>
+                    <div class="vc-hu">${item.hu}</div>
+                </div>
+                <div class="vc-ex-box">
+                    <div>
+                        <span class="vc-ex-en">${item.exEn}</span>
+                        <span class="vc-ex-hu">${item.exHu}</span>
+                    </div>
+                    <button class="speak-btn" style="width:30px; height:30px; font-size:0.85rem;" title="Példamondat meghallgatása" onclick="speakText('${safeEx}')">🔊</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function playAllVisible() {
+        stopSpeech();
+        const list = getFilteredVocab();
+        if (list.length === 0) return;
+
+        isPlayingAll = true;
+        let idx = 0;
+
+        function next() {
+            if (!isPlayingAll || idx >= list.length) {
+                stopSpeech();
+                return;
+            }
+            const item = list[idx];
+            document.querySelectorAll('.vocab-card').forEach(c => c.classList.remove('speaking'));
+            const cardEl = document.getElementById('vocab-card-' + idx);
+            if (cardEl) {
+                cardEl.classList.add('speaking');
+                cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            speakText(item.en + ". " + item.exEn, () => {
+                if (!isPlayingAll) return;
+                idx++;
+                setTimeout(next, 900);
+            });
+        }
+        next();
+    }
+
+    // Shuffle helper
+    function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    // --- FLASHCARDS LOGIC ---
+    let fcDeck = [];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function resetFlashcards() {
+        fcDeck = [...getBaseByLevelAndTopic(currentLevel, currentTopic)];
+        fcIndex = 0;
+        fcFlipped = false;
+        renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+        fcDeck = shuffleArray(fcDeck);
+        fcIndex = 0;
+        fcFlipped = false;
+        renderFlashcard();
+    }
+
+    function renderFlashcard() {
+        const frontEl = document.getElementById('fcFrontText');
+        const backEl = document.getElementById('fcBackText');
+        const exEl = document.getElementById('fcExampleBox');
+        const hintEl = document.getElementById('fcHint');
+
+        if (fcDeck.length === 0) {
+            document.getElementById('fcTopicBadge').textContent = 'Üres';
+            document.getElementById('fcCounter').textContent = '0 / 0';
+            frontEl.textContent = 'Nincs szó ebben a szűrésben';
+            backEl.style.display = 'none';
+            exEl.style.display = 'none';
+            return;
+        }
+
+        const item = fcDeck[fcIndex];
+        const dir = document.getElementById('fcDirection').value;
+        const lvlTag = item.level === 'basic' ? '🌱 Alap' : '🎓 B1';
+
+        document.getElementById('fcTopicBadge').textContent = `${lvlTag} | ${item.topicName}`;
+        document.getElementById('fcCounter').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+
+        if (dir === 'en-hu') {
+            frontEl.textContent = item.en;
+            backEl.textContent = item.hu;
+        } else {
+            frontEl.textContent = item.hu;
+            backEl.textContent = item.en;
+        }
+
+        exEl.innerHTML = `<strong>${item.exEn}</strong><br><span style="color:#64748b; font-style:italic;">${item.exHu}</span>`;
+
+        if (fcFlipped) {
+            backEl.style.display = 'block';
+            exEl.style.display = 'block';
+            hintEl.textContent = '👆 Kattints a visszafordításhoz';
+        } else {
+            backEl.style.display = 'none';
+            exEl.style.display = 'none';
+            hintEl.textContent = '👆 Kattints a kártyára a megoldáshoz!';
+        }
+    }
+
+    function flipFlashcard() {
+        if (fcDeck.length === 0) return;
+        fcFlipped = !fcFlipped;
+        renderFlashcard();
+        if (fcFlipped && fcDeck[fcIndex]) {
+            speakText(fcDeck[fcIndex].en);
+        }
+    }
+
+    function nextFlashcard() {
+        if (fcDeck.length === 0) return;
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+        fcFlipped = false;
+        renderFlashcard();
+    }
+
+    function prevFlashcard() {
+        if (fcDeck.length === 0) return;
+        fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+        fcFlipped = false;
+        renderFlashcard();
+    }
+
+    function speakCurrentFlashcard() {
+        if (!fcDeck[fcIndex]) return;
+        speakText(fcDeck[fcIndex].en + ". " + fcDeck[fcIndex].exEn);
+    }
+
+    // --- QUIZ LOGIC ---
+    const BATCH_SIZE = 5;
+    let quizList = [];
+    let visibleCount = 0;
+    let answerResults = {};
+    let isStopped = false;
+
+    // Helper: find which keyword from item.en actually appears in item.exEn, and mask it!
+    function buildClozeData(enStr, exEn) {
+        // Split alternatives like "remember / forget" or "turn left / turn right / go straight on" or "charge the battery / charger"
+        const rawParts = enStr.split('/').map(s => s.replace(/\(.*?\)/g, '').trim()).filter(Boolean);
+        // Generate candidate stems/words to match in example sentence
+        let candidates = [];
+        rawParts.forEach(part => {
+            candidates.push(part);
+            const words = part.split(/\s+/);
+            if (words.length > 1) {
+                // also add individual meaningful words >= 3 chars
+                words.forEach(w => {
+                    const cleanW = w.replace(/[^a-zA-Z-]/g, '');
+                    if (cleanW.length >= 3 && !['the', 'for', 'and', 'with', 'out', 'off', 'from', 'into', 'one', 'ones'].includes(cleanW.toLowerCase())) {
+                        candidates.push(cleanW);
+                    }
+                });
+            }
+        });
+        // Sort longest first so multi-word phrases match before single words
+        candidates.sort((a, b) => b.length - a.length);
+
+        for (const cand of candidates) {
+            const escaped = cand.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            // Match exact word or simple inflections (s, es, ed, ing, d)
+            const regex = new RegExp('\\b(' + escaped + '(?:s|es|ed|ing|d)?)\\b', 'i');
+            const m = exEn.match(regex);
+            if (m) {
+                const matchedForm = m[1];
+                const maskedSentence = exEn.replace(regex, '<span class="cloze-blank">______</span>');
+                return {
+                    found: true,
+                    targetWord: matchedForm,
+                    maskedSentence: maskedSentence,
+                    acceptedList: Array.from(new Set([matchedForm.toLowerCase(), ...rawParts.map(p => p.toLowerCase())]))
+                };
+            }
+        }
+
+        // Fallback if inflected irregularly (e.g., buy -> bought, catch -> caught, leave -> left)
+        const irregularMap = {
+            'buy': 'bought', 'sell': 'sold', 'catch': 'caught', 'teach': 'taught', 'bring': 'brought',
+            'take': 'took', 'leave': 'left', 'lose': 'lost', 'find': 'found', 'spend': 'spent',
+            'pay': 'paid', 'make': 'made', 'have': 'had', 'go': 'went', 'do': 'did', 'see': 'saw',
+            'wear': 'wore', 'steal': 'stole', 'fall': 'fell', 'feel': 'felt', 'keep': 'kept',
+            'wake': 'woke', 'win': 'won', 'write': 'wrote', 'get': 'got', 'give': 'gave', 'put': 'put',
+            'cut': 'cut', 'hurt': 'hurt', 'be': 'is'
+        };
+        for (const cand of candidates) {
+            const lower = cand.toLowerCase();
+            if (irregularMap[lower]) {
+                const irr = irregularMap[lower];
+                const regex = new RegExp('\\b(' + irr + ')\\b', 'i');
+                const m = exEn.match(regex);
+                if (m) {
+                    const matchedForm = m[1];
+                    const maskedSentence = exEn.replace(regex, '<span class="cloze-blank">______</span>');
+                    return {
+                        found: true,
+                        targetWord: matchedForm,
+                        maskedSentence: maskedSentence,
+                        acceptedList: Array.from(new Set([matchedForm.toLowerCase(), ...rawParts.map(p => p.toLowerCase())]))
+                    };
+                }
+            }
+        }
+
+        return {
+            found: false,
+            targetWord: rawParts[0] || enStr,
+            maskedSentence: exEn,
+            acceptedList: rawParts.map(p => p.toLowerCase())
+        };
+    }
+
+    function normalizeText(str) {
+        return str
+            .toLowerCase()
+            .replace(/\(.*?\)/g, '')
+            .replace(/\s*[\/,;]+\s*/g, ' / ')
+            .replace(/[.!?:;"'’]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function buildQuizQuestions() {
+        const base = getBaseByLevelAndTopic(currentLevel, currentTopic);
+        const mode = document.getElementById('quizMode').value;
+        const shuffledBase = shuffleArray(base);
+        const levelPool = currentLevel === 'all' ? vocabData : vocabData.filter(v => v.level === currentLevel);
+
+        return shuffledBase.map(item => {
+            const others = shuffleArray(levelPool.filter(v => v.en !== item.en)).slice(0, 2);
+            const rawOptions = shuffleArray([item, ...others]);
+            const correctIdx = rawOptions.findIndex(o => o.en === item.en);
+            const cloze = buildClozeData(item.en, item.exEn);
+
+            return {
+                mode: mode,
+                prompt: (mode === 'en-to-hu' || mode === 'type-hu') ? item.en : item.hu,
+                options: rawOptions.map(o => mode === 'en-to-hu' ? o.hu : o.en),
+                correct: correctIdx,
+                enWord: item.en,
+                huWord: item.hu,
+                exEn: item.exEn,
+                exHu: item.exHu,
+                topicName: item.topicName,
+                level: item.level,
+                cloze: cloze
+            };
+        });
+    }
+
+    function getStats() {
+        const values = Object.values(answerResults);
+        const totalAnswered = values.length;
+        const correct = values.filter(v => v === true).length;
+        const wrong = values.filter(v => v === false).length;
+        const pct = totalAnswered > 0 ? Math.round((correct / totalAnswered) * 100) : 0;
+        const wrongPct = totalAnswered > 0 ? 100 - pct : 0;
+        return { totalAnswered, correct, wrong, pct, wrongPct };
+    }
+
+    function updateScoreDisplay() {
+        const { totalAnswered, correct, pct } = getStats();
+        document.getElementById('scoreDisplay').textContent = `Eredmény: ${correct} / ${totalAnswered} (${pct}%)`;
+    }
+
+    function renderNextBatch() {
+        if (isStopped) return;
+        const container = document.getElementById('quizContainer');
+        const promptArea = document.getElementById('quizPromptArea');
+        promptArea.innerHTML = '';
+
+        if (quizList.length === 0) {
+            container.innerHTML = '<p style="text-align:center; padding:25px; color:#64748b; font-weight:600;">Ebben a szűrésben nincs kérdés. Válassz másik témakört vagy szintet!</p>';
+            return;
+        }
+
+        const nextLimit = Math.min(visibleCount + BATCH_SIZE, quizList.length);
+
+        for (let qIdx = visibleCount; qIdx < nextLimit; qIdx++) {
+            const item = quizList[qIdx];
+            const qDiv = document.createElement('div');
+            qDiv.className = 'quiz-item';
+            qDiv.id = `quiz-item-${qIdx}`;
+
+            const safeSpeak = (item.enWord + ". " + item.exEn).replace(/'/g, "\\'");
+            const lvlTag = item.level === 'basic' ? '🌱 Alapszókincs' : '🎓 B1 Vizsgaszókincs';
+            const isTypingMode = item.mode.startsWith('type-');
+
+            if (isTypingMode) {
+                let questionPromptHtml = '';
+                let contextBoxHtml = '';
+                let placeholderText = '';
+
+                if (item.mode === 'type-en') {
+                    questionPromptHtml = `${qIdx + 1}. Írd be angolul a kulcsszót: <span style="color:#1e3a8a;">"${item.huWord}"</span>`;
+                    contextBoxHtml = `
+                        <div class="cloze-sentence-box">
+                            <div style="font-size:0.82rem; color:#475569; font-weight:700; margin-bottom:4px;">💡 Segítő példamondat (írd be a hiányzó angol kulcsszót):</div>
+                            <div><strong>${item.cloze.maskedSentence}</strong></div>
+                            <div style="color:#64748b; font-style:italic; font-size:0.9rem; margin-top:2px;">(${item.exHu})</div>
+                        </div>
+                    `;
+                    placeholderText = 'Írd ide az angol kulcsszót...';
+                } else if (item.mode === 'type-cloze') {
+                    questionPromptHtml = `${qIdx + 1}. Pótold a hiányzó angol kulcsszót a mondatban!`;
+                    contextBoxHtml = `
+                        <div class="cloze-sentence-box">
+                            <div><strong>${item.cloze.maskedSentence}</strong></div>
+                            <div style="color:#15803d; font-weight:600; font-size:0.92rem; margin-top:4px;">🇭🇺 Jelentés: ${item.exHu} <span style="color:#64748b; font-weight:400;">(${item.huWord})</span></div>
+                        </div>
+                    `;
+                    placeholderText = 'Hiányzó angol szó...';
+                } else {
+                    // type-hu
+                    questionPromptHtml = `${qIdx + 1}. Írd be magyarul, mit jelent: <span style="color:#1e3a8a;">"${item.enWord}"</span>`;
+                    contextBoxHtml = `
+                        <div class="cloze-sentence-box">
+                            <div style="font-size:0.82rem; color:#475569; font-weight:700; margin-bottom:4px;">💡 Példamondat:</div>
+                            <div><strong>${item.exEn}</strong></div>
+                        </div>
+                    `;
+                    placeholderText = 'Írd ide a magyar jelentést...';
+                }
+
+                // In typing modes, only show speaker button after answering or for type-hu so it doesn't spoil the English answer!
+                const speakerBtnHtml = item.mode === 'type-hu'
+                    ? `<button class="speak-btn" title="Angol kiejtés meghallgatása" onclick="speakText('${safeSpeak}')">🔊</button>`
+                    : `<button class="speak-btn" id="q-spk-${qIdx}" style="opacity:0.4;" title="Válasz után hallgatható meg" onclick="if(${qIdx} in answerResults) speakText('${safeSpeak}')">🔊</button>`;
+
+                qDiv.innerHTML = `
+                    <div class="quiz-q-header">
+                        <div>
+                            <span style="font-size:0.78rem; color:#64748b; font-weight:700;">${lvlTag} • ${item.topicName}</span>
+                            <div class="quiz-prompt">${questionPromptHtml}</div>
+                        </div>
+                        ${speakerBtnHtml}
+                    </div>
+                    ${contextBoxHtml}
+                    <div class="quiz-type-box">
+                        <input type="text" class="quiz-text-input" id="q-input-${qIdx}" placeholder="${placeholderText}" autocomplete="off" onkeydown="if(event.key==='Enter') checkTypedAnswer(${qIdx})">
+                        <button class="btn-action" onclick="checkTypedAnswer(${qIdx})">✔️ Ellenőrzés</button>
+                        <button class="btn-action" style="background:#64748b;" onclick="revealTypedAnswer(${qIdx})">👁️ Megoldás</button>
+                    </div>
+                    <div class="quiz-feedback" id="q-fb-${qIdx}"></div>
+                `;
+            } else {
+                const optsHtml = item.options.map((opt, oIdx) => 
+                    `<button class="quiz-opt" onclick="checkAnswer(${qIdx}, ${oIdx}, this)">${opt}</button>`
+                ).join('');
+
+                qDiv.innerHTML = `
+                    <div class="quiz-q-header">
+                        <div>
+                            <span style="font-size:0.78rem; color:#64748b; font-weight:700;">${lvlTag} • ${item.topicName}</span>
+                            <div class="quiz-prompt">${qIdx + 1}. Mit jelent: <span style="color:#1e3a8a;">"${item.prompt}"</span>?</div>
+                        </div>
+                        <button class="speak-btn" title="Angol kiejtés meghallgatása" onclick="speakText('${safeSpeak}')">🔊</button>
+                    </div>
+                    <div class="quiz-options" id="q-opts-${qIdx}">${optsHtml}</div>
+                    <div class="quiz-feedback" id="q-fb-${qIdx}"></div>
+                `;
+            }
+
+            container.appendChild(qDiv);
+        }
+
+        // Focus the first newly rendered input if in typing mode
+        if (quizList[visibleCount] && quizList[visibleCount].mode.startsWith('type-')) {
+            const firstInput = document.getElementById(`q-input-${visibleCount}`);
+            if (firstInput) setTimeout(() => firstInput.focus(), 100);
+        }
+
+        visibleCount = nextLimit;
+        updateScoreDisplay();
+
+        if (visibleCount > BATCH_SIZE) {
+            const firstNew = document.getElementById(`quiz-item-${visibleCount - BATCH_SIZE}`);
+            if (firstNew) firstNew.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        if (visibleCount < quizList.length) {
+            promptArea.innerHTML = `
+                <div class="next-batch-box">
+                    <h3 style="color:#1e3a8a; margin-bottom:6px;">🎯 Megoldottad ezt az 5 szót?</h3>
+                    <p style="color:#334155; margin-bottom:14px;">Eddig <strong>${visibleCount}</strong> szó jelent meg a kiválasztott ${quizList.length} szóból.</p>
+                    <button class="btn-more" onclick="renderNextBatch()">➕ Kérek újabb 5 szót! (${visibleCount + 1}–${Math.min(visibleCount + BATCH_SIZE, quizList.length)}.)</button>
+                    <button class="btn-stop" style="padding:12px 20px;" onclick="showStopSummary()">⏹️ STOP – Eredmény megtekintése</button>
+                </div>
+            `;
+        } else {
+            promptArea.innerHTML = `
+                <div class="next-batch-box">
+                    <h3 style="color:#1e3a8a; margin-bottom:6px;">🏆 Minden szó sorra került (${quizList.length} db)!</h3>
+                    <p style="color:#334155; margin-bottom:14px;">Nézd meg az összesített eredményedet, vagy keverd újra a paklit!</p>
+                    <button class="btn-stop" style="padding:12px 20px;" onclick="showStopSummary()">⏹️ STOP – Végeredmény</button>
+                    <button class="btn-shuffle" style="padding:12px 20px;" onclick="resetQuiz()">🔀 Újrakeverés</button>
+                </div>
+            `;
+        }
+    }
+
+    function checkTypedAnswer(qIdx) {
+        if (isStopped) return;
+        const item = quizList[qIdx];
+        const inputEl = document.getElementById(`q-input-${qIdx}`);
+        const fb = document.getElementById(`q-fb-${qIdx}`);
+        const spkBtn = document.getElementById(`q-spk-${qIdx}`);
+        const userVal = normalizeText(inputEl.value);
+
+        if (!userVal) {
+            fb.innerHTML = `<span style="color:#d97706;">⚠️ Írj be egy választ az ellenőrzéshez!</span>`;
+            inputEl.focus();
+            return;
+        }
+
+        let accepted = [];
+        if (item.mode === 'type-hu') {
+            accepted = item.huWord.split(/[/,]/).map(s => normalizeText(s)).filter(Boolean);
+            accepted.push(normalizeText(item.huWord));
+        } else {
+            // English keyword or inflected target in sentence
+            accepted = item.cloze.acceptedList.map(s => normalizeText(s)).filter(Boolean);
+            accepted.push(normalizeText(item.enWord));
+            // Also accept individual slash-separated parts
+            item.enWord.split(/[/,]/).forEach(part => {
+                const pNorm = normalizeText(part);
+                if (pNorm) accepted.push(pNorm);
+            });
+        }
+
+        const userParts = userVal.split(' / ').map(s => s.trim()).filter(Boolean);
+        // Check match: exact match with any accepted variant, OR every slash/comma-separated part entered by user matches an accepted variant
+        const isCorrect = accepted.some(ans => ans === userVal || (userVal.length >= 3 && ans.split(' ').includes(userVal) && accepted.length > 1))
+            || (userParts.length > 0 && userParts.every(up => accepted.includes(up)));
+
+        inputEl.classList.remove('input-correct', 'input-wrong');
+        if (spkBtn) spkBtn.style.opacity = '1';
+
+        if (!(qIdx in answerResults)) {
+            answerResults[qIdx] = isCorrect;
+        }
+
+        if (isCorrect) {
+            inputEl.classList.add('input-correct');
+            const expectedDisplay = item.cloze.found && item.mode !== 'type-hu'
+                ? `${item.cloze.targetWord} (${item.enWord})`
+                : `${item.enWord} = ${item.huWord}`;
+            fb.innerHTML = `<span style="color:#15803d;">✅ Helyes! <strong>${expectedDisplay}</strong><br><em>Teljes példamondat: ${item.exEn} (${item.exHu})</em></span>`;
+            speakText(item.enWord + ". " + item.exEn);
+
+            // Auto-focus next input in the batch for smooth keyboard flow
+            const nextInput = document.getElementById(`q-input-${qIdx + 1}`);
+            if (nextInput) setTimeout(() => nextInput.focus(), 150);
+        } else {
+            inputEl.classList.add('input-wrong');
+            const rightAns = item.mode === 'type-hu'
+                ? item.huWord
+                : (item.cloze.found ? `${item.cloze.targetWord} (szótári alak: ${item.enWord})` : item.enWord);
+            fb.innerHTML = `<span style="color:#b91c1c;">❌ Nem egészen. Helyes kulcsszó: <strong>${rightAns}</strong><br><em>Teljes példamondat: ${item.exEn} (${item.exHu})</em></span>`;
+        }
+        updateScoreDisplay();
+    }
+
+    function revealTypedAnswer(qIdx) {
+        if (isStopped) return;
+        const item = quizList[qIdx];
+        const inputEl = document.getElementById(`q-input-${qIdx}`);
+        const fb = document.getElementById(`q-fb-${qIdx}`);
+        const spkBtn = document.getElementById(`q-spk-${qIdx}`);
+
+        if (!(qIdx in answerResults)) {
+            answerResults[qIdx] = false;
+        }
+        if (spkBtn) spkBtn.style.opacity = '1';
+
+        const rightAns = item.mode === 'type-hu'
+            ? item.huWord
+            : (item.cloze.found ? item.cloze.targetWord : item.enWord);
+
+        inputEl.value = rightAns;
+        inputEl.classList.remove('input-correct');
+        inputEl.classList.add('input-wrong');
+        fb.innerHTML = `<span style="color:#1e3a8a;">👁️ Megoldás: <strong>${item.enWord}</strong> = ${item.huWord}<br><em>Teljes példamondat: ${item.exEn} (${item.exHu})</em></span>`;
+        speakText(item.enWord + ". " + item.exEn);
+        updateScoreDisplay();
+    }
+
+    function checkAnswer(qIdx, oIdx, btn) {
+        if (isStopped) return;
+        const item = quizList[qIdx];
+        const parent = document.getElementById(`q-opts-${qIdx}`);
+        const fb = document.getElementById(`q-fb-${qIdx}`);
+        const buttons = parent.querySelectorAll('.quiz-opt');
+
+        buttons.forEach(b => b.classList.remove('correct', 'wrong'));
+        const isCorrect = (oIdx === item.correct);
+
+        if (!(qIdx in answerResults)) {
+            answerResults[qIdx] = isCorrect;
+        }
+
+        if (isCorrect) {
+            btn.classList.add('correct');
+            fb.innerHTML = `<span style="color:#15803d;">✅ Helyes! <strong>${item.enWord}</strong> = ${item.huWord}<br><em>Példa: ${item.exEn} (${item.exHu})</em></span>`;
+            speakText(item.enWord + ". " + item.exEn);
+        } else {
+            btn.classList.add('wrong');
+            buttons[item.correct].classList.add('correct');
+            fb.innerHTML = `<span style="color:#b91c1c;">❌ Nem egészen. Helyes válasz: <strong>${item.options[item.correct]}</strong><br><em>Példa: ${item.exEn} (${item.exHu})</em></span>`;
+        }
+        updateScoreDisplay();
+    }
+
+    function showStopSummary() {
+        stopSpeech();
+        isStopped = true;
+        const { totalAnswered, correct, wrong, pct, wrongPct } = getStats();
+        const summaryArea = document.getElementById('stopSummaryArea');
+        document.getElementById('quizPromptArea').innerHTML = '';
+
+        summaryArea.innerHTML = `
+            <div class="stop-summary-box">
+                <h3 style="color:#92400e; display:flex; justify-content:space-between; align-items:center;">
+                    <span>⏹️ Szókincs Teszt – Eredményed</span>
+                    <span style="background:#92400e; color:white; padding:4px 12px; border-radius:20px;">${pct}%</span>
+                </h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-val" style="color:#1e3a8a;">${totalAnswered}</span>
+                        <span>Megválaszolt szó</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-val" style="color:#16a34a;">${correct} db (${pct}%)</span>
+                        <span>✅ Helyes</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-val" style="color:#dc2626;">${wrong} db (${wrongPct}%)</span>
+                        <span>❌ Hibás</span>
+                    </div>
+                </div>
+                <button class="btn-more" onclick="resetQuiz()">🔀 Új teszt indítása</button>
+            </div>
+        `;
+        summaryArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetQuiz() {
+        stopSpeech();
+        isStopped = false;
+        quizList = buildQuizQuestions();
+        visibleCount = 0;
+        answerResults = {};
+        document.getElementById('stopSummaryArea').innerHTML = '';
+        document.getElementById('quizContainer').innerHTML = '';
+        renderNextBatch();
+    }
+
+    function switchTab(tabId, btn) {
+        stopSpeech();
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    // Initialize everything
+    renderVocab();
+    resetFlashcards();
+    resetQuiz();
+</script>
+
+</body>
+</html>

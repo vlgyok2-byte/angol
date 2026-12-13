@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Red Riding Hood</title>
+<style>
+body {
+    font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #e0f7fa 0%, #e8f5e9 100%);
+    color: #2c3e50;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+.container {
+    max-width: 780px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    padding: 30px;
+    border: 4px solid #81c784;
+}
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+h1 {
+    color: #1565c0;
+    margin: 0;
+    font-size: 28px;
+}
+.subtitle {
+    background: #ffca28;
+    color: #d84315;
+    display: inline-block;
+    padding: 5px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+.story-box {
+    background: #f1f8e9;
+    border: 2px solid #aed581;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+.story-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.story-title {
+    font-size: 22px;
+    color: #2e7d32;
+    font-weight: bold;
+    margin: 0;
+}
+.speed-control {
+    background: #ffffff;
+    border: 1px solid #c5e1a5;
+    border-radius: 12px;
+    padding: 8px 14px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: #33691e;
+    font-weight: bold;
+}
+.speed-control input[type="range"] {
+    cursor: pointer;
+    accent-color: #0288d1;
+}
+.story-text {
+    font-size: 19px;
+    line-height: 1.8;
+    color: #1b5e20;
+}
+.sentence {
+    cursor: pointer;
+    padding: 3px 6px;
+    border-radius: 6px;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+.sentence:hover {
+    background: #dcedc8;
+}
+.sentence.speaking {
+    background: #fff59d !important;
+    color: #000000;
+    box-shadow: 0 0 0 2px #fbc02d;
+    font-weight: bold;
+}
+.btn-audio {
+    background: #0288d1;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.1s, background 0.2s;
+}
+.btn-audio:hover {
+    background: #0277bd;
+    transform: scale(1.03);
+}
+.btn-stop {
+    background: #e53935;
+}
+.btn-stop:hover {
+    background: #c62828;
+}
+.questions-title {
+    text-align: center;
+    background: #fff9c4;
+    padding: 10px;
+    border-radius: 12px;
+    color: #f57f17;
+    font-size: 20px;
+    margin-bottom: 20px;
+    border: 2px dashed #fbc02d;
+}
+.question-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    border: 2px solid #e0e0e0;
+    background: #fafafa;
+}
+.q-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.badge {
+    padding: 5px 12px;
+    border-radius: 50px;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    background: #ec407a;
+}
+.q-text {
+    font-size: 18px;
+    font-weight: bold;
+    flex-grow: 1;
+    margin-left: 8px;
+}
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 5px;
+}
+.option-label {
+    background: #ffffff;
+    border: 2px solid #cfd8dc;
+    padding: 8px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+.option-label:hover {
+    border-color: #4fc3f7;
+    background: #e1f5fe;
+}
+input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 2px solid #bdbdbd;
+    border-radius: 10px;
+    font-family: inherit;
+}
+.feedback {
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 4px;
+}
+.controls {
+    text-align: center;
+    margin-top: 25px;
+}
+.btn-check {
+    background: #43a047;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(67, 160, 71, 0.3);
+}
+.btn-check:hover {
+    background: #388e3c;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Sunday English Practice</h1>
+        <div class="subtitle">Reading Comprehension</div>
+    </header>
+    <div class="story-box">
+        <div class="story-header">
+            <h2 class="story-title">🧺 A Little Red Riding Hood</h2>
+            <div>
+                <button class="btn-audio" onclick="speakFullStory()">🔊 Listen to Story</button>
+                <button class="btn-audio btn-stop" onclick="stopSpeech()">⏹ Stop</button>
+            </div>
+        </div>
+        
+    <div class="speed-control">
+        <label for="rate-slider">🐢 Felolvasás sebessége 🐇:</label>
+        <input type="range" id="rate-slider" min="0.5" max="1.3" step="0.05" value="0.85" oninput="updateSpeedLabel(this.value)">
+        <span id="speed-val">0.85x</span>
+    </div>
+    
+        <p class="story-text" id="story-container">
+            <span class="sentence" onclick="speakSingleText(this.innerText, this)">Lily is a kind girl.</span>
+<span class="sentence" onclick="speakSingleText(this.innerText, this)">She has a little red hood.</span>
+<span class="sentence" onclick="speakSingleText(this.innerText, this)">One day, she goes to her grandma's house.</span>
+<span class="sentence" onclick="speakSingleText(this.innerText, this)">On the way, she sees a big wolf.</span>
+<span class="sentence" onclick="speakSingleText(this.innerText, this)">The wolf is scary, but Lily is brave.</span>
+<span class="sentence" onclick="speakSingleText(this.innerText, this)">She runs home and calls for help.</span>
+<span class="sentence" onclick="speakSingleText(this.innerText, this)">The wolf goes away.</span>
+        </p>
+        <small style="color: #558b2f;">💡 Tipp: Kattints bármelyik mondatra a külön meghallgatáshoz!</small>
+    </div>
+    <div class="questions-title">📖 Read the passage. Then choose the best answer.</div>
+    <div class="question-card"><div class="q-top"><span class="badge">1</span><span class="q-text">What is Lily?</span><button class="btn-audio" onclick="speakSingleText('What is Lily?')">🔊</button></div><div class="options"><label class="option-label"><input type="radio" name="q1" value="A"> A. A cat</label><label class="option-label"><input type="radio" name="q1" value="B"> B. A girl</label><label class="option-label"><input type="radio" name="q1" value="C"> C. A dog</label></div><div class="feedback" id="fb1"></div></div><div class="question-card"><div class="q-top"><span class="badge">2</span><span class="q-text">What does Lily wear?</span><button class="btn-audio" onclick="speakSingleText('What does Lily wear?')">🔊</button></div><div class="options"><label class="option-label"><input type="radio" name="q2" value="A"> A. A blue hat</label><label class="option-label"><input type="radio" name="q2" value="B"> B. A red hood</label><label class="option-label"><input type="radio" name="q2" value="C"> C. A yellow hat</label></div><div class="feedback" id="fb2"></div></div><div class="question-card"><div class="q-top"><span class="badge">3</span><span class="q-text">Where does Lily go?</span><button class="btn-audio" onclick="speakSingleText('Where does Lily go?')">🔊</button></div><div class="options"><label class="option-label"><input type="radio" name="q3" value="A"> A. To school</label><label class="option-label"><input type="radio" name="q3" value="B"> B. To her grandma's house</label><label class="option-label"><input type="radio" name="q3" value="C"> C. To the park</label></div><div class="feedback" id="fb3"></div></div><div class="question-card"><div class="q-top"><span class="badge">4</span><span class="q-text">Who does Lily see on the way?</span><button class="btn-audio" onclick="speakSingleText('Who does Lily see on the way?')">🔊</button></div><div class="options"><label class="option-label"><input type="radio" name="q4" value="A"> A. A rabbit</label><label class="option-label"><input type="radio" name="q4" value="B"> B. A wolf</label><label class="option-label"><input type="radio" name="q4" value="C"> C. A bird</label></div><div class="feedback" id="fb4"></div></div><div class="question-card"><div class="q-top"><span class="badge">5</span><span class="q-text">Is the wolf friendly?</span><button class="btn-audio" onclick="speakSingleText('Is the wolf friendly?')">🔊</button></div><div class="options"><label class="option-label"><input type="radio" name="q5" value="A"> A. Yes</label><label class="option-label"><input type="radio" name="q5" value="B"> B. No</label><label class="option-label"><input type="radio" name="q5" value="C"> C. We don't know</label></div><div class="feedback" id="fb5"></div></div><div class="question-card"><div class="q-top"><span class="badge">6</span><span class="q-text">What does Lily do?</span><button class="btn-audio" onclick="speakSingleText('What does Lily do?')">🔊</button></div><div class="options"><label class="option-label"><input type="radio" name="q6" value="A"> A. She hides</label><label class="option-label"><input type="radio" name="q6" value="B"> B. She runs home</label><label class="option-label"><input type="radio" name="q6" value="C"> C. She stays</label></div><div class="feedback" id="fb6"></div></div><div class="question-card"><div class="q-top"><span class="badge">7</span><span class="q-text">Read and Guess! What is the main idea of the story? Choose the best title.</span><button class="btn-audio" onclick="speakSingleText('Read and Guess! What is the main idea of the story? Choose the best title.')">🔊</button></div><div class="options"><label class="option-label"><input type="radio" name="q7" value="A"> A. A Day at the Beach</label><label class="option-label"><input type="radio" name="q7" value="B"> B. Little Red Riding Hood</label><label class="option-label"><input type="radio" name="q7" value="C"> C. A Picnic in the Forest</label></div><div class="feedback" id="fb7"></div></div>
+    <div class="controls">
+        <button class="btn-check" onclick="checkAnswers()">✅ Check Answers (Ellenőrzés)</button>
+    </div>
+</div>
+<script>
+
+let isPlayingFull = false;
+let currentSentenceIndex = 0;
+
+function updateSpeedLabel(val) {
+    document.getElementById('speed-val').innerText = parseFloat(val).toFixed(2) + 'x';
+}
+
+function getSpeechRate() {
+    const slider = document.getElementById('rate-slider');
+    return slider ? parseFloat(slider.value) : 0.85;
+}
+
+function clearHighlights() {
+    document.querySelectorAll('.sentence').forEach(el => el.classList.remove('speaking'));
+}
+
+function speakSingleText(text, element = null) {
+    stopSpeech();
+    if (element) element.classList.add('speaking');
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    utterance.rate = getSpeechRate();
+    utterance.onend = () => { if (element) element.classList.remove('speaking'); };
+    utterance.onerror = () => { if (element) element.classList.remove('speaking'); };
+    window.speechSynthesis.speak(utterance);
+}
+
+function speakFullStory(containerId = 'story-container') {
+    stopSpeech();
+    isPlayingFull = true;
+    currentSentenceIndex = 0;
+    playNextSentence(containerId);
+}
+
+function playNextSentence(containerId) {
+    if (!isPlayingFull) return;
+    const container = document.getElementById(containerId);
+    const sentences = container.querySelectorAll('.sentence');
+    if (currentSentenceIndex >= sentences.length) {
+        stopSpeech();
+        return;
+    }
+    clearHighlights();
+    const currentEl = sentences[currentSentenceIndex];
+    currentEl.classList.add('speaking');
+    const utterance = new SpeechSynthesisUtterance(currentEl.innerText);
+    utterance.lang = 'en-US';
+    utterance.rate = getSpeechRate();
+    utterance.onend = () => {
+        if (isPlayingFull) {
+            currentSentenceIndex++;
+            playNextSentence(containerId);
+        }
+    };
+    utterance.onerror = () => { stopSpeech(); };
+    window.speechSynthesis.speak(utterance);
+}
+
+function stopSpeech() {
+    isPlayingFull = false;
+    window.speechSynthesis.cancel();
+    clearHighlights();
+}
+
+
+function checkAnswers() {
+    const answers = {1:'B', 2:'B', 3:'B', 4:'B', 5:'B', 6:'B', 7:'B'};
+    for (let i = 1; i <= 7; i++) {
+        const sel = document.querySelector(`input[name="q${i}"]:checked`);
+        const fb = document.getElementById(`fb${i}`);
+        if (sel && sel.value === answers[i]) {
+            fb.innerHTML = "✅ Helyes!"; fb.style.color = "#2e7d32";
+        } else {
+            fb.innerHTML = `❌ Helytelen! A helyes válasz: ${answers[i]}.`; fb.style.color = "#c62828";
+        }
+    }
+}
+
+</script>
+</body>
+</html>

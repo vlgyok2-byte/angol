@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Present Perfect vs. Past Perfect – Angol Alapfokú (B1) Nyelvvizsga Felkészítő</title>
+    <style>
+        :root {
+            --pp-primary: #6a1b9a;
+            --pp-light: #f3e5f5;
+            --pp-border: #ab47bc;
+            --pastp-primary: #1b5e20;
+            --pastp-light: #e8f5e9;
+            --pastp-border: #4caf50;
+            --bg-color: #f4f6f9;
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+            --card-bg: #ffffff;
+            --accent: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.9rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 1.05rem;
+            color: #cbd5e1;
+            max-width: 750px;
+            margin: 0 auto 15px auto;
+        }
+
+        .audio-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            background: rgba(255,255,255,0.1);
+            padding: 12px 20px;
+            border-radius: 12px;
+            max-width: 700px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .audio-controls label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .audio-controls select, .audio-controls input[type="range"] {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            background: white;
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: #2563eb;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Theory Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 850px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-top: 6px solid #ccc;
+        }
+
+        .card.pp {
+            border-top-color: var(--pp-primary);
+        }
+
+        .card.pastp {
+            border-top-color: var(--pastp-primary);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card.pp h2 { color: var(--pp-primary); }
+        .card.pastp h2 { color: var(--pastp-primary); }
+
+        .badge {
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .pp .badge { background: var(--pp-primary); }
+        .pastp .badge { background: var(--pastp-primary); }
+
+        .box {
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .pp .box { background: var(--pp-light); border: 1px solid var(--pp-border); }
+        .pastp .box { background: var(--pastp-light); border: 1px solid var(--pastp-border); }
+
+        .box h3 {
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+
+        .formula-list {
+            list-style: none;
+        }
+
+        .formula-list li {
+            margin-bottom: 8px;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .kw-tag {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .kw-tag:hover {
+            transform: scale(1.05);
+        }
+
+        .pp .kw-tag { background: var(--pp-primary); color: white; }
+        .pastp .kw-tag { background: var(--pastp-primary); color: white; }
+
+        .exam-tip {
+            background: #fffbeb;
+            border-left: 5px solid #f59e0b;
+            padding: 18px 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .exam-tip h3 {
+            color: #b45309;
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+        }
+
+        /* Sentences Comparison */
+        .sentence-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+        }
+
+        .btn-action {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.95rem;
+        }
+
+        .btn-action:hover { background: #1d4ed8; }
+        .btn-stop { background: #dc2626; }
+        .btn-stop:hover { background: #b91c1c; }
+
+        .pair-card {
+            background: white;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            display: grid;
+            grid-template-columns: 40px 1fr 1fr;
+            gap: 16px;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .pair-card.speaking {
+            background: #eff6ff;
+            border: 2px solid #3b82f6;
+        }
+
+        @media (max-width: 768px) {
+            .pair-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pair-num {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #64748b;
+            text-align: center;
+            background: #f1f5f9;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            border-radius: 50%;
+        }
+
+        .sent-box {
+            padding: 12px 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sent-pp {
+            background: #faf5ff;
+            border-left: 4px solid var(--pp-primary);
+        }
+
+        .sent-pastp {
+            background: #f0fdf4;
+            border-left: 4px solid var(--pastp-primary);
+        }
+
+        .sent-text {
+            flex: 1;
+        }
+
+        .en-text {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #0f172a;
+            display: block;
+        }
+
+        .hu-text {
+            font-size: 0.9rem;
+            color: #475569;
+            display: block;
+            margin-top: 3px;
+        }
+
+        .speak-btn {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .speak-btn:hover {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+            transform: scale(1.08);
+        }
+
+        /* Quiz Section */
+        .quiz-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quiz-item {
+            padding: 16px;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 12px;
+        }
+
+        .quiz-item p {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+        }
+
+        .quiz-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .quiz-opt {
+            padding: 8px 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .quiz-opt:hover {
+            border-color: #2563eb;
+        }
+
+        .quiz-opt.correct {
+            background: #dcfce7;
+            border-color: #16a34a;
+            color: #15803d;
+        }
+
+        .quiz-opt.wrong {
+            background: #fee2e2;
+            border-color: #dc2626;
+            color: #b91c1c;
+        }
+
+        .quiz-feedback {
+            margin-top: 8px;
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🇬🇧 Angol Alapfokú (B1) Nyelvvizsga Felkészítő</h1>
+        <p><strong>Present Perfect</strong> (Befejezett jelen) vs. <strong>Past Perfect</strong> (Befejezett múlt) – Részletes magyar magyarázattal, a kép összes példamondatával és hangos felolvasással.</p>
+        
+        <div class="audio-controls">
+            <label for="voiceSelect">🗣️ Hang kiválasztása:</label>
+            <select id="voiceSelect"></select>
+            <label for="rateRange">⚡ Sebesség: <span id="rateVal">0.9x</span></label>
+            <input type="range" id="rateRange" min="0.6" max="1.3" step="0.1" value="0.9">
+        </div>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('theory')">📘 1. Nyelvtani magyarázat</button>
+        <button class="tab-btn" onclick="switchTab('sentences')">🔊 2. A 20 mondatpár (Hangos hallgatás)</button>
+        <button class="tab-btn" onclick="switchTab('quiz')">✍️ 3. Nyelvvizsga gyakorló teszt</button>
+    </div>
+
+    <!-- TAB 1: THEORY -->
+    <div id="theory" class="section active">
+        <div class="exam-tip">
+            <h3>💡 Alapfokú (B1) Nyelvvizsga Aranyszabály: Mi a fő különbség?</h3>
+            <p>Mindkét igeidő a <strong>3. alakot (V³ / Past Participle)</strong> használja, de más a viszonyítási pontjuk:</p>
+            <ul style="margin-left: 20px; margin-top: 6px;">
+                <li><strong>Present Perfect (have/has + V³):</strong> A múltban történt, de <strong>MOST (a jelenben) van eredménye</strong>, vagy még tart. (Pl. <em>Megcsináltam a házit – itt van kész, mehetünk játszani.</em>)</li>
+                <li><strong>Past Perfect (had + V³):</strong> A "múlt előtti múlt". Két múltbeli esemény közül <strong>az történt korábban</strong>. (Pl. <em>Mire hazaértél, már megcsináltam a házit.</em>)</li>
+            </ul>
+        </div>
+
+        <div class="grid-2">
+            <!-- Present Perfect Card -->
+            <div class="card pp">
+                <h2>Present Perfect Tense <span class="badge">Befejezett jelen</span></h2>
+                
+                <div class="box">
+                    <h3>📌 Mikor használjuk? (Definíció)</h3>
+                    <p><strong>Angolul:</strong> <em>"It describes an action that has been completed recently or an action that happened in the past but has a connection with the present."</em> <button class="speak-btn" style="display:inline-flex; width:28px; height:28px; font-size:0.85rem;" onclick="speakText('It describes an action that has been completed recently or an action that happened in the past but has a connection with the present.')">🔊</button></p>
+                    <p style="margin-top:8px;"><strong>Magyarul:</strong> Olyan cselekvést fejez ki, amely nemrég fejeződött be, vagy a múltban történt, de <strong>kapcsolata van a jelennel</strong> (látszik az eredménye, vagy nem mondjuk meg, pontosan mikor történt).</p>
+                </div>
+
+                <div class="box">
+                    <h3>🧱 Mondatszerkezet (Structure)</h3>
+                    <ul class="formula-list">
+                        <li><strong>✅ Kijelentő (Affirmative):</strong> Alany + <code>have / has</code> + <strong>V³</strong> + Tárgy<br>
+                        <small><em>(He/She/It esetén <strong>has</strong>, egyébként <strong>have</strong>!)</em></small></li>
+                        <li><strong>❌ Tagadó (Negative):</strong> Alany + <code>haven't / hasn't</code> + <strong>V³</strong> + Tárgy</li>
+                        <li><strong>❓ Kérdő (Interrogative):</strong> <code>Have / Has</code> + Alany + <strong>V³</strong> + Tárgy?</li>
+                    </ul>
+                </div>
+
+                <div class="box">
+                    <h3>🔑 Jelzőszavak (Identifying words) – Kattints a kiejtéshez!</h3>
+                    <div class="keywords">
+                        <span class="kw-tag" onclick="speakText('already')">🔊 already (már)</span>
+                        <span class="kw-tag" onclick="speakText('just')">🔊 just (éppen most)</span>
+                        <span class="kw-tag" onclick="speakText('yet')">🔊 yet (még nem / már?)</span>
+                        <span class="kw-tag" onclick="speakText('ever')">🔊 ever (valaha)</span>
+                        <span class="kw-tag" onclick="speakText('never')">🔊 never (soha)</span>
+                        <span class="kw-tag" onclick="speakText('recently')">🔊 recently (mostanában)</span>
+                        <span class="kw-tag" onclick="speakText('so far')">🔊 so far (eddig)</span>
+                        <span class="kw-tag" onclick="speakText('since')">🔊 since (valami óta)</span>
+                        <span class="kw-tag" onclick="speakText('for')">🔊 for (valamennyi ideje)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Past Perfect Card -->
+            <div class="card pastp">
+                <h2>Past Perfect Tense <span class="badge">Befejezett múlt</span></h2>
+                
+                <div class="box">
+                    <h3>📌 Mikor használjuk? (Definíció)</h3>
+                    <p><strong>Angolul:</strong> <em>"It describes an action that had been completed before another action or a particular time in the past."</em> <button class="speak-btn" style="display:inline-flex; width:28px; height:28px; font-size:0.85rem;" onclick="speakText('It describes an action that had been completed before another action or a particular time in the past.')">🔊</button></p>
+                    <p style="margin-top:8px;"><strong>Magyarul:</strong> Olyan cselekvést fejez ki, amely <strong>egy másik múltbeli cselekvés vagy egy adott múltbeli időpont ELŐTT</strong> már befejeződött. (Magyarul gyakran a <em>"már ...-t"</em> szerkezettel fordítjuk.)</p>
+                </div>
+
+                <div class="box">
+                    <h3>🧱 Mondatszerkezet (Structure)</h3>
+                    <ul class="formula-list">
+                        <li><strong>✅ Kijelentő (Affirmative):</strong> Alany + <code>had</code> + <strong>V³</strong> + Tárgy<br>
+                        <small><em>(Jó hír: minden személyben ugyanaz, mindig <strong>had</strong>!)</em></small></li>
+                        <li><strong>❌ Tagadó (Negative):</strong> Alany + <code>had not (hadn't)</code> + <strong>V³</strong> + Tárgy</li>
+                        <li><strong>❓ Kérdő (Interrogative):</strong> <code>Had</code> + Alany + <strong>V³</strong> + Tárgy?</li>
+                    </ul>
+                </div>
+
+                <div class="box">
+                    <h3>🔑 Jelzőszavak (Identifying words) – Kattints a kiejtéshez!</h3>
+                    <div class="keywords">
+                        <span class="kw-tag" onclick="speakText('before')">🔊 before (mielőtt)</span>
+                        <span class="kw-tag" onclick="speakText('after')">🔊 after (miután)</span>
+                        <span class="kw-tag" onclick="speakText('already')">🔊 already (már)</span>
+                        <span class="kw-tag" onclick="speakText('by the time')">🔊 by the time (mire)</span>
+                        <span class="kw-tag" onclick="speakText('until then')">🔊 until then (addig)</span>
+                        <span class="kw-tag" onclick="speakText('when')">🔊 when (amikor)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: 20 SENTENCES -->
+    <div id="sentences" class="section">
+        <div class="sentence-controls">
+            <div>
+                <strong>🎧 Hallgasd meg a 20 mondatpárt!</strong> Kattints a hangszóró ikonra (🔊) bármelyik mondat mellett, vagy indítsd el az összes lejátszását sorban.
+            </div>
+            <div style="display:flex; gap:10px;">
+                <button class="btn-action" onclick="playAllPairs()">▶️ Összes lejátszása sorban</button>
+                <button class="btn-action btn-stop" onclick="stopSpeech()">⏹️ Leállítás</button>
+            </div>
+        </div>
+
+        <div id="sentencesContainer"></div>
+    </div>
+
+    <!-- TAB 3: QUIZ -->
+    <div id="quiz" class="section">
+        <div class="quiz-card">
+            <h2 style="margin-bottom: 10px; color: #1e293b;">✍️ Nyelvvizsga Gyakorló Teszt</h2>
+            <p style="color: #475569; margin-bottom: 20px;">Válaszd ki a helyes igeidőt a jelzőszavak és a szövegkörnyezet alapján!</p>
+            <div id="quizContainer"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const sentencePairs = [
+        {
+            num: 1,
+            pp_en: "I have completed my homework.",
+            pp_hu: "Befejeztem a házi feladatomat. (Most kész van.)",
+            pastp_en: "I had completed my homework.",
+            pastp_hu: "Befejeztem a házi feladatomat (mielőtt pl. elmentem otthonról)."
+        },
+        {
+            num: 2,
+            pp_en: "She has cooked food.",
+            pp_hu: "Főzött ételt. (Itt van az asztalon, ehetünk.)",
+            pastp_en: "She had cooked food.",
+            pastp_hu: "Főzött ételt (mire a vendégek megérkeztek)."
+        },
+        {
+            num: 3,
+            pp_en: "He has written a letter.",
+            pp_hu: "Írt egy levelet.",
+            pastp_en: "He had written a letter.",
+            pastp_hu: "Írt egy levelet (mielőtt postára ment)."
+        },
+        {
+            num: 4,
+            pp_en: "They have played football.",
+            pp_hu: "Fociztak. (Pl. most fáradtak / koszos a cipőjük.)",
+            pastp_en: "They had played football.",
+            pastp_hu: "Fociztak (mielőtt eleredt az eső)."
+        },
+        {
+            num: 5,
+            pp_en: "We have visited Delhi.",
+            pp_hu: "Járuk már Delhiben. (Élettapasztalat a jelenig.)",
+            pastp_en: "We had visited Delhi.",
+            pastp_hu: "Jártunk már Delhiben (azelőtt az év előtt)."
+        },
+        {
+            num: 6,
+            pp_en: "You have done a great job.",
+            pp_hu: "Nagyszerű munkát végeztél!",
+            pastp_en: "You had done a great job.",
+            pastp_hu: "Nagyszerű munkát végeztél (akkor, az előtt)."
+        },
+        {
+            num: 7,
+            pp_en: "The teacher has taught the lesson.",
+            pp_hu: "A tanár leadta a tananyagot / megtartotta az órát.",
+            pastp_en: "The teacher had taught the lesson.",
+            pastp_hu: "A tanár már leadta a tananyagot (mire becsengettek)."
+        },
+        {
+            num: 8,
+            pp_en: "My father has bought a new car.",
+            pp_hu: "Édesapám vett egy új autót. (Ott áll a garázsban.)",
+            pastp_en: "My father had bought a new car.",
+            pastp_hu: "Édesapám vett egy új autót (mielőtt eladta a régit)."
+        },
+        {
+            num: 9,
+            pp_en: "She has finished her work.",
+            pp_hu: "Befejezte a munkáját. (Most már szabad.)",
+            pastp_en: "She had finished her work.",
+            pastp_hu: "Befejezte a munkáját (mielőtt hazaindult)."
+        },
+        {
+            num: 10,
+            pp_en: "I have seen this movie.",
+            pp_hu: "Láttam már ezt a filmet.",
+            pastp_en: "I had seen that movie.",
+            pastp_hu: "Láttam már azt a filmet (mielőtt a tévében adták)."
+        },
+        {
+            num: 11,
+            pp_en: "The children have cleaned the classroom.",
+            pp_hu: "A gyerekek kitakarították az osztálytermet. (Most tiszta.)",
+            pastp_en: "The children had cleaned the classroom.",
+            pastp_hu: "A gyerekek kitakarították az osztálytermet (mire a tanár bejött)."
+        },
+        {
+            num: 12,
+            pp_en: "He has lost his mobile phone.",
+            pp_hu: "Elvesztette a mobiltelefonját. (Most sincs meg.)",
+            pastp_en: "He had lost his mobile phone.",
+            pastp_hu: "Elvesztette a mobiltelefonját (ezért nem tudott felhívni)."
+        },
+        {
+            num: 13,
+            pp_en: "We have planted many trees.",
+            pp_hu: "Sok fát ültettünk.",
+            pastp_en: "We had planted many trees.",
+            pastp_hu: "Sok fát ültettünk (mielőtt beköszöntött a tél)."
+        },
+        {
+            num: 14,
+            pp_en: "Rina has prepared dinner.",
+            pp_hu: "Rina elkészítette a vacsorát.",
+            pastp_en: "Rina had prepared dinner.",
+            pastp_hu: "Rina elkészítette a vacsorát (mire hazaértünk)."
+        },
+        {
+            num: 15,
+            pp_en: "The train has arrived at the station.",
+            pp_hu: "A vonat megérkezett az állomásra. (Most ott áll.)",
+            pastp_en: "The train had arrived at the station.",
+            pastp_hu: "A vonat már megérkezett az állomásra (mire kiértünk)."
+        },
+        {
+            num: 16,
+            pp_en: "They have won the match.",
+            pp_hu: "Megnyerték a meccset! (Most ünnepelnek.)",
+            pastp_en: "They had won the match.",
+            pastp_hu: "Megnyerték a meccset (mielőtt a díjátadó elkezdődött)."
+        },
+        {
+            num: 17,
+            pp_en: "I have never visited Mumbai.",
+            pp_hu: "Még sosem jártam Mumbaiban. (Egészen mostanáig.)",
+            pastp_en: "I had never visited Mumbai before.",
+            pastp_hu: "Azelőtt még sosem jártam Mumbaiban."
+        },
+        {
+            num: 18,
+            pp_en: "Have you completed your assignment?",
+            pp_hu: "Befejezted a beadandódat / feladatodat?",
+            pastp_en: "Had you completed your assignment?",
+            pastp_hu: "Befejezted már a feladatodat (mire lejárt a határidő)?"
+        },
+        {
+            num: 19,
+            pp_en: "She has not received my message.",
+            pp_hu: "Nem kapta meg az üzenetemet. (Még mindig nem.)",
+            pastp_en: "She had not received my message.",
+            pastp_hu: "Nem kapta meg az üzenetemet (amikor találkoztunk)."
+        },
+        {
+            num: 20,
+            pp_en: "The students have understood the lesson.",
+            pp_hu: "A diákok megértették a leckét.",
+            pastp_en: "The students had understood the lesson.",
+            pastp_hu: "A diákok megértették a leckét (mielőtt megírták a dolgozatot)."
+        }
+    ];
+
+    const quizQuestions = [
+        {
+            q: "1. By the time we arrived at the station, the train ______.",
+            options: ["has arrived", "had arrived", "have arrived"],
+            correct: 1,
+            explanation: "Helyes: 'had arrived'. A 'By the time' (mire) jelzőszó és a múlt idejű 'arrived' miatt a korábbi múltbeli eseményhez Past Perfect kell!"
+        },
+        {
+            q: "2. I can't call him because he ______ his mobile phone.",
+            options: ["has lost", "had lost", "have lost"],
+            correct: 0,
+            explanation: "Helyes: 'has lost'. Jelen idejű következménye van ('can't call him' = most nem tudom felhívni), és 'he' után 'has' áll."
+        },
+        {
+            q: "3. ______ you ever ______ to London?",
+            options: ["Had / been", "Have / been", "Has / been"],
+            correct: 1,
+            explanation: "Helyes: 'Have / been'. Az 'ever' (valaha) élettapasztalatra kérdez rá a jelenig, ezért Present Perfectet használunk."
+        },
+        {
+            q: "4. She went to bed after she ______ her homework.",
+            options: ["has completed", "completed", "had completed"],
+            correct: 2,
+            explanation: "Helyes: 'had completed'. Az 'after' (miután) után az előidejű cselekvést Past Perfecttel fejezzük ki."
+        },
+        {
+            q: "5. Look! The children ______ the classroom. It's so clean now!",
+            options: ["have cleaned", "had cleaned", "has cleaned"],
+            correct: 0,
+            explanation: "Helyes: 'have cleaned'. A 'Look!' és a 'now' jelzi, hogy a cselekvésnek a jelenben látható eredménye van, a 'children' pedig többes szám."
+        },
+        {
+            q: "6. I ______ never ______ Mumbai before I moved to India in 2020.",
+            options: ["have / visited", "had / visited", "has / visited"],
+            correct: 1,
+            explanation: "Helyes: 'had / visited'. A 2020-as költözés (múlt idő) előtti tapasztalatról van szó ('before')."
+        }
+    ];
+
+    // Speech Synthesis Setup
+    let synth = window.speechSynthesis;
+    let voices = [];
+    let isPlayingAll = false;
+
+    function populateVoices() {
+        voices = synth.getVoices().filter(v => v.lang.startsWith('en'));
+        const voiceSelect = document.getElementById('voiceSelect');
+        voiceSelect.innerHTML = '';
+        if (voices.length === 0) {
+            const opt = document.createElement('option');
+            opt.textContent = 'Alapértelmezett angol hang';
+            voiceSelect.appendChild(opt);
+            return;
+        }
+        voices.forEach((voice, index) => {
+            const option = document.createElement('option');
+            option.textContent = `${voice.name} (${voice.lang})`;
+            option.value = index;
+            if (voice.lang === 'en-GB' || voice.lang === 'en-US') {
+                option.selected = true;
+            }
+            voiceSelect.appendChild(option);
+        });
+    }
+
+    populateVoices();
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    document.getElementById('rateRange').addEventListener('input', function() {
+        document.getElementById('rateVal').textContent = this.value + 'x';
+    });
+
+    function speakText(text, callback) {
+        synth.cancel();
+        const utterThis = new SpeechSynthesisUtterance(text);
+        const selectedIndex = document.getElementById('voiceSelect').value;
+        if (voices[selectedIndex]) {
+            utterThis.voice = voices[selectedIndex];
+        } else {
+            utterThis.lang = 'en-US';
+        }
+        utterThis.rate = parseFloat(document.getElementById('rateRange').value);
+        if (callback) {
+            utterThis.onend = callback;
+        }
+        synth.speak(utterThis);
+    }
+
+    function stopSpeech() {
+        isPlayingAll = false;
+        synth.cancel();
+        document.querySelectorAll('.pair-card').forEach(c => c.classList.remove('speaking'));
+    }
+
+    function playAllPairs() {
+        stopSpeech();
+        isPlayingAll = true;
+        let idx = 0;
+
+        function playNext() {
+            if (!isPlayingAll || idx >= sentencePairs.length) {
+                stopSpeech();
+                return;
+            }
+            document.querySelectorAll('.pair-card').forEach(c => c.classList.remove('speaking'));
+            const card = document.getElementById('pair-' + idx);
+            if (card) {
+                card.classList.add('speaking');
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            const pair = sentencePairs[idx];
+            speakText(pair.pp_en, () => {
+                if (!isPlayingAll) return;
+                setTimeout(() => {
+                    speakText(pair.pastp_en, () => {
+                        if (!isPlayingAll) return;
+                        idx++;
+                        setTimeout(playNext, 800);
+                    });
+                }, 500);
+            });
+        }
+        playNext();
+    }
+
+    // Render Sentences
+    const sentencesContainer = document.getElementById('sentencesContainer');
+    sentencePairs.forEach((pair, index) => {
+        const div = document.createElement('div');
+        div.className = 'pair-card';
+        div.id = 'pair-' + index;
+        div.innerHTML = `
+            <div class="pair-num">${pair.num}</div>
+            <div class="sent-box sent-pp">
+                <div class="sent-text">
+                    <span class="en-text">${pair.pp_en}</span>
+                    <span class="hu-text">${pair.pp_hu}</span>
+                </div>
+                <button class="speak-btn" title="Meghallgatás" onclick="speakText('${pair.pp_en.replace(/'/g, "\'")}')">🔊</button>
+            </div>
+            <div class="sent-box sent-pastp">
+                <div class="sent-text">
+                    <span class="en-text">${pair.pastp_en}</span>
+                    <span class="hu-text">${pair.pastp_hu}</span>
+                </div>
+                <button class="speak-btn" title="Meghallgatás" onclick="speakText('${pair.pastp_en.replace(/'/g, "\'")}')">🔊</button>
+            </div>
+        `;
+        sentencesContainer.appendChild(div);
+    });
+
+    // Render Quiz
+    const quizContainer = document.getElementById('quizContainer');
+    quizQuestions.forEach((item, qIdx) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'quiz-item';
+        let optsHtml = item.options.map((opt, oIdx) => 
+            `<button class="quiz-opt" onclick="checkAnswer(${qIdx}, ${oIdx}, this)">${opt}</button>`
+        ).join('');
+
+        qDiv.innerHTML = `
+            <p>${item.q}</p>
+            <div class="quiz-options" id="q-opts-${qIdx}">${optsHtml}</div>
+            <div class="quiz-feedback" id="q-fb-${qIdx}"></div>
+        `;
+        quizContainer.appendChild(qDiv);
+    });
+
+    function checkAnswer(qIdx, oIdx, btn) {
+        const item = quizQuestions[qIdx];
+        const parent = document.getElementById(`q-opts-${qIdx}`);
+        const fb = document.getElementById(`q-fb-${qIdx}`);
+        const buttons = parent.querySelectorAll('.quiz-opt');
+
+        buttons.forEach(b => {
+            b.classList.remove('correct', 'wrong');
+        });
+
+        if (oIdx === item.correct) {
+            btn.classList.add('correct');
+            fb.innerHTML = `<span style="color:#15803d;">✅ ${item.explanation}</span>`;
+        } else {
+            btn.classList.add('wrong');
+            buttons[item.correct].classList.add('correct');
+            fb.innerHTML = `<span style="color:#b91c1c;">❌ Nem egészen. ${item.explanation}</span>`;
+        }
+    }
+
+    // Tab switching
+    function switchTab(tabId) {
+        stopSpeech();
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        event.target.classList.add('active');
+    }
+</script>
+
+</body>
+</html>

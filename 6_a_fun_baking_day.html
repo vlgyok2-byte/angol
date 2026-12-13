@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6. A Fun Baking Day</title>
+<style>
+    body { font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, sans-serif; background: linear-gradient(135deg, #e0f7fa 0%, #e8f5e9 100%); color: #2c3e50; margin: 0; padding: 20px; display: flex; justify-content: center; }
+    .container { max-width: 780px; width: 100%; background: #ffffff; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); padding: 30px; border: 4px solid #81c784; }
+    header { text-align: center; margin-bottom: 20px; }
+    h1 { color: #1565c0; margin: 0; font-size: 28px; }
+    .subtitle { background: #ffca28; color: #d84315; display: inline-block; padding: 5px 20px; border-radius: 20px; font-weight: bold; margin-top: 8px; }
+    .story-box { background: #f1f8e9; border: 2px solid #aed581; border-radius: 15px; padding: 20px; margin-bottom: 25px; }
+    .story-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .story-title { font-size: 22px; color: #2e7d32; font-weight: bold; margin: 0; }
+    .speed-control { background: #ffffff; border: 2px solid #c5e1a5; border-radius: 12px; padding: 8px 15px; margin-bottom: 15px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; font-weight: bold; color: #33691e; }
+    .speed-control input[type="range"] { flex-grow: 1; max-width: 200px; cursor: pointer; accent-color: #0288d1; }
+    .story-text { font-size: 19px; line-height: 1.8; color: #1b5e20; }
+    .sentence { cursor: pointer; padding: 3px 6px; border-radius: 6px; transition: background 0.2s, box-shadow 0.2s; }
+    .sentence:hover { background: #dcedc8; }
+    .sentence.active-reading { background: #fff59d !important; color: #000; box-shadow: 0 0 0 2px #fbc02d; font-weight: bold; }
+    .btn-audio { background: #0288d1; color: white; border: none; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-size: 14px; font-weight: bold; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-audio:hover { background: #0277bd; }
+    .btn-stop { background: #e53935; }
+    .btn-stop:hover { background: #c62828; }
+    .section-title { text-align: center; background: #fff9c4; padding: 10px; border-radius: 12px; color: #f57f17; font-size: 19px; margin-bottom: 20px; border: 2px dashed #fbc02d; font-weight: bold; }
+    .q-card { padding: 15px; border-radius: 15px; margin-bottom: 14px; border: 2px solid #e0e0e0; background: #fafafa; }
+    .q-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .num-badge { background: #ec407a; color: white; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+    .q-text { font-size: 17px; font-weight: bold; flex-grow: 1; }
+    input[type="text"], select { padding: 10px 14px; font-size: 16px; border: 2px solid #bdbdbd; border-radius: 10px; font-family: inherit; width: 100%; box-sizing: border-box; }
+    .options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .opt-btn { background: #fff; border: 2px solid #90caf9; border-radius: 10px; padding: 8px 14px; cursor: pointer; font-size: 15px; font-weight: bold; font-family: inherit; transition: 0.2s; }
+    .opt-btn:hover { background: #e3f2fd; }
+    .opt-btn.selected { background: #1976d2; color: white; border-color: #1565c0; }
+    .feedback { font-size: 15px; font-weight: bold; margin-top: 6px; }
+    .controls { text-align: center; margin-top: 25px; }
+    .btn-check { background: #43a047; color: white; border: none; padding: 12px 30px; font-size: 18px; border-radius: 25px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 10px rgba(67,160,71,0.3); }
+    .btn-check:hover { background: #388e3c; }
+    .order-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .step-card { background: #fff8e1; border: 2px solid #ffe082; border-radius: 14px; padding: 12px; text-align: center; }
+    .step-badge { background: #ab47bc; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 14px; display: inline-block; margin-bottom: 6px; }
+    .step-emoji { font-size: 34px; margin: 4px 0; }
+    .order-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; background: #f3e5f5; padding: 14px; border-radius: 14px; border: 2px solid #ce93d8; }
+    .order-select { width: 70px !important; text-align: center; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header><h1>Sunday English Practice</h1><div class="subtitle">Reading Comprehension</div></header>
+    <div class="story-box">
+        <div class="story-header">
+            <h2 class="story-title">🍪 A Fun Baking Day</h2>
+            <div>
+                <button class="btn-audio" onclick="speakFullStory()">🔊 Listen to Story</button>
+                <button class="btn-audio btn-stop" onclick="stopSpeech()">⏹ Stop</button>
+            </div>
+        </div>
+        <div class="speed-control">
+            <span>🐢 Felolvasási sebesség:</span>
+            <input type="range" id="rate-slider" min="0.5" max="1.3" step="0.05" value="0.85">
+            <span id="rate-value">0.85x</span>
+        </div>
+        <p class="story-text" id="story-container">
+            <span class="sentence" onclick="speakSingle(this.innerText, this)">On Saturday morning, Mia decided to bake cookies.</span>
+            <span class="sentence" onclick="speakSingle(this.innerText, this)">First, she put on her apron.</span>
+            <span class="sentence" onclick="speakSingle(this.innerText, this)">Next, she mixed the ingredients in a big bowl.</span>
+            <span class="sentence" onclick="speakSingle(this.innerText, this)">Then, she put the cookies on a tray and baked them in the oven.</span>
+            <span class="sentence" onclick="speakSingle(this.innerText, this)">After a while, the cookies were ready.</span>
+            <span class="sentence" onclick="speakSingle(this.innerText, this)">Finally, Mia shared the delicious cookies with her family.</span>
+            <span class="sentence" onclick="speakSingle(this.innerText, this)">They all enjoyed them!</span>
+        </p>
+        <small style="color:#558b2f;">💡 Tipp: Kattints bármelyik mondatra a külön meghallgatáshoz!</small>
+    </div>
+
+    <div class="section-title">🔢 Put the pictures in the correct order (1 – 5)</div>
+    <div class="order-grid">
+        <div class="step-card">
+            <div class="step-badge">Picture A</div>
+            <div class="step-emoji">🥣</div>
+            <div>Mia mixes the ingredients in a big bowl.</div>
+            <button class="btn-audio" style="margin-top:8px;" onclick="speakSingle('Picture A: Mia mixes the ingredients in a big bowl.')">🔊</button>
+        </div>
+        <div class="step-card">
+            <div class="step-badge">Picture B</div>
+            <div class="step-emoji">👨‍👩‍👧‍👦🍪</div>
+            <div>Mia shares the cookies with her family.</div>
+            <button class="btn-audio" style="margin-top:8px;" onclick="speakSingle('Picture B: Mia shares the cookies with her family.')">🔊</button>
+        </div>
+        <div class="step-card">
+            <div class="step-badge">Picture C</div>
+            <div class="step-emoji">👩‍🍳🔥</div>
+            <div>Mia puts the tray of cookies in the oven.</div>
+            <button class="btn-audio" style="margin-top:8px;" onclick="speakSingle('Picture C: Mia puts the tray of cookies in the oven.')">🔊</button>
+        </div>
+        <div class="step-card">
+            <div class="step-badge">Picture D</div>
+            <div class="step-emoji">👗🎀</div>
+            <div>Mia puts on her apron.</div>
+            <button class="btn-audio" style="margin-top:8px;" onclick="speakSingle('Picture D: Mia puts on her apron.')">🔊</button>
+        </div>
+        <div class="step-card">
+            <div class="step-badge">Picture E</div>
+            <div class="step-emoji">♨️🍪</div>
+            <div>The warm cookies are ready on the tray.</div>
+            <button class="btn-audio" style="margin-top:8px;" onclick="speakSingle('Picture E: The warm cookies are ready on the tray.')">🔊</button>
+        </div>
+    </div>
+
+    <div class="order-row">
+        <strong>The correct order:</strong>
+        <select id="s1" class="order-select"><option value="">-</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
+        <span>➡️</span>
+        <select id="s2" class="order-select"><option value="">-</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
+        <span>➡️</span>
+        <select id="s3" class="order-select"><option value="">-</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
+        <span>➡️</span>
+        <select id="s4" class="order-select"><option value="">-</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
+        <span>➡️</span>
+        <select id="s5" class="order-select"><option value="">-</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
+    </div>
+    <div id="fb-order" class="feedback" style="text-align:center; margin-top:12px;"></div>
+
+    <div class="controls"><button class="btn-check" onclick="checkOrder()">✅ Check Answers (Ellenőrzés)</button></div>
+</div>
+<script>
+
+    let isReadingAll = false;
+    let currentIndex = 0;
+    const rateSlider = document.getElementById('rate-slider');
+    const rateValue = document.getElementById('rate-value');
+
+    if (rateSlider) {
+        rateSlider.addEventListener('input', () => {
+            rateValue.textContent = parseFloat(rateSlider.value).toFixed(2) + 'x';
+        });
+    }
+
+    function clearHighlights(containerId = 'story-container') {
+        const scope = document.getElementById(containerId) || document;
+        scope.querySelectorAll('.sentence').forEach(s => s.classList.remove('active-reading'));
+    }
+
+    function speakSingle(text, element = null) {
+        stopSpeech();
+        if (element) element.classList.add('active-reading');
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = rateSlider ? parseFloat(rateSlider.value) : 0.85;
+        u.onend = () => { if (element) element.classList.remove('active-reading'); };
+        u.onerror = () => { if (element) element.classList.remove('active-reading'); };
+        window.speechSynthesis.speak(u);
+    }
+
+    function speakFullStory(containerId = 'story-container') {
+        stopSpeech();
+        const scope = document.getElementById(containerId);
+        const sentences = scope.querySelectorAll('.sentence');
+        if (!sentences.length) return;
+        isReadingAll = true;
+        currentIndex = 0;
+
+        function next() {
+            if (!isReadingAll || currentIndex >= sentences.length) {
+                isReadingAll = false;
+                clearHighlights(containerId);
+                return;
+            }
+            clearHighlights(containerId);
+            const el = sentences[currentIndex];
+            el.classList.add('active-reading');
+            const u = new SpeechSynthesisUtterance(el.innerText);
+            u.lang = 'en-US';
+            u.rate = rateSlider ? parseFloat(rateSlider.value) : 0.85;
+            u.onend = () => { currentIndex++; next(); };
+            u.onerror = () => { isReadingAll = false; clearHighlights(containerId); };
+            window.speechSynthesis.speak(u);
+        }
+        next();
+    }
+
+    function stopSpeech() {
+        isReadingAll = false;
+        window.speechSynthesis.cancel();
+        document.querySelectorAll('.sentence').forEach(s => s.classList.remove('active-reading'));
+    }
+
+function checkOrder() {
+    const vals = ['s1','s2','s3','s4','s5'].map(id => document.getElementById(id).value);
+    const correct = ['D','A','C','E','B'];
+    const fb = document.getElementById('fb-order');
+    if (JSON.stringify(vals) === JSON.stringify(correct)) {
+        fb.innerHTML = "✅ Helyes sorrend! (D → A → C → E → B)";
+        fb.style.color = "#2e7d32";
+    } else {
+        fb.innerHTML = "❌ Nem pontos. Helyes sorrend: D (kötény) → A (keverés) → C (sütőbe rakás) → E (kész süti) → B (megosztás a családdal).";
+        fb.style.color = "#c62828";
+    }
+}
+</script>
+</body></html>

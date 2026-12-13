@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Alapfokú nyelvvizsga — gyakorlólap</title>
+<style>
+  :root{--bg:#f7f9fc;--card:#fff;--accent:#0b74de;--good:#e6fbec;--bad:#fff0f0;--muted:#556}
+  body{font-family:Inter,system-ui,Roboto,Arial;margin:18px;background:var(--bg);color:#111}
+  .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 8px 24px rgba(10,20,40,0.06);max-width:980px;margin:0 auto 16px}
+  h1{color:var(--accent);margin:0 0 6px;font-size:1.4rem}
+  .small{font-size:.95rem;color:var(--muted)}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  button{background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+  button.ghost{background:#eef6ff;color:var(--accent);border:1px solid #d6eaff}
+  .q{padding:12px;border-radius:8px;background:linear-gradient(180deg,#fff,#fbfdff);margin-bottom:10px;border:1px solid #eef6ff}
+  input[type=text], textarea, select{padding:8px;border-radius:6px;border:1px solid #d1d7e0;width:100%;box-sizing:border-box}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .half{flex:1;min-width:220px}
+  .feedback{margin-top:8px;font-weight:600}
+  .correct{background:var(--good);border-left:6px solid #43b77a}
+  .wrong{background:var(--bad);border-left:6px solid #f26b6b}
+  #summary{display:none;padding:12px;border-radius:8px;background:#fff;box-shadow:0 6px 18px rgba(10,20,40,0.04);margin-top:12px}
+  .wrongList p{margin:8px 0;padding:8px;background:#fff5f5;border-radius:6px}
+  .meta{color:var(--muted);font-size:.95rem}
+  label{display:block;margin:6px 0;font-weight:600}
+  ol{padding-left:18px}
+  @media(max-width:720px){.row{flex-direction:column}}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Alapfokú nyelvvizsga — gyakorlólap</h1>
+    <p class="small">Időtartam: kb. 30–45 perc. Töltsd ki a feladatokat angolul. Az <strong>Ellenőrzés</strong> gomb az adott részre ad azonnali visszajelzést; a <strong>Befejezem</strong> összesíti az eredményt és megmutatja a helyes válaszokat.</p>
+
+    <!-- SECTION 1: Reading comprehension -->
+    <section id="reading" class="q card">
+      <h3>1. Olvasott szöveg — válaszolj röviden</h3>
+      <p><strong>Text:</strong> <em>Anna lives in a small town. Every morning she takes the bus to the city. She works in a bookstore and she likes her job very much. On Sundays she visits her parents and they have lunch together.</em></p>
+      <ol>
+        <li>Where does Anna work? <input type="text" id="r1" placeholder="Angol válasz..."></li>
+        <li>How does she go to the city? <input type="text" id="r2" placeholder="Angol válasz..."></li>
+        <li>What does she do on Sundays? <input type="text" id="r3" placeholder="Angol válasz..."></li>
+      </ol>
+      <div class="controls">
+        <button onclick="checkReading()">Ellenőrzés</button>
+      </div>
+      <div id="readingFeedback" class="feedback"></div>
+    </section>
+
+    <!-- SECTION 2: Grammar (fill in) -->
+    <section id="grammar" class="q card">
+      <h3>2. Nyelvtan — egészítsd ki a mondatokat (a zárójelben lévő igealak alapján)</h3>
+      <ol>
+        <li>She ______ (go) to school every day. <input type="text" id="g1"></li>
+        <li>I ______ (not / like) coffee. <input type="text" id="g2"></li>
+        <li>They ______ (visit) us last summer. <input type="text" id="g3"></li>
+        <li>Yesterday at 5 I ______ (watch) TV. <input type="text" id="g4"></li>
+        <li>By 2023 she ______ (finish) her studies. <input type="text" id="g5"></li>
+        <li>He ______ (be) here now. <input type="text" id="g6"></li>
+        <li>We ______ (study) for two hours. <input type="text" id="g7"></li>
+        <li>If it ______ (rain) tomorrow, we will stay home. <input type="text" id="g8"></li>
+        <li>What ______ you ______ (do) at 8 pm? <input type="text" id="g9"></li>
+        <li>She ______ (cook) dinner before they arrived. <input type="text" id="g10"></li>
+      </ol>
+      <div class="controls">
+        <button onclick="checkGrammar()">Ellenőrzés</button>
+      </div>
+      <div id="grammarFeedback" class="feedback"></div>
+    </section>
+
+    <!-- SECTION 3: Vocabulary -->
+    <section id="vocab" class="q card">
+      <h3>3. Szókincs — párosítsd a magyar jelentést az angol szóval</h3>
+      <div class="row">
+        <div class="half">
+          <ol id="vLeft">
+            <li>book</li>
+            <li>often</li>
+            <li>school</li>
+            <li>breakfast</li>
+            <li>watch</li>
+          </ol>
+        </div>
+        <div class="half">
+          <ol id="vRight" style="list-style-type:lower-alpha">
+            <li>reggelizni</li>
+            <li>könyv</li>
+            <li>iskola</li>
+            <li>gyakran</li>
+            <li>nézni</li>
+          </ol>
+        </div>
+      </div>
+      <div class="small">Írd be a jobb oldali számát a megfelelő angol szó után (pl. book — 2).</div>
+      <div style="margin-top:8px">
+        <input type="text" id="v1" placeholder="1. book — ..."> <br><br>
+        <input type="text" id="v2" placeholder="2. often — ..."> <br><br>
+        <input type="text" id="v3" placeholder="3. school — ..."> <br><br>
+        <input type="text" id="v4" placeholder="4. breakfast — ..."> <br><br>
+        <input type="text" id="v5" placeholder="5. watch — ...">
+      </div>
+      <div class="controls">
+        <button onclick="checkVocab()">Ellenőrzés</button>
+      </div>
+      <div id="vocabFeedback" class="feedback"></div>
+    </section>
+
+    <!-- SECTION 4: Short writing -->
+    <section id="writing" class="q card">
+      <h3>4. Írás — rövid válasz / levélke (30–50 szó)</h3>
+      <p class="small">Írj rövid e-mailt egy barátnak, amelyben meghívod hétvégi programra. (30–50 angol szó.)</p>
+      <textarea id="w1" rows="6" placeholder="Írd ide az angol szöveget..."></textarea>
+      <div class="controls">
+        <button onclick="checkWriting()">Ellenőrzés (automatikus: minimális kritériumok)</button>
+      </div>
+      <div id="writingFeedback" class="feedback"></div>
+    </section>
+
+    <div class="controls" style="justify-content:flex-start;margin-top:6px">
+      <button id="finishBtn" class="ghost" onclick="finishAll()">Befejezem — összesítés</button>
+      <button onclick="resetAll()">Újrakezd</button>
+      <div style="margin-left:auto" class="meta">Teljesítés: azonnali visszajelzés és összegzés.</div>
+    </div>
+
+    <div id="summary" class="card">
+      <h3>Összesített eredmény</h3>
+      <div id="scoreSummary" class="small"></div>
+      <div id="wrongBlock"></div>
+    </div>
+
+  </div>
+
+<script>
+  // normalize helper
+  const normalize = s => String(s||'').trim().toLowerCase().replace(/[.,!?;:]$/,'');
+
+  // ANSWER KEYS
+  const readingKey = {
+    r1: "a bookstore|bookstore|in a bookstore",
+    r2: "by bus|bus",
+    r3: "visits her parents|visits parents|has lunch with her parents|have lunch together"
+  };
+
+  const grammarKey = {
+    g1: ["go","goes"],
+    g2: ["do not like","don't like","does not like","doesn't like"],
+    g3: ["visited"],
+    g4: ["was watching","watched"], // both acceptable
+    g5: ["will have finished"],
+    g6: ["is","is here","he is"],
+    g7: ["have been studying","have been studying"],
+    g8: ["rains","does rain"],
+    g9: ["will you be doing","are you doing at the moment","what will you be doing"],
+    g10: ["had cooked","had cooked dinner","had cooked the dinner","had cooked dinner before"]
+  };
+
+  const vocabKey = {
+    v1: "2", // book -> könyv (2)
+    v2: "4", // often -> gyakran (4)
+    v3: "3", // school -> iskola (3)
+    v4: "1", // breakfast -> reggelizni (1) NOTE: this is verb form; acceptable mapping illustration
+    v5: "5"  // watch -> nézni (5)
+  };
+
+  // Reading check
+  function checkReading(){
+    let correct=0, total=3;
+    const fb = document.getElementById('readingFeedback');
+    const wrongs=[];
+    for(let i=1;i<=3;i++){
+      const id='r'+i;
+      const ans = normalize(document.getElementById(id).value);
+      const key = readingKey[id];
+      if(!ans){ wrongs.push({q:i,your:'(üres)', correct:key}); continue;}
+      // accept if any of key parts included
+      const ok = key.split('|').some(k=>ans.includes(k));
+      if(ok) correct++; else wrongs.push({q:i,your:document.getElementById(id).value, correct:key});
+    }
+    fb.innerHTML = `Helyes: ${correct} / ${total}.`;
+    fb.className = 'feedback ' + (correct===total ? 'correct' : 'wrong');
+  }
+
+  // Grammar check
+  function checkGrammar(){
+    let correct=0, total=10;
+    const fb = document.getElementById('grammarFeedback');
+    const wrongs=[];
+    for(let i=1;i<=10;i++){
+      const id='g'+i;
+      const val = normalize(document.getElementById(id).value);
+      if(!val){ wrongs.push({q:i,your:'(üres)', correct: grammarKey[id] ? grammarKey[id].join(' / ') : '—'}); continue; }
+      const possible = grammarKey[id] || [];
+      const ok = possible.map(normalize).includes(val) || possible.some(p=>val===normalize(p));
+      if(ok) correct++; else wrongs.push({q:i,your:document.getElementById(id).value, correct: possible.join(' / ')});
+    }
+    fb.innerHTML = `Helyes: ${correct} / ${total}.`;
+    fb.className = 'feedback ' + (correct===total ? 'correct' : 'wrong');
+  }
+
+  // Vocab check
+  function checkVocab(){
+    let correct=0, total=5;
+    const fb = document.getElementById('vocabFeedback');
+    const wrongs=[];
+    for(let i=1;i<=5;i++){
+      const id='v'+i;
+      const val = normalize(document.getElementById(id).value);
+      if(!val){ wrongs.push({q:i,your:'(üres)', correct: vocabKey[id]}); continue; }
+      if(val===vocabKey[id]) { correct++; } else { wrongs.push({q:i,your:document.getElementById(id).value, correct: vocabKey[id]}); }
+    }
+    fb.innerHTML = `Helyes párosítások: ${correct} / ${total}.`;
+    fb.className = 'feedback ' + (correct===total ? 'correct' : 'wrong');
+  }
+
+  // Writing check (basic)
+  function checkWriting(){
+    const txt = (document.getElementById('w1').value||'').trim();
+    const fb = document.getElementById('writingFeedback');
+    if(!txt){ fb.innerHTML='Írj valamit (legalább 20 szó).'; fb.className='feedback wrong'; return; }
+    const words = txt.split(/\s+/).filter(Boolean).length;
+    let ok = words >= 20 && words <= 120;
+    // basic heuristics: must contain 'inv' variants or 'come'/'join' or 'please'
+    const must = /inv|come|join|please|come to/i;
+    const hint = must.test(txt) ? '' : '<br><small>Próbáld meg meghívásként megfogalmazni (pl. invite/join/come).</small>';
+    fb.innerHTML = `Szavak száma: ${words}. ${ok ? 'Megfelelő hosszúság.' : 'Túl rövid — írj legalább 20 szót.'}${hint}`;
+    fb.className = 'feedback ' + (ok ? 'correct' : 'wrong');
+  }
+
+  // Finish: summarize all sections, show wrong answers
+  function finishAll(){
+    // trigger local checks
+    checkReading(); checkGrammar(); checkVocab(); checkWriting();
+
+    // collect wrongs similar to earlier functions
+    const wrongs=[];
+    // reading
+    for(let i=1;i<=3;i++){
+      const id='r'+i; const val = normalize(document.getElementById(id).value);
+      const key = readingKey[id];
+      if(!val || !key.split('|').some(k=>val.includes(k))) wrongs.push({part:'Reading', q: document.querySelector('#reading ol li:nth-child('+i+')').innerText, your: document.getElementById(id).value || '(üres)', correct:key});
+    }
+    // grammar
+    for(let i=1;i<=10;i++){
+      const id='g'+i; const val = normalize(document.getElementById(id).value);
+      const poss = grammarKey[id] || [];
+      const ok = val && (poss.map(normalize).includes(val) || poss.some(p=>val===normalize(p)));
+      if(!ok) wrongs.push({part:'Grammar', q: document.querySelector('#grammar ol li:nth-child('+i+')').innerText, your: document.getElementById(id).value || '(üres)', correct: poss.join(' / ')});
+    }
+    // vocab
+    for(let i=1;i<=5;i++){
+      const id='v'+i; const val = normalize(document.getElementById(id).value);
+      if(val !== vocabKey[id]) wrongs.push({part:'Vocab', q: document.querySelector('#vocab input#v'+i).placeholder, your: document.getElementById(id).value || '(üres)', correct: vocabKey[id]});
+    }
+    // writing: only check length
+    const wtext = (document.getElementById('w1').value||'').trim();
+    const wcount = wtext.split(/\s+/).filter(Boolean).length;
+    if(wcount < 20) wrongs.push({part:'Writing', q:'E-mail meghívás (30–50 szó)', your: wtext || '(üres)', correct:'Legalább 20 szó; tartalmazzon meghívást (invite/join/come).'});
+
+    // summary display
+    const summary = document.getElementById('summary');
+    document.getElementById('scoreSummary').innerHTML = `Összes hibás tétel: ${wrongs.length}. (Ellenőrizd a pirossal jelölteket és a helyes válaszokat.)`;
+    const wrongBlock = document.getElementById('wrongBlock');
+    wrongBlock.innerHTML = '';
+    if(wrongs.length){
+      wrongBlock.innerHTML = '<h4>Hibák — javított lista:</h4><div class="wrongList">';
+      wrongs.forEach((w,i)=>{
+        wrongBlock.innerHTML += `<p><strong>${i+1}.</strong> <em>${w.part}</em> — ${w.q}<br><strong>Te:</strong> ${w.your}<br><strong>Helyes/megfelelő:</strong> ${w.correct}</p>`;
+      });
+      wrongBlock.innerHTML += '</div>';
+    } else {
+      wrongBlock.innerHTML = '<p>Gratulálok! Nincsenek hibák a kitöltött részekben.</p>';
+    }
+    summary.style.display = 'block';
+    // scroll to summary
+    summary.scrollIntoView({behavior:'smooth'});
+  }
+
+  function resetAll(){
+    document.querySelectorAll('input[type=text], textarea').forEach(i=>i.value='');
+    document.querySelectorAll('.feedback').forEach(d=>d.textContent='');
+    document.getElementById('summary').style.display='none';
+    document.getElementById('wrongBlock').innerHTML='';
+  }
+
+</script>
+</body>
+</html>

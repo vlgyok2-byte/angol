@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Vonzatos Kifejezés – Angol Alapfokú (B1) Gyakorló és Teszt</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --primary: #1e40af;
+    --primary-light: #dbeafe;
+    --accent: #0f766e;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --error: #b91c1c;
+    --error-bg: #fee2e2;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  header h1 {
+    margin: 0 0 0.4rem 0;
+    font-size: 1.6rem;
+  }
+  header p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 0.95rem;
+  }
+  .container {
+    max-width: 980px;
+    margin: 1.5rem auto;
+    padding: 0 1rem 3rem 1rem;
+  }
+  .controls-bar {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tabs {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--border);
+    background: #f9fafb;
+    color: var(--text);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  .tab-btn.exam-tab {
+    border-color: #93c5fd;
+    background: #eff6ff;
+    color: #1e3a8a;
+  }
+  .tab-btn.exam-tab.active {
+    background: #1e3a8a;
+    color: white;
+    border-color: #1e3a8a;
+  }
+  .voice-settings {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+  }
+  select, input[type="text"] {
+    padding: 0.45rem 0.65rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background: white;
+  }
+  .panel {
+    display: none;
+  }
+  .panel.active {
+    display: block;
+  }
+  .filter-row {
+    background: var(--card);
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .filter-row input {
+    flex: 1;
+    min-width: 180px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  th, td {
+    padding: 0.75rem 0.85rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: #f1f5f9;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #475569;
+  }
+  tr:hover {
+    background: #f8fafc;
+  }
+  .prep-badge {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+  }
+  .speak-btn {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: var(--primary);
+    border-radius: 6px;
+    padding: 0.3rem 0.55rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: background 0.15s;
+  }
+  .speak-btn:hover {
+    background: #dbeafe;
+  }
+  .quiz-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .stats-pill {
+    background: #f1f5f9;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .timer-pill {
+    background: #eff6ff;
+    color: var(--primary);
+    border: 1px solid #bfdbfe;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-pill.danger {
+    background: var(--error-bg);
+    color: var(--error);
+    border-color: #fca5a5;
+  }
+  .question-box {
+    margin: 1.2rem 0;
+  }
+  .q-hint {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
+  }
+  .q-sentence {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin: 0.5rem 0 1rem 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .blank-slot {
+    display: inline-block;
+    min-width: 75px;
+    border-bottom: 3px solid var(--primary);
+    text-align: center;
+    color: var(--primary);
+    padding: 0 0.4rem;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .opt-btn {
+    padding: 0.85rem 1rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #eff6ff;
+  }
+  .opt-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: var(--success);
+  }
+  .opt-btn.wrong {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: var(--error);
+  }
+  .feedback-area {
+    margin-top: 1.2rem;
+    padding: 1rem;
+    border-radius: 8px;
+    display: none;
+  }
+  .feedback-area.show {
+    display: block;
+  }
+  .feedback-area.ok {
+    background: var(--success-bg);
+    color: #14532d;
+  }
+  .feedback-area.bad {
+    background: var(--error-bg);
+    color: #7f1d1d;
+  }
+  .feedback-area.partial {
+    background: var(--warn-bg);
+    color: #78350f;
+  }
+  .action-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.65rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .action-btn:hover {
+    background: #1d4ed8;
+  }
+  .action-btn.secondary {
+    background: #475569;
+  }
+  .action-btn.secondary:hover {
+    background: #334155;
+  }
+  .action-btn.accent {
+    background: var(--accent);
+  }
+  .action-btn.accent:hover {
+    background: #115e59;
+  }
+  .fill-row {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+  }
+  .fill-row input {
+    font-size: 1.05rem;
+    padding: 0.6rem 0.8rem;
+    width: 180px;
+  }
+  .trans-input {
+    width: 100%;
+    max-width: 560px;
+    font-size: 1.08rem;
+    padding: 0.7rem 0.9rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+  }
+  .trans-input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.85rem;
+  }
+  .chip-btn {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .chip-btn:hover:not(:disabled) {
+    background: #dbeafe;
+    border-color: var(--primary);
+  }
+  .chip-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .listening-card {
+    text-align: center;
+    padding: 1.5rem 1rem;
+  }
+  .big-audio-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 1rem 1.8rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+    margin: 0.5rem;
+  }
+  .big-audio-btn:hover {
+    background: #115e59;
+  }
+  .warning-banner {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    display: none;
+  }
+  /* Vizsga szimuláció stílusok */
+  .progress-bar-wrap {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 1.1rem;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .task-badge {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #3730a3;
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.45rem;
+  }
+  .exam-summary-box {
+    text-align: center;
+    padding: 1rem 0;
+  }
+  .grade-badge {
+    display: inline-block;
+    padding: 0.55rem 1.35rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin: 0.75rem 0;
+  }
+  .grade-pass {
+    background: var(--success-bg);
+    color: var(--success);
+  }
+  .grade-fail {
+    background: var(--error-bg);
+    color: var(--error);
+  }
+  .review-list {
+    text-align: left;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+  .review-item {
+    padding: 0.75rem 0.9rem;
+    border-radius: 8px;
+    margin-bottom: 0.6rem;
+    border-left: 4px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 0.92rem;
+  }
+  .review-item.ok {
+    border-left-color: var(--success);
+    background: #f0fdf4;
+  }
+  .review-item.bad {
+    border-left-color: var(--error);
+    background: #fef2f2;
+  }
+  .review-item.partial {
+    border-left-color: var(--warn);
+    background: #fffbeb;
+  }
+  .action-btn.finish-btn {
+    background: #0f766e;
+  }
+  .action-btn.finish-btn:hover {
+    background: #115e59;
+  }
+  .session-summary-box {
+    border-top: 2px solid var(--border);
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+  }
+  .hu-toggle-btn {
+    background: #fefce8;
+    border: 1px solid #fde047;
+    color: #854d0e;
+    border-radius: 6px;
+    padding: 0.3rem 0.65rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: background 0.15s;
+  }
+  .hu-toggle-btn:hover {
+    background: #fef08a;
+  }
+  .hu-reveal-box {
+    margin-top: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    background: #fefce8;
+    border-left: 3px solid #eab308;
+    border-radius: 6px;
+    color: #713f12;
+    font-size: 0.92rem;
+    display: none;
+  }
+  .hu-reveal-box.show {
+    display: block;
+  }
+  .inline-score-card {
+    margin-top: 0.9rem;
+    padding: 0.75rem 1rem;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .inline-score-main {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .inline-pct-pill {
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+  }
+  .inline-pct-pill.ok {
+    background: var(--success-bg);
+    color: var(--success);
+  }
+  .inline-pct-pill.bad {
+    background: var(--error-bg);
+    color: var(--error);
+  }
+  .inline-pct-pill.mid {
+    background: var(--warn-bg);
+    color: var(--warn);
+  }
+  .inline-progress {
+    width: 150px;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .inline-progress-bar {
+    height: 100%;
+    transition: width 0.25s ease;
+  }
+  @media (max-width: 600px) {
+    th:nth-child(4), td:nth-child(4) {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>100 Angol Vonzatos Kifejezés (Fixed Prepositions)</h1>
+  <p>Alapfokú (B1) nyelvvizsga-felkészítő • Hangos kiejtéssel, fordítással és időre menő vizsga-szimulációval</p>
+</header>
+
+<div class="container">
+  <div id="tts-warning" class="warning-banner">
+    A böngésződ nem támogatja a beépített angol beszédszintetizátort (Web Speech API), vagy nincs telepítve angol hangcsomag. Nyisd meg a fájlt Chrome, Edge vagy Safari böngészőben a hangos funkcióhoz!
+  </div>
+
+  <div class="controls-bar">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('study')">1. Tanulás</button>
+      <button class="tab-btn" onclick="switchTab('quiz')">2. Feleletválasztós</button>
+      <button class="tab-btn" onclick="switchTab('typing')">3. Beírós</button>
+      <button class="tab-btn" onclick="switchTab('listening')">4. Hallás utáni</button>
+      <button class="tab-btn" onclick="switchTab('translate')">5. HU → EN Fordítás</button>
+      <button class="tab-btn exam-tab" onclick="switchTab('exam')">6. Vizsga-szimuláció</button>
+    </div>
+
+    <div class="voice-settings">
+      <label for="voice-select"><strong>Hang:</strong></label>
+      <select id="voice-select" title="Angol hang kiválasztása"></select>
+      <label for="rate-select"><strong>Tempó:</strong></label>
+      <select id="rate-select">
+        <option value="0.75">Lassú (0.75x)</option>
+        <option value="0.95" selected>Normál (0.95x)</option>
+        <option value="1.15">Gyors (1.15x)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- 1. TANULÁS PANEL -->
+  <div id="panel-study" class="panel active">
+    <div class="filter-row">
+      <input type="text" id="search-input" placeholder="Keresés angol szóra vagy magyar jelentésre..." oninput="renderTable()">
+      <select id="prep-filter" onchange="renderTable()">
+        <option value="ALL">Minden elöljárószó (100)</option>
+      </select>
+      <select id="page-filter" onchange="renderTable()">
+        <option value="ALL">Összes oldal (1–5. oldal)</option>
+        <option value="1">1. oldal (1–20.)</option>
+        <option value="2">2. oldal (21–40.)</option>
+        <option value="3">3. oldal (41–60.)</option>
+        <option value="4">4. oldal (61–80.)</option>
+        <option value="5">5. oldal (81–100.)</option>
+      </select>
+      <button class="hu-toggle-btn" id="study-hu-all-btn" type="button" onclick="toggleAllStudyHu()">🇭🇺 Magyar mondatok elrejtése</button>
+      <button class="action-btn secondary" onclick="playAllVisible()">▶ Láthatóak felolvasása</button>
+      <button class="action-btn secondary" onclick="stopSpeech()">⏹ Stop</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 50px;">#</th>
+          <th>Kifejezés</th>
+          <th>Elöljáró</th>
+          <th>Magyar jelentés</th>
+          <th>Példamondat & Hang</th>
+        </tr>
+      </thead>
+      <tbody id="study-tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- 2. FELELETVÁLASZTÓS TESZT PANEL -->
+  <div id="panel-quiz" class="panel">
+    <div class="quiz-card">
+      <div class="quiz-header">
+        <div>
+          <label for="quiz-scope"><strong>Tananyag:</strong></label>
+          <select id="quiz-scope" onchange="resetStats('mc')">
+            <option value="ALL">Összes (1–100.)</option>
+            <option value="1">1. oldal (1–20.)</option>
+            <option value="2">2. oldal (21–40.)</option>
+            <option value="3">3. oldal (41–60.)</option>
+            <option value="4">4. oldal (61–80.)</option>
+            <option value="5">5. oldal (81–100.)</option>
+            <option value="WRONG">Csak a korábban elrontottak</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <div class="stats-pill" id="mc-stats">Pontszám: 0 / 0 (0%)</div>
+          <button class="action-btn finish-btn" onclick="finishPracticeSession('mc')">Befejezés és értékelés</button>
+          <button class="action-btn secondary" onclick="resetStats('mc')">Újrakezdés</button>
+        </div>
+      </div>
+
+      <div id="mc-body" class="question-box"></div>
+      <div id="mc-summary" class="session-summary-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- 3. BEÍRÓS TESZT PANEL -->
+  <div id="panel-typing" class="panel">
+    <div class="quiz-card">
+      <div class="quiz-header">
+        <div>
+          <label for="type-scope"><strong>Tananyag:</strong></label>
+          <select id="type-scope" onchange="resetStats('type')">
+            <option value="ALL">Összes (1–100.)</option>
+            <option value="1">1. oldal (1–20.)</option>
+            <option value="2">2. oldal (21–40.)</option>
+            <option value="3">3. oldal (41–60.)</option>
+            <option value="4">4. oldal (61–80.)</option>
+            <option value="5">5. oldal (81–100.)</option>
+            <option value="WRONG">Csak a korábban elrontottak</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <div class="stats-pill" id="type-stats">Pontszám: 0 / 0 (0%)</div>
+          <button class="action-btn finish-btn" onclick="finishPracticeSession('type')">Befejezés és értékelés</button>
+          <button class="action-btn secondary" onclick="resetStats('type')">Újrakezdés</button>
+        </div>
+      </div>
+
+      <div id="type-body" class="question-box"></div>
+      <div id="type-summary" class="session-summary-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- 4. HALLÁS UTÁNI TESZT PANEL -->
+  <div id="panel-listening" class="panel">
+    <div class="quiz-card">
+      <div class="quiz-header">
+        <div>
+          <label for="listen-scope"><strong>Tananyag:</strong></label>
+          <select id="listen-scope" onchange="resetStats('listen')">
+            <option value="ALL">Összes (1–100.)</option>
+            <option value="1">1. oldal (1–20.)</option>
+            <option value="2">2. oldal (21–40.)</option>
+            <option value="3">3. oldal (41–60.)</option>
+            <option value="4">4. oldal (61–80.)</option>
+            <option value="5">5. oldal (81–100.)</option>
+            <option value="WRONG">Csak a korábban elrontottak</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <div class="stats-pill" id="listen-stats">Pontszám: 0 / 0 (0%)</div>
+          <button class="action-btn finish-btn" onclick="finishPracticeSession('listen')">Befejezés és értékelés</button>
+          <button class="action-btn secondary" onclick="resetStats('listen')">Újrakezdés</button>
+        </div>
+      </div>
+
+      <div id="listen-body" class="question-box"></div>
+      <div id="listen-summary" class="session-summary-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- 5. MAGYARRÓL ANGOLRA FORDÍTÓ PANEL -->
+  <div id="panel-translate" class="panel">
+    <div class="quiz-card">
+      <div class="quiz-header">
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+          <label for="trans-scope"><strong>Tananyag:</strong></label>
+          <select id="trans-scope" onchange="resetStats('trans')">
+            <option value="ALL">Összes (1–100.)</option>
+            <option value="1">1. oldal (1–20.)</option>
+            <option value="2">2. oldal (21–40.)</option>
+            <option value="3">3. oldal (41–60.)</option>
+            <option value="4">4. oldal (61–80.)</option>
+            <option value="5">5. oldal (81–100.)</option>
+            <option value="WRONG">Csak a korábban elrontottak</option>
+          </select>
+          <label for="trans-mode"><strong>Feladattípus:</strong></label>
+          <select id="trans-mode" onchange="renderTransQuestion()">
+            <option value="sentence">Teljes mondat fordítása</option>
+            <option value="phrase">Csak a vonzatos szerkezet (pl. afraid of)</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <div class="stats-pill" id="trans-stats">Pontszám: 0 / 0 (0%)</div>
+          <button class="action-btn finish-btn" onclick="finishPracticeSession('trans')">Befejezés és értékelés</button>
+          <button class="action-btn secondary" onclick="resetStats('trans')">Újrakezdés</button>
+        </div>
+      </div>
+
+      <div id="trans-body" class="question-box"></div>
+      <div id="trans-summary" class="session-summary-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- 6. VEGYES VIZSGA-SZIMULÁCIÓ PANEL -->
+  <div id="panel-exam" class="panel">
+    <div class="quiz-card">
+      <div id="exam-setup">
+        <h2 style="margin-top:0; color:#1e3a8a;">B1 Alapfokú Vizsga-szimuláció</h2>
+        <p>A vizsgaszimuláció <strong>vegyes feladatokból</strong> áll (feleletválasztós, elöljáró-beírós, hallás utáni és magyarról angolra fordítós kérdések vegyesen). A B1 szintű megfeleléshez legalább <strong>60%</strong> szükséges.</p>
+        <div class="filter-row" style="background:#f8fafc; border:1px solid var(--border);">
+          <div>
+            <label for="exam-count"><strong>Kérdések száma:</strong></label>
+            <select id="exam-count">
+              <option value="5">5 kérdés (gyors teszt)</option>
+              <option value="10">10 kérdés (rövid vizsga)</option>
+              <option value="15">15 kérdés (közepes vizsga)</option>
+              <option value="20" selected>20 kérdés (teljes B1 vizsga)</option>
+            </select>
+          </div>
+          <div>
+            <label for="exam-scope"><strong>Vizsga anyaga:</strong></label>
+            <select id="exam-scope">
+              <option value="ALL">Teljes tananyag (1–100.)</option>
+              <option value="1">1. oldal (1–20.)</option>
+              <option value="2">2. oldal (21–40.)</option>
+              <option value="3">3. oldal (41–60.)</option>
+              <option value="4">4. oldal (61–80.)</option>
+              <option value="5">5. oldal (81–100.)</option>
+              <option value="WRONG">Elrontott kifejezések újravizsgája</option>
+            </select>
+          </div>
+          <div>
+            <label for="exam-time"><strong>Időkeret:</strong></label>
+            <select id="exam-time">
+              <option value="180">3 perc</option>
+              <option value="300">5 perc</option>
+              <option value="480">8 perc</option>
+              <option value="600" selected>10 perc</option>
+              <option value="900">15 perc</option>
+              <option value="0">Időkorlát nélkül</option>
+            </select>
+          </div>
+          <button class="action-btn" onclick="startExam()">▶ Vizsga indítása</button>
+        </div>
+      </div>
+
+      <div id="exam-active" style="display:none;">
+        <div class="quiz-header">
+          <div class="stats-pill" id="exam-counter">Kérdés: 1 / 20</div>
+          <div class="timer-pill" id="exam-timer">⏱ 10:00</div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="action-btn finish-btn" onclick="finishExamEarly()">Befejezés és megoldások</button>
+            <button class="action-btn secondary" onclick="abortExam()">Megszakítás</button>
+          </div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="exam-progress"></div>
+        </div>
+        <div id="exam-question-body" class="question-box"></div>
+      </div>
+
+      <div id="exam-result" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ITEMS = [
+  {"no": 1, "word": "afraid", "prep": "of", "ex": "She is afraid of spiders.", "hu": "fél valamitől", "hu_sent": "Fél a pókoktól."},
+  {"no": 2, "word": "interested", "prep": "in", "ex": "He is interested in music.", "hu": "érdeklődik valami iránt", "hu_sent": "Érdeklődik a zene iránt."},
+  {"no": 3, "word": "depend", "prep": "on", "ex": "You can depend on me.", "hu": "függ valamitől / számít valakire", "hu_sent": "Számíthatsz rám."},
+  {"no": 4, "word": "good", "prep": "at", "ex": "She is good at English.", "hu": "jó valamiben", "hu_sent": "Jó angolból."},
+  {"no": 5, "word": "belong", "prep": "to", "ex": "This book belongs to Ravi.", "hu": "tartozik valakihez", "hu_sent": "Ez a könyv Ravihoz tartozik."},
+  {"no": 6, "word": "fond", "prep": "of", "ex": "I am fond of animals.", "hu": "kedvel / szeret valamit", "hu_sent": "Szeretem az állatokat."},
+  {"no": 7, "word": "proud", "prep": "of", "ex": "We are proud of you.", "hu": "büszke valakire/valamire", "hu_sent": "Büszkék vagyunk rád."},
+  {"no": 8, "word": "full", "prep": "of", "ex": "The box is full of toys.", "hu": "tele van valamivel", "hu_sent": "A doboz tele van játékokkal."},
+  {"no": 9, "word": "aware", "prep": "of", "ex": "She is aware of the rules.", "hu": "tudatában van valaminek", "hu_sent": "Tisztában van a szabályokkal."},
+  {"no": 10, "word": "capable", "prep": "of", "ex": "He is capable of winning.", "hu": "képes valamire", "hu_sent": "Képes a győzelemre."},
+  {"no": 11, "word": "tired", "prep": "of", "ex": "I am tired of waiting.", "hu": "belefáradt / elege van valamiből", "hu_sent": "Elegem van a várakozásból."},
+  {"no": 12, "word": "ashamed", "prep": "of", "ex": "He is ashamed of his lie.", "hu": "szégyelli magát valami miatt", "hu_sent": "Szégyelli magát a hazugsága miatt."},
+  {"no": 13, "word": "jealous", "prep": "of", "ex": "She is jealous of her sister.", "hu": "féltékeny valakire", "hu_sent": "Féltékeny a nővérére."},
+  {"no": 14, "word": "suspicious", "prep": "of", "ex": "They are suspicious of him.", "hu": "gyanakvó valakivel szemben", "hu_sent": "Gyanakvóak vele szemben."},
+  {"no": 15, "word": "short", "prep": "of", "ex": "We are short of time.", "hu": "szűkében van valaminek", "hu_sent": "Szűkében vagyunk az időnek."},
+  {"no": 16, "word": "sure", "prep": "of", "ex": "I am sure of the answer.", "hu": "biztos valamiben", "hu_sent": "Biztos vagyok a válaszban."},
+  {"no": 17, "word": "guilty", "prep": "of", "ex": "He was guilty of theft.", "hu": "bűnös valamiben", "hu_sent": "Bűnös volt lopásban."},
+  {"no": 18, "word": "accuse", "prep": "of", "ex": "They accused him of theft.", "hu": "megvádol valamivel", "hu_sent": "Lopással vádolták meg őt."},
+  {"no": 19, "word": "approve", "prep": "of", "ex": "I approve of your plan.", "hu": "helyesel / jóváhagy valamit", "hu_sent": "Jóváhagyom a tervedet."},
+  {"no": 20, "word": "dream", "prep": "of", "ex": "She dreams of success.", "hu": "álmodik valamiről", "hu_sent": "Sikerről álmodik."},
+  {"no": 21, "word": "keen", "prep": "on", "ex": "He is keen on cricket.", "hu": "lelkesedik valamiért", "hu_sent": "Lelkesedik a krikettért."},
+  {"no": 22, "word": "rely", "prep": "on", "ex": "You can rely on her.", "hu": "számít / támaszkodik valakire", "hu_sent": "Számíthatsz rá (lányra)."},
+  {"no": 23, "word": "insist", "prep": "on", "ex": "She insisted on paying.", "hu": "ragaszkodik valamihez", "hu_sent": "Ragaszkodott hozzá, hogy ő fizessen."},
+  {"no": 24, "word": "concentrate", "prep": "on", "ex": "Concentrate on your work.", "hu": "koncentrál valamire", "hu_sent": "Koncentrálj a munkádra!"},
+  {"no": 25, "word": "focus", "prep": "on", "ex": "Focus on the main idea.", "hu": "összpontosít valamire", "hu_sent": "Összpontosíts a fő gondolatra!"},
+  {"no": 26, "word": "comment", "prep": "on", "ex": "He commented on the result.", "hu": "megjegyzést fűz valamihez", "hu_sent": "Megjegyzést fűzött az eredményhez."},
+  {"no": 27, "word": "congratulate", "prep": "on", "ex": "I congratulated her on winning.", "hu": "gratulál valamihez", "hu_sent": "Gratuláltam neki a győzelemhez."},
+  {"no": 28, "word": "agree", "prep": "on", "ex": "We agreed on a date.", "hu": "megegyezik valamiben", "hu_sent": "Megegyeztünk egy időpontban."},
+  {"no": 29, "word": "based", "prep": "on", "ex": "The film is based on a novel.", "hu": "alapul valamin", "hu_sent": "A film egy regényen alapul."},
+  {"no": 30, "word": "spend", "prep": "on", "ex": "Do not spend much on clothes.", "hu": "költ valamire", "hu_sent": "Ne költs sokat ruhákra!"},
+  {"no": 31, "word": "succeed", "prep": "in", "ex": "She succeeded in the exam.", "hu": "sikerrel jár valamiben", "hu_sent": "Sikerrel járt a vizsgán."},
+  {"no": 32, "word": "believe", "prep": "in", "ex": "I believe in hard work.", "hu": "hisz valamiben", "hu_sent": "Hiszek a kemény munkában."},
+  {"no": 33, "word": "participate", "prep": "in", "ex": "We participated in the race.", "hu": "részt vesz valamiben", "hu_sent": "Részt vettünk a versenyen."},
+  {"no": 34, "word": "involved", "prep": "in", "ex": "He is involved in the project.", "hu": "érintett / részt vesz valamiben", "hu_sent": "Részt vesz a projektben."},
+  {"no": 35, "word": "specialise", "prep": "in", "ex": "She specialises in history.", "hu": "szakosodik valamire", "hu_sent": "Történelemre szakosodik."},
+  {"no": 36, "word": "result", "prep": "in", "ex": "Carelessness can result in errors.", "hu": "eredményez valamit", "hu_sent": "A figyelmetlenség hibákat eredményezhet."},
+  {"no": 37, "word": "invest", "prep": "in", "ex": "They invested in new equipment.", "hu": "befektet valamibe", "hu_sent": "Új felszerelésbe fektettek be."},
+  {"no": 38, "word": "engage", "prep": "in", "ex": "Students engage in group work.", "hu": "bekapcsolódik / foglalkozik valamivel", "hu_sent": "A diákok csoportmunkában vesznek részt."},
+  {"no": 39, "word": "experienced", "prep": "in", "ex": "He is experienced in teaching.", "hu": "tapasztalt valamiben", "hu_sent": "Tapasztalt a tanításban."},
+  {"no": 40, "word": "confide", "prep": "in", "ex": "You can confide in me.", "hu": "megbízik valakiben", "hu_sent": "Megbízhatsz bennem."},
+  {"no": 41, "word": "listen", "prep": "to", "ex": "Listen to the instructions.", "hu": "hallgat valamit/valakire", "hu_sent": "Hallgasd meg az utasításokat!"},
+  {"no": 42, "word": "object", "prep": "to", "ex": "I object to this rule.", "hu": "tiltakozik valami ellen", "hu_sent": "Tiltakozom ez ellen a szabály ellen."},
+  {"no": 43, "word": "refer", "prep": "to", "ex": "Refer to the next page.", "hu": "utal / hivatkozik valamire", "hu_sent": "Lapozz (hivatkozz) a következő oldalra!"},
+  {"no": 44, "word": "respond", "prep": "to", "ex": "Please respond to my email.", "hu": "válaszol valamire", "hu_sent": "Kérlek, válaszolj az e-mailemre!"},
+  {"no": 45, "word": "similar", "prep": "to", "ex": "Your bag is similar to mine.", "hu": "hasonló valamihez", "hu_sent": "A táskád hasonló az enyémhez."},
+  {"no": 46, "word": "married", "prep": "to", "ex": "She is married to a doctor.", "hu": "házas valakivel", "hu_sent": "Egy orvossal házas."},
+  {"no": 47, "word": "addicted", "prep": "to", "ex": "He is addicted to gaming.", "hu": "függő valamitől", "hu_sent": "Függő a videójátékoktól."},
+  {"no": 48, "word": "accustomed", "prep": "to", "ex": "I am accustomed to the heat.", "hu": "hozzászokott valamihez", "hu_sent": "Hozzászoktam a hőséghez."},
+  {"no": 49, "word": "superior", "prep": "to", "ex": "This model is superior to that.", "hu": "jobb / felsőbbrendű valaminél", "hu_sent": "Ez a modell jobb annál."},
+  {"no": 50, "word": "inferior", "prep": "to", "ex": "This cloth is inferior to silk.", "hu": "rosszabb / alacsonyabb rendű valaminél", "hu_sent": "Ez az anyag rosszabb a selyemnél."},
+  {"no": 51, "word": "prefer", "prep": "to", "ex": "I prefer tea to coffee.", "hu": "jobban szeret valamit valaminél", "hu_sent": "Jobban szeretem a teát a kávénál."},
+  {"no": 52, "word": "apologise", "prep": "to", "ex": "He apologised to his teacher.", "hu": "bocsánatot kér valakitől", "hu_sent": "Bocsánatot kért a tanárától."},
+  {"no": 53, "word": "reply", "prep": "to", "ex": "Please reply to my letter.", "hu": "válaszol valamire", "hu_sent": "Kérlek, válaszolj a levelemre!"},
+  {"no": 54, "word": "attach", "prep": "to", "ex": "Attach the photo to the form.", "hu": "csatol valamihez", "hu_sent": "Csatold a fényképet az űrlaphoz!"},
+  {"no": 55, "word": "devoted", "prep": "to", "ex": "She is devoted to her work.", "hu": "elkötelezett / odaadó valami iránt", "hu_sent": "Elkötelezett a munkája iránt."},
+  {"no": 56, "word": "faithful", "prep": "to", "ex": "He is faithful to his promise.", "hu": "hű valamihez", "hu_sent": "Hű az ígéretéhez."},
+  {"no": 57, "word": "grateful", "prep": "to", "ex": "I am grateful to my parents.", "hu": "hálás valakinek", "hu_sent": "Hálás vagyok a szüleimnek."},
+  {"no": 58, "word": "kind", "prep": "to", "ex": "Be kind to animals.", "hu": "kedves valakihez", "hu_sent": "Légy kedves az állatokhoz!"},
+  {"no": 59, "word": "harmful", "prep": "to", "ex": "Smoke is harmful to health.", "hu": "káros valamire", "hu_sent": "A füst káros az egészségre."},
+  {"no": 60, "word": "opposed", "prep": "to", "ex": "They are opposed to the plan.", "hu": "ellenzi valamit", "hu_sent": "Ellenzik a tervet."},
+  {"no": 61, "word": "wait", "prep": "for", "ex": "Please wait for me.", "hu": "vár valakire/valamire", "hu_sent": "Kérlek, várj meg engem!"},
+  {"no": 62, "word": "apply", "prep": "for", "ex": "She applied for the job.", "hu": "jelentkezik / pályázik valamire", "hu_sent": "Jelentkezett az állásra."},
+  {"no": 63, "word": "prepare", "prep": "for", "ex": "Prepare for your test.", "hu": "felkészül valamire", "hu_sent": "Készülj fel a dolgozatodra!"},
+  {"no": 64, "word": "pay", "prep": "for", "ex": "I paid for the tickets.", "hu": "fizet valamiért", "hu_sent": "Fizettem a jegyekért."},
+  {"no": 65, "word": "search", "prep": "for", "ex": "We searched for the keys.", "hu": "keres valamit", "hu_sent": "Kerestük a kulcsokat."},
+  {"no": 66, "word": "hope", "prep": "for", "ex": "We hope for good news.", "hu": "reménykedik valamiben", "hu_sent": "Jó hírekben reménykedünk."},
+  {"no": 67, "word": "responsible", "prep": "for", "ex": "She is responsible for the team.", "hu": "felelős valamiért", "hu_sent": "Ő felelős a csapatért."},
+  {"no": 68, "word": "famous", "prep": "for", "ex": "Agra is famous for the Taj Mahal.", "hu": "híres valamiről", "hu_sent": "Agra a Tádzs Mahalról híres."},
+  {"no": 69, "word": "suitable", "prep": "for", "ex": "This book is suitable for children.", "hu": "alkalmas / megfelelő valakinek", "hu_sent": "Ez a könyv alkalmas gyerekeknek."},
+  {"no": 70, "word": "ready", "prep": "for", "ex": "Are you ready for the lesson?", "hu": "készen áll valamire", "hu_sent": "Készen állsz az órára?"},
+  {"no": 71, "word": "late", "prep": "for", "ex": "He was late for class.", "hu": "elkésik valahonnan", "hu_sent": "Elkésett az óráról."},
+  {"no": 72, "word": "sorry", "prep": "for", "ex": "I am sorry for the mistake.", "hu": "sajnál valamit", "hu_sent": "Sajnálom a hibát."},
+  {"no": 73, "word": "thank", "prep": "for", "ex": "Thank you for your help.", "hu": "megköszön valamit", "hu_sent": "Köszönöm a segítségedet!"},
+  {"no": 74, "word": "blame", "prep": "for", "ex": "Do not blame me for the delay.", "hu": "hibáztat valakit valamiért", "hu_sent": "Ne engem hibáztass a késésért!"},
+  {"no": 75, "word": "punish", "prep": "for", "ex": "They punished him for cheating.", "hu": "megbüntet valakit valamiért", "hu_sent": "Megbüntették csalásért."},
+  {"no": 76, "word": "forgive", "prep": "for", "ex": "Please forgive me for the error.", "hu": "megbocsát valakinek valamit", "hu_sent": "Kérlek, bocsáss meg a hibáért!"},
+  {"no": 77, "word": "ask", "prep": "for", "ex": "Ask for help if needed.", "hu": "kér valamit", "hu_sent": "Kérj segítséget, ha szükséges!"},
+  {"no": 78, "word": "long", "prep": "for", "ex": "They long for peace.", "hu": "vágyakozik valami után", "hu_sent": "Békére vágynak."},
+  {"no": 79, "word": "care", "prep": "for", "ex": "She cares for her sick father.", "hu": "gondoskodik valakiről", "hu_sent": "Gondoskodik a beteg édesapjáról."},
+  {"no": 80, "word": "account", "prep": "for", "ex": "Can you account for the loss?", "hu": "magyarázatot ad valamire", "hu_sent": "Tudsz magyarázatot adni a veszteségre?"},
+  {"no": 81, "word": "suffer", "prep": "from", "ex": "He suffers from back pain.", "hu": "szenved valamitől", "hu_sent": "Hátfájástól szenved."},
+  {"no": 82, "word": "recover", "prep": "from", "ex": "She recovered from the flu.", "hu": "felépül valamiből", "hu_sent": "Felépült az influenzából."},
+  {"no": 83, "word": "prevent", "prep": "from", "ex": "Rain prevented us from playing.", "hu": "megakadályoz valamiben", "hu_sent": "Az eső megakadályozott minket a játékban."},
+  {"no": 84, "word": "protect", "prep": "from", "ex": "A coat protects you from the cold.", "hu": "megvéd valamitől", "hu_sent": "A kabát megvéd a hidegtől."},
+  {"no": 85, "word": "differ", "prep": "from", "ex": "My views differ from yours.", "hu": "különbözik valamitől", "hu_sent": "A nézeteim különböznek a tieidtől."},
+  {"no": 86, "word": "absent", "prep": "from", "ex": "He was absent from school.", "hu": "hiányzik valahonnan", "hu_sent": "Hiányzott az iskolából."},
+  {"no": 87, "word": "free", "prep": "from", "ex": "The water is free from impurities.", "hu": "mentes valamitől", "hu_sent": "A víz mentes a szennyeződésektől."},
+  {"no": 88, "word": "escape", "prep": "from", "ex": "The bird escaped from its cage.", "hu": "megszökik valahonnan", "hu_sent": "A madár megszökött a kalitkájából."},
+  {"no": 89, "word": "deal", "prep": "with", "ex": "She deals with complaints.", "hu": "foglalkozik / kezel valamit", "hu_sent": "A panaszokkal foglalkozik."},
+  {"no": 90, "word": "agree", "prep": "with", "ex": "I agree with your opinion.", "hu": "egyetért valakivel/valamivel", "hu_sent": "Egyetértek a véleményeddel."},
+  {"no": 91, "word": "satisfied", "prep": "with", "ex": "I am satisfied with my score.", "hu": "elégedett valamivel", "hu_sent": "Elégedett vagyok az eredményemmel."},
+  {"no": 92, "word": "pleased", "prep": "with", "ex": "She is pleased with the result.", "hu": "elégedett / örül valaminek", "hu_sent": "Elégedett az eredménnyel."},
+  {"no": 93, "word": "familiar", "prep": "with", "ex": "I am familiar with this topic.", "hu": "ismerős valamiben / ismer valamit", "hu_sent": "Ismerem ezt a témát."},
+  {"no": 94, "word": "provide", "prep": "with", "ex": "They provided us with books.", "hu": "ellát valakit valamivel", "hu_sent": "Elláttak minket könyvekkel."},
+  {"no": 95, "word": "angry", "prep": "with", "ex": "He is angry with me.", "hu": "mérges valakire", "hu_sent": "Mérges rám."},
+  {"no": 96, "word": "worried", "prep": "about", "ex": "She is worried about the test.", "hu": "aggódik valami miatt", "hu_sent": "Aggódik a teszt miatt."},
+  {"no": 97, "word": "complain", "prep": "about", "ex": "They complained about the noise.", "hu": "panaszkodik valami miatt", "hu_sent": "Panaszkodtak a zaj miatt."},
+  {"no": 98, "word": "laugh", "prep": "at", "ex": "Do not laugh at others.", "hu": "kinevet valakit", "hu_sent": "Ne nevess ki másokat!"},
+  {"no": 99, "word": "arrive", "prep": "at", "ex": "We arrived at the station.", "hu": "megérkezik valahová", "hu_sent": "Megérkeztünk az állomásra."},
+  {"no": 100, "word": "consist", "prep": "of", "ex": "The team consists of ten players.", "hu": "áll valamiből", "hu_sent": "A csapat tíz játékosból áll."}
+];
+
+const ALL_PREPS = [...new Set(ITEMS.map(i => i.prep))].sort();
+let wrongIds = new Set();
+let queuePlayActive = false;
+
+// TTS Setup
+let voices = [];
+function loadVoices() {
+  if (!('speechSynthesis' in window)) {
+    document.getElementById('tts-warning').style.display = 'block';
+    return;
+  }
+  const allVoices = window.speechSynthesis.getVoices();
+  voices = allVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+  const select = document.getElementById('voice-select');
+  select.innerHTML = '';
+  if (voices.length === 0) {
+    const opt = document.createElement('option');
+    opt.value = '';
+    opt.textContent = 'Alapértelmezett angol hang';
+    select.appendChild(opt);
+  } else {
+    voices.forEach((v, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `${v.name} (${v.lang})`;
+      if (v.lang === 'en-GB' || v.lang === 'en-US') {
+        if (!select.dataset.hasDefault) {
+          opt.selected = true;
+          select.dataset.hasDefault = 'true';
+        }
+      }
+      select.appendChild(opt);
+    });
+  }
+}
+
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+} else {
+  document.getElementById('tts-warning').style.display = 'block';
+}
+
+function speak(text, onEndCallback) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-GB';
+  const select = document.getElementById('voice-select');
+  if (voices.length > 0 && select.value !== '') {
+    utter.voice = voices[parseInt(select.value, 10)];
+  }
+  utter.rate = parseFloat(document.getElementById('rate-select').value) || 0.95;
+  if (onEndCallback) {
+    utter.onend = onEndCallback;
+  }
+  window.speechSynthesis.speak(utter);
+}
+
+function stopSpeech() {
+  queuePlayActive = false;
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+// Initialize filter options
+const prepFilter = document.getElementById('prep-filter');
+ALL_PREPS.forEach(p => {
+  const count = ITEMS.filter(i => i.prep === p).length;
+  const opt = document.createElement('option');
+  opt.value = p;
+  opt.textContent = `${p} (${count} db)`;
+  prepFilter.appendChild(opt);
+});
+
+function getFilteredItems(scopeVal) {
+  if (scopeVal === 'ALL') return [...ITEMS];
+  if (scopeVal === 'WRONG') {
+    const list = ITEMS.filter(i => wrongIds.has(i.no));
+    return list.length > 0 ? list : [...ITEMS];
+  }
+  const page = parseInt(scopeVal, 10);
+  const min = (page - 1) * 20 + 1;
+  const max = page * 20;
+  return ITEMS.filter(i => i.no >= min && i.no <= max);
+}
+
+function renderTable() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const pf = document.getElementById('prep-filter').value;
+  const pg = document.getElementById('page-filter').value;
+
+  let filtered = getFilteredItems(pg);
+  if (pf !== 'ALL') {
+    filtered = filtered.filter(i => i.prep === pf);
+  }
+  if (q) {
+    filtered = filtered.filter(i =>
+      i.word.toLowerCase().includes(q) ||
+      i.prep.toLowerCase().includes(q) ||
+      i.hu.toLowerCase().includes(q) ||
+      i.ex.toLowerCase().includes(q) ||
+      i.hu_sent.toLowerCase().includes(q)
+    );
+  }
+
+  const tbody = document.getElementById('study-tbody');
+  tbody.innerHTML = '';
+
+  filtered.forEach(item => {
+    const tr = document.createElement('tr');
+    const highlightedEx = item.ex.replace(
+      new RegExp(`\\b(${item.prep})\\b`, 'i'),
+      '<strong><u>$1</u></strong>'
+    );
+    const huDisplay = studyShowHu ? 'block' : 'none';
+    tr.innerHTML = `
+      <td>${item.no}.</td>
+      <td>
+        <strong>${item.word}</strong>
+        <button class="speak-btn" style="margin-left:6px;" onclick="speak('${item.word} ${item.prep}')" title="Kifejezés meghallgatása">🔊</button>
+      </td>
+      <td><span class="prep-badge">${item.prep}</span></td>
+      <td>${item.hu}</td>
+      <td>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div>
+            <div>${highlightedEx}</div>
+            <div class="study-hu-sent" id="study-hu-${item.no}" style="font-size:0.83rem; color:var(--muted); display:${huDisplay};">${item.hu_sent}</div>
+          </div>
+          <div style="display:flex; gap:4px; flex-shrink:0;">
+            <button class="hu-toggle-btn" type="button" onclick="toggleSingleStudyHu(${item.no})" title="Magyar fordítás mutatása/elrejtése">🇭🇺</button>
+            <button class="speak-btn" onclick="speak(\`${item.ex.replace(/`/g, '')}\`)" title="Példamondat meghallgatása">🔊 Mondat</button>
+          </div>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+let studyShowHu = true;
+function toggleAllStudyHu() {
+  studyShowHu = !studyShowHu;
+  const btn = document.getElementById('study-hu-all-btn');
+  if (btn) btn.textContent = studyShowHu ? '🇭🇺 Magyar mondatok elrejtése' : '🇭🇺 Magyar mondatok mutatása';
+  document.querySelectorAll('.study-hu-sent').forEach(el => {
+    el.style.display = studyShowHu ? 'block' : 'none';
+  });
+}
+
+function toggleSingleStudyHu(no) {
+  const el = document.getElementById(`study-hu-${no}`);
+  if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+function playAllVisible() {
+  stopSpeech();
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const pf = document.getElementById('prep-filter').value;
+  const pg = document.getElementById('page-filter').value;
+  let filtered = getFilteredItems(pg);
+  if (pf !== 'ALL') filtered = filtered.filter(i => i.prep === pf);
+  if (q) {
+    filtered = filtered.filter(i =>
+      i.word.toLowerCase().includes(q) ||
+      i.prep.toLowerCase().includes(q) ||
+      i.hu.toLowerCase().includes(q) ||
+      i.ex.toLowerCase().includes(q)
+    );
+  }
+  if (filtered.length === 0) return;
+
+  queuePlayActive = true;
+  let idx = 0;
+  function next() {
+    if (!queuePlayActive || idx >= filtered.length) {
+      queuePlayActive = false;
+      return;
+    }
+    const item = filtered[idx++];
+    speak(`${item.word} ${item.prep}. ${item.ex}`, () => {
+      if (queuePlayActive) setTimeout(next, 650);
+    });
+  }
+  next();
+}
+
+// Quiz State
+const quizState = {
+  mc: { correct: 0, total: 0, pool: [], current: null, answered: false, history: [] },
+  type: { correct: 0, total: 0, pool: [], current: null, answered: false, history: [] },
+  listen: { correct: 0, total: 0, pool: [], current: null, answered: false, history: [] },
+  trans: { correct: 0, total: 0, pool: [], current: null, answered: false, history: [] }
+};
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function toggleHuHint(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('show');
+}
+
+function getScoreBadgeClass(pct, total) {
+  if (total === 0) return 'mid';
+  if (pct >= 60) return 'ok';
+  if (pct >= 40) return 'mid';
+  return 'bad';
+}
+
+function getScoreBarColor(pct, total) {
+  if (total === 0) return '#94a3b8';
+  if (pct >= 60) return '#15803d';
+  if (pct >= 40) return '#b45309';
+  return '#b91c1c';
+}
+
+function renderInlineScoreCard(mode) {
+  const st = quizState[mode];
+  const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+  const badgeCls = getScoreBadgeClass(pct, st.total);
+  const barColor = getScoreBarColor(pct, st.total);
+  return `
+    <div class="inline-score-card" id="${mode}-inline-score">
+      <div class="inline-score-main">
+        <span><strong>Eddigi eredmény:</strong> ${st.correct} / ${st.total}</span>
+        <span class="inline-pct-pill ${badgeCls}">${pct}%</span>
+        <div class="inline-progress" title="${pct}%">
+          <div class="inline-progress-bar" style="width:${pct}%; background:${barColor};"></div>
+        </div>
+      </div>
+      <span style="font-size:0.84rem; color:var(--muted);">
+        ${st.total > 0 ? `Helyes: <strong>${st.correct}</strong> • Hibás: <strong>${st.total - st.correct}</strong>` : 'Még nincs értékelhető válasz'}
+      </span>
+    </div>
+  `;
+}
+
+function updateStatsUI(mode) {
+  const st = quizState[mode];
+  const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+  document.getElementById(`${mode}-stats`).textContent = `Pontszám: ${st.correct} / ${st.total} (${pct}%)`;
+  const inlineHolder = document.getElementById(`${mode}-inline-score-holder`);
+  if (inlineHolder) {
+    inlineHolder.innerHTML = renderInlineScoreCard(mode);
+  }
+}
+
+function resetStats(mode) {
+  quizState[mode].correct = 0;
+  quizState[mode].total = 0;
+  quizState[mode].pool = [];
+  quizState[mode].history = [];
+  const sumEl = document.getElementById(`${mode}-summary`);
+  if (sumEl) {
+    sumEl.style.display = 'none';
+    sumEl.innerHTML = '';
+  }
+  updateStatsUI(mode);
+  startQuiz(mode);
+}
+
+function maskSentence(item) {
+  return item.ex.replace(
+    new RegExp(`\\b${item.prep}\\b`, 'i'),
+    '<span class="blank-slot">_____</span>'
+  );
+}
+
+function getDistractors(correctPrep, count = 3) {
+  const others = ALL_PREPS.filter(p => p !== correctPrep);
+  return shuffle(others).slice(0, count);
+}
+
+function startQuiz(mode) {
+  stopSpeech();
+  const scopeMap = { mc: 'quiz-scope', type: 'type-scope', listen: 'listen-scope', trans: 'trans-scope' };
+  const scopeVal = document.getElementById(scopeMap[mode]).value;
+  const st = quizState[mode];
+  if (st.pool.length === 0) {
+    st.pool = shuffle(getFilteredItems(scopeVal));
+  }
+  nextQuestion(mode);
+}
+
+function nextQuestion(mode) {
+  const scopeMap = { mc: 'quiz-scope', type: 'type-scope', listen: 'listen-scope', trans: 'trans-scope' };
+  const scopeVal = document.getElementById(scopeMap[mode]).value;
+  const st = quizState[mode];
+  if (st.pool.length === 0) {
+    st.pool = shuffle(getFilteredItems(scopeVal));
+  }
+  st.current = st.pool.pop();
+  st.answered = false;
+
+  if (mode === 'mc') renderMCQuestion();
+  else if (mode === 'type') renderTypeQuestion();
+  else if (mode === 'listen') renderListenQuestion();
+  else if (mode === 'trans') renderTransQuestion();
+}
+
+// 1. Multiple Choice Render
+function renderMCQuestion() {
+  const item = quizState.mc.current;
+  const container = document.getElementById('mc-body');
+  const options = shuffle([item.prep, ...getDistractors(item.prep, 3)]);
+
+  container.innerHTML = `
+    <div class="q-hint">#${item.no} • Jelentés: <strong>${item.hu}</strong> (Alapszó: <em>${item.word}</em>)</div>
+    <div class="q-sentence">
+      <span>${maskSentence(item)}</span>
+      <button class="speak-btn" type="button" onclick="speak(\`${item.ex.replace(/`/g, '')}\`)" title="Teljes mondat meghallgatása">🔊 Meghallgatás</button>
+      <button class="hu-toggle-btn" type="button" onclick="toggleHuHint('mc-hu-box')" title="Teljes magyar mondat megjelenítése/elrejtése">🇭🇺 Magyar fordítás</button>
+    </div>
+    <div id="mc-hu-box" class="hu-reveal-box"><strong>Magyar mondat:</strong> ${item.hu_sent}</div>
+    <div class="options-grid" id="mc-options"></div>
+    <div id="mc-feedback" class="feedback-area"></div>
+    <div id="mc-inline-score-holder">${renderInlineScoreCard('mc')}</div>
+    <div style="margin-top:1rem;">
+      <button id="mc-next" class="action-btn" style="display:none;" onclick="nextQuestion('mc')">Következő kérdés →</button>
+    </div>
+  `;
+
+  const optDiv = document.getElementById('mc-options');
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = opt;
+    btn.onclick = () => checkMCAnswer(opt, btn);
+    optDiv.appendChild(btn);
+  });
+}
+
+function checkMCAnswer(selected, clickedBtn) {
+  const st = quizState.mc;
+  if (st.answered) return;
+  st.answered = true;
+  st.total++;
+
+  const item = st.current;
+  const isRight = selected.toLowerCase() === item.prep.toLowerCase();
+  const buttons = document.querySelectorAll('#mc-options .opt-btn');
+
+  buttons.forEach(b => {
+    b.disabled = true;
+    if (b.textContent.toLowerCase() === item.prep.toLowerCase()) {
+      b.classList.add('correct');
+    }
+  });
+
+  const fb = document.getElementById('mc-feedback');
+  if (isRight) {
+    st.correct++;
+    wrongIds.delete(item.no);
+    fb.className = 'feedback-area show ok';
+    fb.innerHTML = `<strong>✅ Helyes!</strong> ${item.ex} <span style="color:var(--muted);">(${item.hu_sent})</span> — <em>(${item.word} ${item.prep} = ${item.hu})</em>`;
+  } else {
+    clickedBtn.classList.add('wrong');
+    wrongIds.add(item.no);
+    fb.className = 'feedback-area show bad';
+    fb.innerHTML = `<strong>❌ Sajnos nem jó.</strong> A helyes megoldás: <strong>${item.prep}</strong>.<br>Teljes mondat: <strong>${item.ex}</strong> <span style="color:var(--muted);">(${item.hu_sent})</span> <em>(${item.word} ${item.prep} = ${item.hu})</em>`;
+  }
+
+  st.history.push({
+    no: st.total,
+    item,
+    userAnswer: selected,
+    expected: `${item.prep} (${item.ex})`,
+    status: isRight ? 'ok' : 'bad'
+  });
+
+  updateStatsUI('mc');
+  speak(item.ex);
+  document.getElementById('mc-next').style.display = 'inline-block';
+}
+
+// 2. Typing Render
+function renderTypeQuestion() {
+  const item = quizState.type.current;
+  const container = document.getElementById('type-body');
+
+  container.innerHTML = `
+    <div class="q-hint">#${item.no} • Jelentés: <strong>${item.hu}</strong> (Alapszó: <em>${item.word}</em>)</div>
+    <div class="q-sentence">
+      <span>${maskSentence(item)}</span>
+      <button class="speak-btn" type="button" onclick="speak(\`${item.ex.replace(/`/g, '')}\`)">🔊 Meghallgatás</button>
+      <button class="hu-toggle-btn" type="button" onclick="toggleHuHint('type-hu-box')" title="Teljes magyar mondat megjelenítése/elrejtése">🇭🇺 Magyar fordítás</button>
+    </div>
+    <div id="type-hu-box" class="hu-reveal-box"><strong>Magyar mondat:</strong> ${item.hu_sent}</div>
+    <div class="fill-row">
+      <input type="text" id="type-input" placeholder="Írd be az elöljárót..." autocomplete="off" onkeydown="if(event.key==='Enter') checkTypeAnswer()">
+      <button class="action-btn" id="type-check-btn" onclick="checkTypeAnswer()">Ellenőrzés</button>
+    </div>
+    <div id="type-feedback" class="feedback-area"></div>
+    <div id="type-inline-score-holder">${renderInlineScoreCard('type')}</div>
+    <div style="margin-top:1rem;">
+      <button id="type-next" class="action-btn" style="display:none;" onclick="nextQuestion('type')">Következő kérdés →</button>
+    </div>
+  `;
+  setTimeout(() => document.getElementById('type-input')?.focus(), 50);
+}
+
+function checkTypeAnswer() {
+  const st = quizState.type;
+  if (st.answered) return;
+  const inputEl = document.getElementById('type-input');
+  const val = inputEl.value.trim().toLowerCase();
+  if (!val) return;
+
+  st.answered = true;
+  st.total++;
+  inputEl.disabled = true;
+  document.getElementById('type-check-btn').disabled = true;
+
+  const item = st.current;
+  const isRight = val === item.prep.toLowerCase();
+  const fb = document.getElementById('type-feedback');
+
+  if (isRight) {
+    st.correct++;
+    wrongIds.delete(item.no);
+    fb.className = 'feedback-area show ok';
+    fb.innerHTML = `<strong>✅ Tökéletes!</strong> ${item.ex} <span style="color:var(--muted);">(${item.hu_sent})</span> — <em>(${item.word} ${item.prep} = ${item.hu})</em>`;
+  } else {
+    wrongIds.add(item.no);
+    fb.className = 'feedback-area show bad';
+    fb.innerHTML = `<strong>❌ Hibás válasz (${val}).</strong> A helyes elöljárószó: <strong>${item.prep}</strong>.<br>Helyes mondat: <strong>${item.ex}</strong> <span style="color:var(--muted);">(${item.hu_sent})</span>`;
+  }
+
+  st.history.push({
+    no: st.total,
+    item,
+    userAnswer: val,
+    expected: `${item.prep} (${item.ex})`,
+    status: isRight ? 'ok' : 'bad'
+  });
+
+  updateStatsUI('type');
+  speak(item.ex);
+  document.getElementById('type-next').style.display = 'inline-block';
+}
+
+// 3. Listening Render
+function renderListenQuestion() {
+  const item = quizState.listen.current;
+  const container = document.getElementById('listen-body');
+  const options = shuffle([item.prep, ...getDistractors(item.prep, 3)]);
+
+  container.innerHTML = `
+    <div class="listening-card">
+      <div class="q-hint">Hallgasd meg a mondatot, és válaszd ki, melyik elöljárószó szerepelt benne!</div>
+      <div style="display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px;">
+        <button class="big-audio-btn" type="button" onclick="speak(\`${item.ex.replace(/`/g, '')}\`)">🔊 Mondat lejátszása</button>
+        <button class="hu-toggle-btn" type="button" onclick="toggleHuHint('listen-hu-box')" title="Magyar jelentés megjelenítése/elrejtése">🇭🇺 Magyar fordítás</button>
+      </div>
+      <div id="listen-hu-box" class="hu-reveal-box" style="max-width:520px; margin:0.6rem auto 0 auto; text-align:left;">
+        <strong>Magyar mondat:</strong> ${item.hu_sent}<br>
+        <span style="font-size:0.86rem;">Kifejezés jelentése: <em>${item.hu}</em></span>
+      </div>
+      <div class="options-grid" id="listen-options" style="max-width:600px; margin:1.2rem auto 0 auto;"></div>
+    </div>
+    <div id="listen-feedback" class="feedback-area"></div>
+    <div id="listen-inline-score-holder">${renderInlineScoreCard('listen')}</div>
+    <div style="margin-top:1rem; text-align:center;">
+      <button id="listen-next" class="action-btn" style="display:none;" onclick="nextQuestion('listen')">Következő kérdés →</button>
+    </div>
+  `;
+
+  const optDiv = document.getElementById('listen-options');
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = opt;
+    btn.onclick = () => checkListenAnswer(opt, btn);
+    optDiv.appendChild(btn);
+  });
+
+  setTimeout(() => speak(item.ex), 250);
+}
+
+function checkListenAnswer(selected, clickedBtn) {
+  const st = quizState.listen;
+  if (st.answered) return;
+  st.answered = true;
+  st.total++;
+
+  const item = st.current;
+  const isRight = selected.toLowerCase() === item.prep.toLowerCase();
+  const buttons = document.querySelectorAll('#listen-options .opt-btn');
+
+  buttons.forEach(b => {
+    b.disabled = true;
+    if (b.textContent.toLowerCase() === item.prep.toLowerCase()) {
+      b.classList.add('correct');
+    }
+  });
+
+  const fb = document.getElementById('listen-feedback');
+  if (isRight) {
+    st.correct++;
+    wrongIds.delete(item.no);
+    fb.className = 'feedback-area show ok';
+    fb.innerHTML = `<strong>✅ Eltaláltad!</strong> Ezt hallottad: <strong>${item.ex}</strong> <span style="color:var(--muted);">(${item.hu_sent})</span><br>Jelentése: <em>${item.word} ${item.prep} = ${item.hu}</em>`;
+  } else {
+    clickedBtn.classList.add('wrong');
+    wrongIds.add(item.no);
+    fb.className = 'feedback-area show bad';
+    fb.innerHTML = `<strong>❌ Nem egészen.</strong> A mondatban ez szerepelt: <strong>${item.prep}</strong>.<br>Teljes szöveg: <strong>${item.ex}</strong> <span style="color:var(--muted);">(${item.hu_sent})</span> <em>(${item.word} ${item.prep} = ${item.hu})</em>`;
+  }
+
+  st.history.push({
+    no: st.total,
+    item,
+    userAnswer: selected,
+    expected: `${item.prep} (${item.ex})`,
+    status: isRight ? 'ok' : 'bad'
+  });
+
+  updateStatsUI('listen');
+  document.getElementById('listen-next').style.display = 'inline-block';
+}
+
+// 4. HU -> EN Translation Helper & Render
+function normalizeText(str) {
+  return str
+    .toLowerCase()
+    .replace(/don't/g, 'do not')
+    .replace(/doesn't/g, 'does not')
+    .replace(/didn't/g, 'did not')
+    .replace(/i'm/g, 'i am')
+    .replace(/she's/g, 'she is')
+    .replace(/he's/g, 'he is')
+    .replace(/it's/g, 'it is')
+    .replace(/we're/g, 'we are')
+    .replace(/they're/g, 'they are')
+    .replace(/you're/g, 'you are')
+    .replace(/[.,!?;:'"()\-]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function evaluateTranslation(userRaw, item, mode) {
+  const userNorm = normalizeText(userRaw);
+  const targetPhrase = normalizeText(`${item.word} ${item.prep}`);
+  const targetSent = normalizeText(item.ex);
+
+  if (mode === 'phrase') {
+    const exact = userNorm === targetPhrase || userNorm === normalizeText(`to ${item.word} ${item.prep}`);
+    return { isCorrect: exact, hasKeyPrep: exact, expected: `${item.word} ${item.prep}` };
+  }
+
+  // Teljes mondat ellenőrzése: pontos egyezés VAGY tartalmazza a kulcsszót + a helyes elöljárót + a mondat fő szavainak legalább 75%-át
+  if (userNorm === targetSent) {
+    return { isCorrect: true, hasKeyPrep: true, expected: item.ex };
+  }
+
+  const hasWord = new RegExp(`\\b${item.word.toLowerCase()}(s|ed|ing)?\\b`).test(userNorm);
+  const hasPrep = new RegExp(`\\b${item.prep.toLowerCase()}\\b`).test(userNorm);
+  const targetWords = targetSent.split(' ').filter(w => w.length > 2);
+  const matchedWords = targetWords.filter(w => userNorm.includes(w));
+  const ratio = targetWords.length > 0 ? matchedWords.length / targetWords.length : 1;
+
+  const isCorrect = hasWord && hasPrep && ratio >= 0.75;
+  return { isCorrect, hasKeyPrep: hasWord && hasPrep, expected: item.ex };
+}
+
+function renderTransQuestion() {
+  const item = quizState.trans.current;
+  if (!item) return;
+  const mode = document.getElementById('trans-mode').value;
+  const container = document.getElementById('trans-body');
+
+  const promptHu = mode === 'sentence' ? item.hu_sent : item.hu;
+  const subHint = mode === 'sentence'
+    ? `Fordítsd angolra a mondatot! (Használandó vonzat: <strong>${item.hu}</strong>)`
+    : `Írd le angolul a kifejezést és a helyes elöljárószót! (Segítség: <strong>${item.word[0]}...</strong>)`;
+
+  // Szóbank a mondat szavaiból + 2 zavaró elöljáróból (opcionális segítség)
+  const wordsPool = mode === 'sentence'
+    ? shuffle([...item.ex.replace(/[.!?]/g, '').split(' '), ...getDistractors(item.prep, 2)])
+    : [];
+
+  container.innerHTML = `
+    <div class="q-hint">#${item.no} • ${subHint}</div>
+    <div class="q-sentence" style="color:#1e3a8a;">
+      <span>„${promptHu}”</span>
+      ${mode === 'phrase' ? `<button class="hu-toggle-btn" type="button" onclick="toggleHuHint('trans-hu-box')" title="Példamondat magyar fordítása">🇭🇺 Magyar példamondat</button>` : ''}
+    </div>
+    ${mode === 'phrase' ? `<div id="trans-hu-box" class="hu-reveal-box"><strong>Magyar példamondat:</strong> ${item.hu_sent}</div>` : ''}
+    <div class="fill-row" style="flex-direction:column; align-items:flex-start;">
+      <input type="text" id="trans-input" class="trans-input" placeholder="${mode === 'sentence' ? 'Írd be az angol mondatot...' : 'Pl. afraid of...'}" autocomplete="off" onkeydown="if(event.key==='Enter') checkTransAnswer()">
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.5rem;">
+        <button class="action-btn" id="trans-check-btn" onclick="checkTransAnswer()">Ellenőrzés</button>
+        ${mode === 'sentence' ? `<button class="action-btn secondary" type="button" onclick="toggleWordBank()">💡 Szókártyák mutatása</button>` : ''}
+        <button class="action-btn secondary" type="button" onclick="document.getElementById('trans-input').value=''; document.getElementById('trans-input').focus();">Törlés</button>
+      </div>
+    </div>
+    <div id="trans-wordbank" class="word-bank" style="display:none;"></div>
+    <div id="trans-feedback" class="feedback-area"></div>
+    <div id="trans-inline-score-holder">${renderInlineScoreCard('trans')}</div>
+    <div style="margin-top:1rem;">
+      <button id="trans-next" class="action-btn" style="display:none;" onclick="nextQuestion('trans')">Következő fordítás →</button>
+    </div>
+  `;
+
+  if (mode === 'sentence') {
+    const wb = document.getElementById('trans-wordbank');
+    wordsPool.forEach(w => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip-btn';
+      btn.textContent = w;
+      btn.onclick = () => {
+        const inp = document.getElementById('trans-input');
+        if (inp.disabled) return;
+        inp.value = (inp.value ? inp.value.trim() + ' ' : '') + w;
+        btn.disabled = true;
+        inp.focus();
+      };
+      wb.appendChild(btn);
+    });
+  }
+
+  setTimeout(() => document.getElementById('trans-input')?.focus(), 50);
+}
+
+function toggleWordBank() {
+  const wb = document.getElementById('trans-wordbank');
+  if (wb) wb.style.display = wb.style.display === 'none' ? 'flex' : 'none';
+}
+
+function checkTransAnswer() {
+  const st = quizState.trans;
+  if (st.answered) return;
+  const inputEl = document.getElementById('trans-input');
+  const val = inputEl.value.trim();
+  if (!val) return;
+
+  const mode = document.getElementById('trans-mode').value;
+  const item = st.current;
+  const res = evaluateTranslation(val, item, mode);
+
+  st.answered = true;
+  st.total++;
+  inputEl.disabled = true;
+  document.getElementById('trans-check-btn').disabled = true;
+
+  const fb = document.getElementById('trans-feedback');
+  let status = 'bad';
+  if (res.isCorrect) {
+    status = 'ok';
+    st.correct++;
+    wrongIds.delete(item.no);
+    fb.className = 'feedback-area show ok';
+    fb.innerHTML = `<strong>✅ Kiváló fordítás!</strong><br>Mintamegoldás: <strong>${res.expected}</strong> <em>(${item.word} ${item.prep} = ${item.hu})</em>`;
+  } else if (res.hasKeyPrep) {
+    status = 'partial';
+    wrongIds.add(item.no);
+    fb.className = 'feedback-area show partial';
+    fb.innerHTML = `<strong>⚠️ A vonzatot eltaláltad (${item.word} ${item.prep}), de a mondat többi része eltér!</strong><br>Mintamegoldás: <strong>${res.expected}</strong>`;
+  } else {
+    status = 'bad';
+    wrongIds.add(item.no);
+    fb.className = 'feedback-area show bad';
+    fb.innerHTML = `<strong>❌ Nem egészen jó.</strong><br>Mintamegoldás: <strong>${res.expected}</strong> <em>(${item.word} ${item.prep} = ${item.hu})</em>`;
+  }
+
+  st.history.push({
+    no: st.total,
+    item,
+    mode,
+    promptHu: mode === 'sentence' ? item.hu_sent : item.hu,
+    userAnswer: val,
+    expected: res.expected,
+    status
+  });
+
+  updateStatsUI('trans');
+  speak(mode === 'sentence' ? item.ex : `${item.word} ${item.prep}`);
+  document.getElementById('trans-next').style.display = 'inline-block';
+}
+
+function finishPracticeSession(mode) {
+  stopSpeech();
+  const st = quizState[mode];
+  const sumEl = document.getElementById(`${mode}-summary`);
+  sumEl.style.display = 'block';
+
+  const modeTitles = {
+    mc: 'Feleletválasztós gyakorlás',
+    type: 'Beírós gyakorlás',
+    listen: 'Hallás utáni gyakorlás',
+    trans: 'Fordítási gyakorlás'
+  };
+  const title = modeTitles[mode] || 'Gyakorlás';
+
+  if (st.total === 0) {
+    const cur = st.current;
+    const curSolutionHtml = cur
+      ? `<div class="review-item" style="margin-top:1rem; text-align:left;">
+           <strong>Aktuális kérdés (#${cur.no}) megoldása:</strong> ${cur.word} + <strong>${cur.prep}</strong> (${cur.hu})<br>
+           <span>Mondat: <strong>${cur.ex}</strong></span>
+           <span style="color:var(--muted); font-size:0.86rem; margin-left:6px;">(${cur.hu_sent})</span>
+         </div>`
+      : '';
+    sumEl.innerHTML = `
+      <div class="exam-summary-box">
+        <h3 style="margin:0 0 0.5rem 0; color:#1e3a8a;">${title} – addigi megoldások</h3>
+        <p style="color:var(--muted); margin:0;">Ebben a menetben még nincs beküldött válasz (0 / 0 – 0%).</p>
+        ${curSolutionHtml}
+      </div>
+    `;
+    sumEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return;
+  }
+
+  const pct = Math.round((st.correct / st.total) * 100);
+  const passed = pct >= 60;
+  const partialCount = st.history.filter(h => h.status === 'partial').length;
+  const wrongCount = st.history.filter(h => h.status === 'bad').length;
+
+  let evalText = 'Jó alap – folytasd a gyakorlást, különösen a hibás tételeknél!';
+  if (pct >= 85) evalText = 'Kiváló teljesítmény! Magabiztosan használod a vonzatos szerkezeteket.';
+  else if (pct >= 60) evalText = 'Megfelelő (B1 feletti) eredmény! Néhány apróság még csiszolható.';
+
+  const listHtml = st.history.map(h => {
+    const badge = h.status === 'ok' ? '✅ Helyes' : (h.status === 'partial' ? '⚠️ Részleges (vonzat jó)' : '❌ Hibás');
+    const highlightedSent = h.item.ex.replace(
+      new RegExp(`\\b(${h.item.prep})\\b`, 'i'),
+      '<strong><u>$1</u></strong>'
+    );
+    const safeSpeak = h.item.ex.replace(/`/g, '').replace(/'/g, "\\'");
+    const headerTitle = mode === 'trans'
+      ? `${h.no}. „${h.promptHu}” (${h.item.word} + ${h.item.prep})`
+      : `${h.no}. ${h.item.word} + ${h.item.prep} (${h.item.hu})`;
+
+    return `
+      <div class="review-item ${h.status}">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+          <strong>${headerTitle}</strong>
+          <span>${badge}</span>
+        </div>
+        <div style="margin-top:6px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:rgba(255,255,255,0.65); padding:6px 10px; border-radius:6px;">
+          <div>
+            <span>Mondat: ${highlightedSent}</span>
+            <span style="color:var(--muted); font-size:0.86rem; margin-left:6px;">(${h.item.hu_sent})</span>
+          </div>
+          <button class="speak-btn" type="button" onclick="speak('${safeSpeak}')" title="Mondat meghallgatása">🔊 Meghallgatás</button>
+        </div>
+        <div style="margin-top:6px;">
+          Te válaszod: <strong>${h.userAnswer}</strong>
+          ${h.status !== 'ok' ? `<br>Helyes megoldás: <strong>${h.expected}</strong>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const breakdownHtml = mode === 'trans'
+    ? `Helyes: <strong>${st.correct}</strong> • Részleges (vonzat jó): <strong>${partialCount}</strong> • Hibás: <strong>${wrongCount}</strong>`
+    : `Helyes: <strong>${st.correct}</strong> • Hibás: <strong>${wrongCount}</strong>`;
+
+  sumEl.innerHTML = `
+    <div class="exam-summary-box">
+      <h3 style="margin:0; color:#1e3a8a;">📊 ${title} értékelése</h3>
+      <div class="grade-badge ${passed ? 'grade-pass' : 'grade-fail'}">
+        ${st.correct} / ${st.total} találat (${pct}%)
+      </div>
+      <p style="margin:0.4rem 0; font-weight:600;">${evalText}</p>
+      <p style="color:var(--muted); font-size:0.9rem; margin:0.2rem 0 1rem 0;">${breakdownHtml}</p>
+      <div style="display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap;">
+        <button class="action-btn" onclick="resetStats('${mode}')">🔄 Új menet indítása</button>
+        <button class="action-btn secondary" onclick="document.getElementById('${mode}-summary').style.display='none';">Összegzés elrejtése</button>
+      </div>
+    </div>
+    <div class="review-list">
+      <h4>Eddigi feladatok áttekintése</h4>
+      ${listHtml}
+    </div>
+  `;
+  sumEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// 5. VEGYES VIZSGA-SZIMULÁCIÓ (20 kérdés, időre)
+let examState = {
+  questions: [],
+  currentIndex: 0,
+  score: 0,
+  timerId: null,
+  secondsLeft: 600,
+  totalTime: 600,
+  results: []
+};
+
+function startExam() {
+  stopSpeech();
+  const count = parseInt(document.getElementById('exam-count').value, 10) || 20;
+  const scopeVal = document.getElementById('exam-scope').value;
+  const timeSec = parseInt(document.getElementById('exam-time').value, 10);
+
+  let pool = shuffle(getFilteredItems(scopeVal));
+  while (pool.length < count) {
+    pool = pool.concat(shuffle(ITEMS));
+  }
+  const selectedItems = pool.slice(0, count);
+
+  // Arányosan elosztott vegyes feladattípusok 5, 10, 15 vagy 20 kérdéshez
+  const baseTypes = ['mc', 'type', 'listen', 'trans'];
+  let rawTypes = [];
+  for (let i = 0; i < count; i++) {
+    rawTypes.push(baseTypes[i % baseTypes.length]);
+  }
+  const types = shuffle(rawTypes);
+
+  examState = {
+    questions: selectedItems.map((item, idx) => ({ item, type: types[idx] })),
+    currentIndex: 0,
+    score: 0,
+    timerId: null,
+    secondsLeft: timeSec,
+    totalTime: timeSec,
+    results: []
+  };
+
+  document.getElementById('exam-setup').style.display = 'none';
+  document.getElementById('exam-result').style.display = 'none';
+  document.getElementById('exam-active').style.display = 'block';
+
+  updateExamTimerUI();
+  if (timeSec > 0) {
+    examState.timerId = setInterval(() => {
+      examState.secondsLeft--;
+      updateExamTimerUI();
+      if (examState.secondsLeft <= 0) {
+        finishExam(true);
+      }
+    }, 1000);
+  }
+
+  renderExamQuestion();
+}
+
+function updateExamTimerUI() {
+  const timerEl = document.getElementById('exam-timer');
+  if (examState.totalTime === 0) {
+    timerEl.textContent = '⏱ Időkorlát nélkül';
+    timerEl.classList.remove('danger');
+    return;
+  }
+  const m = Math.floor(Math.max(0, examState.secondsLeft) / 60);
+  const s = Math.max(0, examState.secondsLeft) % 60;
+  timerEl.textContent = `⏱ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  if (examState.secondsLeft <= 60) {
+    timerEl.classList.add('danger');
+  } else {
+    timerEl.classList.remove('danger');
+  }
+}
+
+function abortExam() {
+  if (examState.timerId) clearInterval(examState.timerId);
+  stopSpeech();
+  document.getElementById('exam-active').style.display = 'none';
+  document.getElementById('exam-result').style.display = 'none';
+  document.getElementById('exam-setup').style.display = 'block';
+}
+
+function renderExamQuestion() {
+  const idx = examState.currentIndex;
+  const total = examState.questions.length;
+  const { item, type } = examState.questions[idx];
+
+  document.getElementById('exam-counter').textContent = `Kérdés: ${idx + 1} / ${total}`;
+  document.getElementById('exam-progress').style.width = `${(idx / total) * 100}%`;
+
+  const answeredSoFar = examState.results.length;
+  const pctSoFar = answeredSoFar > 0 ? Math.round((examState.score / answeredSoFar) * 100) : 0;
+  const badgeClsSoFar = getScoreBadgeClass(pctSoFar, answeredSoFar);
+  const barColSoFar = getScoreBarColor(pctSoFar, answeredSoFar);
+
+  const body = document.getElementById('exam-question-body');
+
+  if (type === 'mc') {
+    const options = shuffle([item.prep, ...getDistractors(item.prep, 3)]);
+    body.innerHTML = `
+      <div class="task-badge">1. Feladattípus: Feleletválasztós kiegészítés</div>
+      <div class="q-hint">Jelentés: <strong>${item.hu}</strong></div>
+      <div class="q-sentence">
+        <span>${maskSentence(item)}</span>
+        <button class="hu-toggle-btn" type="button" onclick="toggleHuHint('exam-hu-box')">🇭🇺 Magyar fordítás</button>
+      </div>
+      <div id="exam-hu-box" class="hu-reveal-box"><strong>Magyar mondat:</strong> ${item.hu_sent}</div>
+      <div class="options-grid" id="exam-mc-opts"></div>
+    `;
+    const optDiv = document.getElementById('exam-mc-opts');
+    options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = opt;
+      btn.onclick = () => submitExamAnswer(opt);
+      optDiv.appendChild(btn);
+    });
+  } else if (type === 'type') {
+    body.innerHTML = `
+      <div class="task-badge">2. Feladattípus: Hiányzó elöljárószó beírása</div>
+      <div class="q-hint">Jelentés: <strong>${item.hu}</strong></div>
+      <div class="q-sentence">
+        <span>${maskSentence(item)}</span>
+        <button class="hu-toggle-btn" type="button" onclick="toggleHuHint('exam-hu-box')">🇭🇺 Magyar fordítás</button>
+      </div>
+      <div id="exam-hu-box" class="hu-reveal-box"><strong>Magyar mondat:</strong> ${item.hu_sent}</div>
+      <div class="fill-row">
+        <input type="text" id="exam-input" placeholder="Elöljárószó..." autocomplete="off" onkeydown="if(event.key==='Enter') submitExamInput()">
+        <button class="action-btn" onclick="submitExamInput()">Tovább →</button>
+      </div>
+    `;
+    setTimeout(() => document.getElementById('exam-input')?.focus(), 50);
+  } else if (type === 'listen') {
+    const options = shuffle([item.prep, ...getDistractors(item.prep, 3)]);
+    body.innerHTML = `
+      <div class="task-badge">3. Feladattípus: Hallás utáni értés</div>
+      <div class="listening-card">
+        <div class="q-hint">Hallgasd meg a mondatot, és válaszd ki a benne elhangzó elöljárószót!</div>
+        <div style="display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px;">
+          <button class="big-audio-btn" type="button" onclick="speak(\`${item.ex.replace(/`/g, '')}\`)">🔊 Mondat meghallgatása</button>
+          <button class="hu-toggle-btn" type="button" onclick="toggleHuHint('exam-hu-box')">🇭🇺 Magyar fordítás</button>
+        </div>
+        <div id="exam-hu-box" class="hu-reveal-box" style="max-width:520px; margin:0.6rem auto 0 auto; text-align:left;">
+          <strong>Magyar mondat:</strong> ${item.hu_sent}<br>
+          <span style="font-size:0.86rem;">Kifejezés jelentése: <em>${item.hu}</em></span>
+        </div>
+        <div class="options-grid" id="exam-listen-opts" style="max-width:600px; margin:1.2rem auto 0 auto;"></div>
+      </div>
+    `;
+    const optDiv = document.getElementById('exam-listen-opts');
+    options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = opt;
+      btn.onclick = () => submitExamAnswer(opt);
+      optDiv.appendChild(btn);
+    });
+    setTimeout(() => speak(item.ex), 250);
+  } else if (type === 'trans') {
+    body.innerHTML = `
+      <div class="task-badge">4. Feladattípus: Fordítás magyarról angolra</div>
+      <div class="q-hint">Fordítsd angolra a mondatot a tanult vonzatos szerkezettel! (Alapszó: <em>${item.word}</em>)</div>
+      <div class="q-sentence" style="color:#1e3a8a;">„${item.hu_sent}”</div>
+      <div class="fill-row">
+        <input type="text" id="exam-input" class="trans-input" placeholder="Írd be a teljes angol mondatot..." autocomplete="off" onkeydown="if(event.key==='Enter') submitExamInput()">
+        <button class="action-btn" onclick="submitExamInput()">Tovább →</button>
+      </div>
+    `;
+    setTimeout(() => document.getElementById('exam-input')?.focus(), 50);
+  }
+
+  body.innerHTML += `
+    <div class="inline-score-card" style="margin-top:1.25rem;">
+      <div class="inline-score-main">
+        <span><strong>Eddigi vizsgaeredmény:</strong> ${examState.score} / ${answeredSoFar}</span>
+        <span class="inline-pct-pill ${badgeClsSoFar}">${pctSoFar}%</span>
+        <div class="inline-progress">
+          <div class="inline-progress-bar" style="width:${pctSoFar}%; background:${barColSoFar};"></div>
+        </div>
+      </div>
+      <span style="font-size:0.84rem; color:var(--muted);">
+        ${answeredSoFar > 0 ? `Helyes: <strong>${examState.score}</strong> • Hibás: <strong>${answeredSoFar - examState.score}</strong>` : 'Az első válasz után frissül'}
+      </span>
+    </div>
+  `;
+}
+
+function submitExamInput() {
+  const inp = document.getElementById('exam-input');
+  const val = inp ? inp.value.trim() : '';
+  submitExamAnswer(val || '(üres)');
+}
+
+function submitExamAnswer(userAnswer) {
+  stopSpeech();
+  const qObj = examState.questions[examState.currentIndex];
+  const { item, type } = qObj;
+  let isCorrect = false;
+  let expectedText = item.prep;
+
+  if (type === 'mc' || type === 'type' || type === 'listen') {
+    isCorrect = userAnswer.trim().toLowerCase() === item.prep.toLowerCase();
+    expectedText = `${item.prep} (${item.ex})`;
+  } else if (type === 'trans') {
+    const evalRes = evaluateTranslation(userAnswer, item, 'sentence');
+    isCorrect = evalRes.isCorrect;
+    expectedText = item.ex;
+  }
+
+  if (isCorrect) {
+    examState.score++;
+    wrongIds.delete(item.no);
+  } else {
+    wrongIds.add(item.no);
+  }
+
+  examState.results.push({
+    no: examState.currentIndex + 1,
+    item,
+    type,
+    userAnswer,
+    expectedText,
+    isCorrect
+  });
+
+  examState.currentIndex++;
+  if (examState.currentIndex >= examState.questions.length) {
+    finishExam(false);
+  } else {
+    renderExamQuestion();
+  }
+}
+
+function finishExamEarly() {
+  if (examState.timerId) clearInterval(examState.timerId);
+  stopSpeech();
+
+  document.getElementById('exam-active').style.display = 'none';
+  const resDiv = document.getElementById('exam-result');
+  resDiv.style.display = 'block';
+
+  const answeredCount = examState.results.length;
+  if (answeredCount === 0) {
+    resDiv.innerHTML = `
+      <div class="exam-summary-box">
+        <h2 style="margin:0; color:#1e3a8a;">🎓 Vizsga lezárva</h2>
+        <p style="color:var(--muted); margin:0.6rem 0 1rem 0;">Még nem válaszoltál egyetlen kérdésre sem. Íme a vizsgasor teljes megoldókulcsa:</p>
+        <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+          <button class="action-btn" onclick="startExam()">🔄 Új vizsga indítása</button>
+          <button class="action-btn secondary" onclick="abortExam()">Vissza a vizsga beállításokhoz</button>
+        </div>
+      </div>
+      <div class="review-list">
+        <h3>Vizsgakérdések és helyes megoldások</h3>
+        ${examState.questions.map((q, i) => `
+          <div class="review-item">
+            <strong>${i + 1}. ${q.item.word} + ${q.item.prep} (${q.item.hu})</strong><br>
+            Helyes megoldás: <strong>${q.type === 'trans' ? q.item.ex : `${q.item.prep} (${q.item.ex})`}</strong>
+            <span style="color:var(--muted); font-size:0.86rem; margin-left:6px;">(${q.item.hu_sent})</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  const pct = Math.round((examState.score / answeredCount) * 100);
+  const passed = pct >= 60;
+  const usedSec = examState.totalTime > 0 ? (examState.totalTime - Math.max(0, examState.secondsLeft)) : 0;
+  const usedStr = examState.totalTime > 0
+    ? `Felhasznált idő: <strong>${Math.floor(usedSec / 60)} perc ${usedSec % 60} mp</strong>`
+    : 'Időkorlát nélküli mód';
+
+  const typeLabels = {
+    mc: 'Feleletválasztós',
+    type: 'Beírós',
+    listen: 'Hallás utáni',
+    trans: 'HU → EN fordítás'
+  };
+
+  const reviewHtml = examState.results.map(r => {
+    const highlightedSent = r.item.ex.replace(
+      new RegExp(`\b(${r.item.prep})\b`, 'i'),
+      '<strong><u>$1</u></strong>'
+    );
+    const safeEx = r.item.ex.replace(/`/g, '').replace(/'/g, "\'");
+    return `
+      <div class="review-item ${r.isCorrect ? 'ok' : 'bad'}">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
+          <strong>${r.no}. [${typeLabels[r.type]}] — ${r.item.word} + ${r.item.prep} (${r.item.hu})</strong>
+          <span>${r.isCorrect ? '✅ 1 pont' : '❌ 0 pont'}</span>
+        </div>
+        <div style="margin-top:6px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; background:rgba(255,255,255,0.65); padding:6px 10px; border-radius:6px;">
+          <div>
+            <span>Mondat: ${highlightedSent}</span>
+            <span style="color:var(--muted); font-size:0.86rem; margin-left:6px;">(${r.item.hu_sent})</span>
+          </div>
+          <button class="speak-btn" type="button" onclick="speak('${safeEx}')" title="Mondat meghallgatása">🔊 Meghallgatás</button>
+        </div>
+        <div style="margin-top:6px;">
+          Te válaszod: <strong>${r.userAnswer}</strong><br>
+          Helyes megoldás: <strong>${r.expectedText}</strong>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  resDiv.innerHTML = `
+    <div class="exam-summary-box">
+      <h2 style="margin:0; color:#1e3a8a;">📊 Vizsga korai befejezése és addigi megoldások</h2>
+      <div class="grade-badge ${passed ? 'grade-pass' : 'grade-fail'}">
+        ${examState.score} / ${answeredCount} pont (${pct}%)
+      </div>
+      <p style="color:var(--muted); margin-top:0;">${usedStr} • Megválaszolva: <strong>${answeredCount} / ${examState.questions.length}</strong> kérdés</p>
+      <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap; margin-top:1rem;">
+        <button class="action-btn" onclick="startExam()">🔄 Új vizsga indítása</button>
+        <button class="action-btn secondary" onclick="abortExam()">Vissza a vizsga beállításokhoz</button>
+      </div>
+    </div>
+    <div class="review-list">
+      <h3>Addig megoldott feladatok és megoldások</h3>
+      ${reviewHtml}
+    </div>
+  `;
+}
+
+function finishExam(timeExpired) {
+  if (examState.timerId) clearInterval(examState.timerId);
+  stopSpeech();
+
+  // Ha lejárt az idő, a megválaszolatlan kérdéseket hibásként rögzítjük
+  while (examState.currentIndex < examState.questions.length) {
+    const { item, type } = examState.questions[examState.currentIndex];
+    wrongIds.add(item.no);
+    examState.results.push({
+      no: examState.currentIndex + 1,
+      item,
+      type,
+      userAnswer: '(lejárt az idő)',
+      expectedText: type === 'trans' ? item.ex : `${item.prep} (${item.ex})`,
+      isCorrect: false
+    });
+    examState.currentIndex++;
+  }
+
+  document.getElementById('exam-active').style.display = 'none';
+  const resDiv = document.getElementById('exam-result');
+  resDiv.style.display = 'block';
+
+  const total = examState.questions.length;
+  const pct = Math.round((examState.score / total) * 100);
+  const passed = pct >= 60;
+  const usedSec = examState.totalTime > 0 ? (examState.totalTime - Math.max(0, examState.secondsLeft)) : 0;
+  const usedStr = examState.totalTime > 0
+    ? `Felhasznált idő: <strong>${Math.floor(usedSec / 60)} perc ${usedSec % 60} mp</strong>`
+    : 'Időkorlát nélküli mód';
+
+  const typeLabels = {
+    mc: 'Feleletválasztós',
+    type: 'Beírós',
+    listen: 'Hallás utáni',
+    trans: 'HU → EN fordítás'
+  };
+
+  let reviewHtml = examState.results.map(r => {
+    const highlightedSent = r.item.ex.replace(
+      new RegExp(`\\b(${r.item.prep})\\b`, 'i'),
+      '<strong><u>$1</u></strong>'
+    );
+    const safeEx = r.item.ex.replace(/`/g, '').replace(/'/g, "\\'");
+    return `
+    <div class="review-item ${r.isCorrect ? 'ok' : 'bad'}">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
+        <strong>${r.no}. [${typeLabels[r.type]}] — ${r.item.word} + ${r.item.prep} (${r.item.hu})</strong>
+        <span>${r.isCorrect ? '✅ 1 pont' : '❌ 0 pont'}</span>
+      </div>
+      <div style="margin-top:6px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; background:rgba(255,255,255,0.65); padding:6px 10px; border-radius:6px;">
+        <div>
+          <span>Mondat: ${highlightedSent}</span>
+          <span style="color:var(--muted); font-size:0.86rem; margin-left:6px;">(${r.item.hu_sent})</span>
+        </div>
+        <button class="speak-btn" type="button" onclick="speak('${safeEx}')" title="Mondat meghallgatása">🔊 Meghallgatás</button>
+      </div>
+      <div style="margin-top:6px;">
+        Te válaszod: <strong>${r.userAnswer}</strong>
+        ${!r.isCorrect ? `<br>Helyes megoldás: <strong>${r.expectedText}</strong>` : ''}
+      </div>
+    </div>
+  `;
+  }).join('');
+
+  resDiv.innerHTML = `
+    <div class="exam-summary-box">
+      <h2 style="margin:0; color:#1e3a8a;">${timeExpired ? '⏰ Lejárt a vizsgaidő!' : '🎓 Vizsga-szimuláció befejezve!'}</h2>
+      <div class="grade-badge ${passed ? 'grade-pass' : 'grade-fail'}">
+        ${passed ? '🎉 SIKERES B1 VIZSGA!' : '📚 MÉG GYAKOROLNI KELL (60% alatt)'}
+      </div>
+      <p style="font-size:1.15rem; margin:0.4rem 0;">
+        Eredményed: <strong>${examState.score} / ${total} pont (${pct}%)</strong>
+      </p>
+      <p style="color:var(--muted); margin-top:0;">${usedStr}</p>
+      <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap; margin-top:1rem;">
+        <button class="action-btn" onclick="startExam()">🔄 Új ${total} kérdéses vizsga</button>
+        <button class="action-btn secondary" onclick="abortExam()">Vissza a vizsga beállításokhoz</button>
+      </div>
+    </div>
+    <div class="review-list">
+      <h3>Részletes kiértékelés</h3>
+      ${reviewHtml}
+    </div>
+  `;
+}
+
+function switchTab(tabName) {
+  stopSpeech();
+  if (tabName !== 'exam' && examState.timerId) {
+    clearInterval(examState.timerId);
+  }
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+
+  const indexMap = { study: 0, quiz: 1, typing: 2, listening: 3, translate: 4, exam: 5 };
+  document.querySelectorAll('.tab-btn')[indexMap[tabName]].classList.add('active');
+  document.getElementById(`panel-${tabName}`).classList.add('active');
+
+  if (tabName === 'quiz' && !quizState.mc.current) startQuiz('mc');
+  if (tabName === 'typing' && !quizState.type.current) startQuiz('type');
+  if (tabName === 'listening' && !quizState.listen.current) startQuiz('listen');
+  if (tabName === 'translate' && !quizState.trans.current) startQuiz('trans');
+}
+
+renderTable();
+</script>
+</body>
+</html>

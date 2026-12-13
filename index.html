@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angol nyelv gyakorlása – Interaktív tananyagok</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #f4f7fb;
+            --surface: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --border-color: #e2e8f0;
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+
+            /* Kategória színek */
+            --cat-vocab: #0d9488;
+            --cat-vocab-bg: #f0fdfa;
+            --cat-grammar: #4f46e5;
+            --cat-grammar-bg: #eef2ff;
+            --cat-exam: #7c3aed;
+            --cat-exam-bg: #f5f3ff;
+            --cat-stories: #e11d48;
+            --cat-stories-bg: #fff1f2;
+
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* FEJLÉC / HERO SZEKCIÓ */
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 55%, #4c1d95 100%);
+            color: white;
+            padding: 3.5rem 1.5rem 4.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(8px);
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        header p {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* KERESŐ ÉS SZŰRŐ PANEL */
+        .controls-wrapper {
+            max-width: 1240px;
+            width: 100%;
+            margin: -2.2rem auto 2rem;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .controls-bar {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 1.1rem 1.25rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1 1 280px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.7rem 2.5rem 0.7rem 2.6rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            background: var(--bg-main);
+            transition: all 0.2s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--surface);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: none;
+            padding: 0.25rem;
+        }
+
+        .clear-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .filter-btn {
+            border: 1px solid var(--border-color);
+            background: var(--surface);
+            color: var(--text-secondary);
+            padding: 0.55rem 0.95rem;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .filter-btn:hover {
+            background: var(--bg-main);
+            color: var(--text-primary);
+        }
+
+        .filter-btn.active {
+            background: var(--text-primary);
+            color: white;
+            border-color: var(--text-primary);
+        }
+
+        /* FŐ TARTALOM ÉS KATEGÓRIÁK */
+        main {
+            max-width: 1240px;
+            width: 100%;
+            margin: 0 auto 4rem;
+            padding: 0 1.5rem;
+            flex: 1;
+        }
+
+        .category-section {
+            margin-bottom: 3rem;
+        }
+
+        .category-section.hidden {
+            display: none;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .section-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .cat-vocab .section-icon { background: var(--cat-vocab-bg); color: var(--cat-vocab); }
+        .cat-grammar .section-icon { background: var(--cat-grammar-bg); color: var(--cat-grammar); }
+        .cat-exam .section-icon { background: var(--cat-exam-bg); color: var(--cat-exam); }
+        .cat-stories .section-icon { background: var(--cat-stories-bg); color: var(--cat-stories); }
+
+        .section-header h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .count-badge {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            background: var(--border-color);
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+        }
+
+        /* KÁRTYA RÁCS */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.15rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            position: relative;
+        }
+
+        .card.hidden {
+            display: none;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .cat-vocab .card:hover { border-color: var(--cat-vocab); }
+        .cat-grammar .card:hover { border-color: var(--cat-grammar); }
+        .cat-exam .card:hover { border-color: var(--cat-exam); }
+        .cat-stories .card:hover { border-color: var(--cat-stories); }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            transition: transform 0.22s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.06);
+        }
+
+        .cat-vocab .card-icon { background: var(--cat-vocab-bg); color: var(--cat-vocab); }
+        .cat-grammar .card-icon { background: var(--cat-grammar-bg); color: var(--cat-grammar); }
+        .cat-exam .card-icon { background: var(--cat-exam-bg); color: var(--cat-exam); }
+        .cat-stories .card-icon { background: var(--cat-stories-bg); color: var(--cat-stories); }
+
+        .card-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.2rem;
+            line-height: 1.35;
+        }
+
+        .card-sub {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .card-arrow {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .card:hover .card-arrow {
+            transform: translateX(4px);
+            color: var(--text-primary);
+        }
+
+        /* ÜRES KERESÉSI ÁLLAPOT */
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 4rem 1rem;
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            border: 1px dashed var(--border-color);
+        }
+
+        .empty-state i {
+            font-size: 2.5rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* LÁBLÉC */
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 1.75rem 1rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: var(--text-primary);
+        }
+
+        /* MOBIL FINOMHANGOLÁS */
+        @media (max-width: 640px) {
+            header {
+                padding: 2.5rem 1rem 3.5rem;
+            }
+            .controls-wrapper {
+                padding: 0 1rem;
+            }
+            main {
+                padding: 0 1rem;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .filter-pills {
+                width: 100%;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding-bottom: 0.25rem;
+            }
+            .filter-btn {
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="badge-top">
+            <i class="fas fa-graduation-cap"></i> Online Angol Nyelvgyakorló Portál
+        </div>
+        <h1>Angol nyelv gyakorlása</h1>
+        <p>Válassz a tematikus szókincsfejlesztő, nyelvtani és nyelvvizsga-felkészítő modulok közül!</p>
+    </div>
+</header>
+
+<div class="controls-wrapper">
+    <div class="controls-bar">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Tananyag keresése (pl. igeidők, szavak, B1, Past)..." aria-label="Tananyag keresése">
+            <button type="button" class="clear-btn" id="clearSearch" title="Keresés törlése">
+                <i class="fas fa-times-circle"></i>
+            </button>
+        </div>
+        <div class="filter-pills" role="tablist">
+            <button class="filter-btn active" data-filter="all">Összes (30)</button>
+            <button class="filter-btn" data-filter="vocab"><i class="fas fa-book"></i> Szókincs</button>
+            <button class="filter-btn" data-filter="grammar"><i class="fas fa-clock"></i> Igeidők & Nyelvtan</button>
+            <button class="filter-btn" data-filter="exam"><i class="fas fa-award"></i> Nyelvvizsga</button>
+            <button class="filter-btn" data-filter="stories"><i class="fas fa-book-open"></i> Olvasás</button>
+        </div>
+    </div>
+</div>
+
+<main>
+    <!-- 1. KATEGÓRIA: SZÓKINCS ÉS ALAPISMERETEK -->
+    <section class="category-section cat-vocab" data-category="vocab">
+        <div class="section-header">
+            <div class="section-title-group">
+                <div class="section-icon"><i class="fas fa-layer-group"></i></div>
+                <h2>Szókincs és alapismeretek</h2>
+            </div>
+            <span class="count-badge">8 modul</span>
+        </div>
+        <div class="cards-grid">
+            <a href="szavak.html" class="card">
+                <div class="card-icon"><i class="far fa-sticky-note"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Szavak gyakorlása (3-ból)</div>
+                    <div class="card-sub">Feleletválasztós szókincsgyakorló</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="2szavak.html" class="card">
+                <div class="card-icon"><i class="fas fa-book"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Szavak gyakorlása (2-ből)</div>
+                    <div class="card-sub">Gyors szópárosító feladatok</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="szotar.html" class="card">
+                <div class="card-icon"><i class="fas fa-language"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Szavak gyakorlása</div>
+                    <div class="card-sub">Interaktív szótár és kikérdező</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="angol_alapszokincs_es_b1_384-v3.html" class="card">
+                <div class="card-icon"><i class="fas fa-layer-group"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Angol alapszókincs</div>
+                    <div class="card-sub">Alap- és B1-es szókincscsomag</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="angol_ellentetek_tananyag.html" class="card">
+                <div class="card-icon"><i class="fas fa-exchange-alt"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Angol ellentétek</div>
+                    <div class="card-sub">Ellentétpárok tanulása és gyakorlása</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="mennyisegek.html" class="card">
+                <div class="card-icon"><i class="fas fa-balance-scale"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Mennyiségek</div>
+                    <div class="card-sub">Much, many, some, any és társaik</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="harom_alak.html" class="card">
+                <div class="card-icon"><i class="fas fa-pencil-alt"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Igék három alakja</div>
+                    <div class="card-sub">Rendhagyó igék gyakorlása</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="angol_vonzatok_teszt-v8.html" class="card">
+                <div class="card-icon"><i class="fas fa-link"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Angol vonzatok (Fixed Prepositions)</div>
+                    <div class="card-sub">Állandósult elöljárószavas szerkezetek</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 2. KATEGÓRIA: IGEIDŐK ÉS NYELVTAN -->
+    <section class="category-section cat-grammar" data-category="grammar">
+        <div class="section-header">
+            <div class="section-title-group">
+                <div class="section-icon"><i class="fas fa-clock"></i></div>
+                <h2>Igeidők és nyelvtan</h2>
+            </div>
+            <span class="count-badge">15 modul</span>
+        </div>
+        <div class="cards-grid">
+            <a href="igeidok_osszefoglalo.html" class="card">
+                <div class="card-icon"><i class="fas fa-folder-open"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Igeidők összefoglaló</div>
+                    <div class="card-sub">Áttekintő táblázat és szabályok</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="00igeidok.html" class="card">
+                <div class="card-icon"><i class="far fa-sticky-note"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Angol igeidők összefoglaló</div>
+                    <div class="card-sub">Rendszerezett nyelvtani segédlet</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="igeidok_osszefoglalo_teszt.html" class="card">
+                <div class="card-icon"><i class="fas fa-bookmark"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Igeidők teszt</div>
+                    <div class="card-sub">Vegyes igeidő-felismerő teszt</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="00igeidok_osszefoglalo_teszt.html" class="card">
+                <div class="card-icon"><i class="fas fa-book"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Igeidők gyakorlása</div>
+                    <div class="card-sub">Átfogó feladatsor minden igeidőhöz</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="angol_igeidok_b1-v8.html" class="card">
+                <div class="card-icon"><i class="fas fa-clock"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Angol igeidők</div>
+                    <div class="card-sub">B1 szintű igeidő gyakorlómodul</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="jelenido.html" class="card">
+                <div class="card-icon"><i class="fas fa-play-circle"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Jelen idő gyakorlása</div>
+                    <div class="card-sub">Jelen idejű szerkezetek alapjai</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="2.1_Present Simple_Present Continous.html" class="card">
+                <div class="card-icon"><i class="fas fa-code-branch"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Present Simple – Present Continuous</div>
+                    <div class="card-sub">Egyszerű és folyamatos jelen összevetése</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="2.2_Present Perfect_Present Perfect Continous.html" class="card">
+                <div class="card-icon"><i class="fas fa-code-branch"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Present Perfect – Present Perfect Continuous</div>
+                    <div class="card-sub">Befejezett jelen igeidők gyakorlása</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="multido.html" class="card">
+                <div class="card-icon"><i class="fas fa-history"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Múlt idő gyakorlása</div>
+                    <div class="card-sub">Múlt idejű szerkezetek alapjai</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="1.1_Past Simple_Past constinous.html" class="card">
+                <div class="card-icon"><i class="fas fa-code-branch"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Past Simple – Past Continuous</div>
+                    <div class="card-sub">Egyszerű és folyamatos múlt összevetése</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="1.2_Past Perfect_Past Perfect Continous.html" class="card">
+                <div class="card-icon"><i class="fas fa-code-branch"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Past Perfect – Past Perfect Continuous</div>
+                    <div class="card-sub">Régmúlt igeidők gyakorlása</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="jovoido.html" class="card">
+                <div class="card-icon"><i class="fas fa-forward"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Jövő idő gyakorlása</div>
+                    <div class="card-sub">Jövő idő kifejezése angolul</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="3.1_Future Simple-Future Continous.html" class="card">
+                <div class="card-icon"><i class="fas fa-code-branch"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Future Simple – Future Continuous</div>
+                    <div class="card-sub">Egyszerű és folyamatos jövő idő</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="3.2_Future Perfect-Future Perfect Continous.html" class="card">
+                <div class="card-icon"><i class="fas fa-code-branch"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Future Perfect – Future Perfect Continuous</div>
+                    <div class="card-sub">Befejezett jövő igeidők gyakorlása</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="future_tenses_test.html" class="card">
+                <div class="card-icon"><i class="fas fa-check-double"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Future Tenses Test</div>
+                    <div class="card-sub">Jövő idők összefoglaló tesztje</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 3. KATEGÓRIA: NYELVVIZSGA FELKÉSZÍTŐ -->
+    <section class="category-section cat-exam" data-category="exam">
+        <div class="section-header">
+            <div class="section-title-group">
+                <div class="section-icon"><i class="fas fa-award"></i></div>
+                <h2>Nyelvvizsga felkészítő és fordítás</h2>
+            </div>
+            <span class="count-badge">5 modul</span>
+        </div>
+        <div class="cards-grid">
+            <a href="angol_nyelvvizsga_felkeszito_index.html" class="card">
+                <div class="card-icon"><i class="fas fa-th-large"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Válaszd ki a gyakorolni kívánt tananyagmodult!</div>
+                    <div class="card-sub">Nyelvvizsga modulválasztó központ</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="present_vs_past_perfect_felkeszito.html" class="card">
+                <div class="card-icon"><i class="fas fa-award"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Angol Alapfokú (B1) Nyelvvizsga Felkészítő</div>
+                    <div class="card-sub">Present vs. Past Perfect vizsgafeladatok</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="nyelvvizsga.html" class="card">
+                <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Nyelvvizsga teszt</div>
+                    <div class="card-sub">Próbateszt és szintfelmérő</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="3nyelvvizsga_temakorok.html" class="card">
+                <div class="card-icon"><i class="fas fa-comments"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Nyelvvizsga témakörök</div>
+                    <div class="card-sub">Szóbeli és írásbeli vizsgatémák</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="forditasok_nyelvvizsga.html" class="card">
+                <div class="card-icon"><i class="fas fa-pen-fancy"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Mondatok fordítása</div>
+                    <div class="card-sub">Magyar–angol fordítási gyakorlatok</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 4. KATEGÓRIA: OLVASÁS ÉS TÖRTÉNETEK -->
+    <section class="category-section cat-stories" data-category="stories">
+        <div class="section-header">
+            <div class="section-title-group">
+                <div class="section-icon"><i class="fas fa-book-open"></i></div>
+                <h2>Olvasás és történetek</h2>
+            </div>
+            <span class="count-badge">2 modul</span>
+        </div>
+        <div class="cards-grid">
+            <a href="stories_index.html" class="card">
+                <div class="card-icon"><i class="fas fa-book-open"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Stories</div>
+                    <div class="card-sub">Angol nyelvű olvasmányok és történetek</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+            <a href="Sunday English Practice_Baby English Daily With Mia.html" class="card">
+                <div class="card-icon"><i class="fas fa-child"></i></div>
+                <div class="card-body">
+                    <div class="card-title">Baby English Daily With Mia</div>
+                    <div class="card-sub">Könnyed, mindennapi angol gyakorlás</div>
+                </div>
+                <i class="fas fa-chevron-right card-arrow"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- ÜRES TALÁLATI ÜZENET -->
+    <div class="empty-state" id="emptyState">
+        <i class="fas fa-search"></i>
+        <h3>Nincs találat a keresésre</h3>
+        <p>Próbálj meg másik kulcsszót beírni, vagy válassz másik kategóriát.</p>
+    </div>
+</main>
+
+<footer>
+    &copy; 2026 <strong>Angol nyelv gyakorlása</strong> &bull; Készítette: Vég József
+</footer>
+
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearSearch');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const sections = document.querySelectorAll('.category-section');
+    const emptyState = document.getElementById('emptyState');
+
+    let activeCategory = 'all';
+
+    function filterContent() {
+        const query = searchInput.value.trim().toLowerCase();
+        clearBtn.style.display = query.length > 0 ? 'block' : 'none';
+
+        let totalVisibleCards = 0;
+
+        sections.forEach(section => {
+            const sectionCat = section.getAttribute('data-category');
+            const matchesCategory = (activeCategory === 'all' || activeCategory === sectionCat);
+
+            if (!matchesCategory) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            const cards = section.querySelectorAll('.card');
+            let visibleInSection = 0;
+
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    card.classList.remove('hidden');
+                    visibleInSection++;
+                    totalVisibleCards++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            if (visibleInSection === 0) {
+                section.classList.add('hidden');
+            } else {
+                section.classList.remove('hidden');
+                const badge = section.querySelector('.count-badge');
+                if (badge) {
+                    badge.textContent = `${visibleInSection} modul`;
+                }
+            }
+        });
+
+        emptyState.style.display = totalVisibleCards === 0 ? 'block' : 'none';
+    }
+
+    searchInput.addEventListener('input', filterContent);
+
+    clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        filterContent();
+        searchInput.focus();
+    });
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeCategory = btn.getAttribute('data-filter');
+            filterContent();
+        });
+    });
+</script>
+
+</body>
+</html>

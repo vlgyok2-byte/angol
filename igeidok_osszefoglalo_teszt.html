@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Igeidők — 100 kérdéses gyakorló (5 kérdés/lap) — javított</title>
+  <style>
+    :root{--bg:#f6f8fb;--card:#fff;--accent:#0b74de;--muted:#666}
+    body{font-family:Inter,ui-sans-serif,system-ui,Roboto,Arial;margin:18px;background:var(--bg);color:#111}
+    h1{color:var(--accent);margin:0 0 6px;font-size:1.6rem}
+    p.small{color:var(--muted);margin:3px 0 12px}
+    .card{background:var(--card);padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(12,24,40,.06);margin-bottom:12px}
+    .row{display:flex;gap:12px;align-items:center}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    .q{padding:12px;border-radius:8px;background:linear-gradient(180deg,#fff,#fbfdff);margin-bottom:10px}
+    input[type=text]{padding:8px;border-radius:6px;border:1px solid #d1d7e0;width:320px;max-width:100%}
+    button{background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+    button.ghost{background:#e9f2ff;color:var(--accent);border:1px solid #cfe4ff}
+    .meta{margin-top:8px;color:var(--muted)}
+    .stats{margin-top:12px;padding:10px;border-radius:8px;background:#fffef6;border:1px solid #fff2d9}
+    .correct{border-left:6px solid #43b77a;background:#f0fff4}
+    .wrong{border-left:6px solid #f26b6b;background:#fff5f5}
+    .disabled{opacity:.6;pointer-events:none}
+    footer{margin-top:18px;color:var(--muted);font-size:0.9rem}
+    #finalResult{margin-top:14px;padding:12px;background:#fff;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,0.04)}
+    .wrongList p{margin:8px 0;padding:8px;background:#fff5f5;border-radius:6px}
+    @media(max-width:640px){input[type=text]{width:100%}}
+  </style>
+</head>
+<body>
+  <h1>Igeidők gyakorlása — 5 kérdés/lap (100 kérdés)</h1>
+  <p class="small">Minden lap véletlenszerűen 5 kérdést mutat a teljes kérdésbankból. Gépeld be a hiányzó igealakokat (pl.: <code>works</code>, <code>is raining</code>, <code>have been</code>). Kattints az <strong>Értékelés</strong>-re az aktuális lap javításához, majd <strong>Következő</strong>-re továbblépéshez. Ha végeztél, kattints a <strong>Befejezés</strong>-re az összesített eredményhez.</p>
+
+  <div class="card">
+    <div class="row">
+      <div class="controls">
+        <button id="checkBtn">Értékelés</button>
+        <button id="nextBtn" class="ghost">Következő</button>
+        <button id="finishBtn" class="ghost">Befejezés</button>
+        <button id="newBtn" class="ghost">Új teszt</button>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <div id="pageInfo">Oldal: 0 / 0</div>
+        <div class="meta" id="usedInfo">Megjelenített kérdések: 0</div>
+      </div>
+    </div>
+
+    <div id="quizArea" style="margin-top:12px"></div>
+
+    <div class="stats" id="statsArea">
+      <div><strong>Összes megoldott kérdés:</strong> <span id="totalSolved">0</span></div>
+      <div><strong>Helyes válaszok:</strong> <span id="totalCorrect">0</span></div>
+      <div><strong>Teljesítmény:</strong> <span id="percent">0%</span></div>
+    </div>
+
+    <div id="finalResult" style="display:none"></div>
+  </div>
+
+  <footer>
+    <div>Használat: töltsd ki a hiányzó igealakokat (kis- és nagybetűtől független). Ha a rendszer más formátumot is elfogadhat a kérdéshez (pl. több lehetséges helyes válasz), azt a kérdés adataihoz lehet bővíteni — jelezd, ha szeretnéd, hogy egyéb alakokat engedélyezzek.</div>
+  </footer>
+
+<script>
+// ======== Kérdésbank (legalább 100 vegyes kérdés) ========
+const allQuestions = [
+
+{
+    "q": "She ______ (play) tennis on Sundays. - (Vasárnaponként teniszezik.)",
+    "a": [
+      "plays"
+    ]
+  },
+  {
+    "q": "By the time you arrive, I ______ (cook) dinner. - (Mire megérkezel, meg fogom főzni a vacsorát.)",
+    "a": [
+      "will have cooked"
+    ]
+  },
+  {
+    "q": "He ______ (not / go) to school yesterday. - (Tegnap nem ment iskolába.)",
+    "a": [
+      "did not go"
+    ]
+  },
+  {
+    "q": "By 2026, we ______ (finish) the project. - (2026-ra be fogjuk fejezni a projektet.)",
+    "a": [
+      "will have finished"
+    ]
+  },
+  {
+    "q": "She ______ (work) every day. - (Ő minden nap dolgozik.)",
+    "a": [
+      "works"
+    ]
+  },
+  {
+    "q": "They ______ (live) here for 5 years. - (Öt éve élnek itt.)",
+    "a": [
+      "have lived"
+    ]
+  },
+  {
+    "q": "He ______ (not / go) to school yesterday. - (Tegnap nem ment iskolába.)",
+    "a": [
+      "did not go"
+    ]
+  },
+  {
+    "q": "By 2026, we ______ (finish) the project. - (2026-ra be fogjuk fejezni a projektet.)",
+    "a": [
+      "will have finished"
+    ]
+  },
+  {
+    "q": "I ______ (never / be) to Paris. - (Sohasem voltam Párizsban.)",
+    "a": [
+      "have never been"
+    ]
+  },
+  {
+    "q": "They ______ (visit) us last weekend. - (Múlt hétvégén meglátogattak minket.)",
+    "a": [
+      "visited"
+    ]
+  },
+  {
+    "q": "He ______ (not / go) to school yesterday. - (Tegnap nem ment iskolába.)",
+    "a": [
+      "did not go"
+    ]
+  },
+  {
+    "q": "I ______ (never / be) to Paris. - (Sohasem voltam Párizsban.)",
+    "a": [
+      "have never been"
+    ]
+  },
+  {
+    "q": "They ______ (live) here for 5 years. - (Öt éve élnek itt.)",
+    "a": [
+      "have lived"
+    ]
+  },
+  {
+    "q": "She ______ (work) every day. - (Ő minden nap dolgozik.)",
+    "a": [
+      "works"
+    ]
+  },
+  {
+    "q": "Look! It ______ (rain) outside. - (Nézd! Kint esik az eső.)",
+    "a": [
+      "is raining"
+    ]
+  },
+  {
+    "q": "She ______ (work) every day. - (Ő minden nap dolgozik.)",
+    "a": [
+      "works"
+    ]
+  },
+  {
+    "q": "Look! It ______ (rain) outside. - (Nézd! Kint esik az eső.)",
+    "a": [
+      "is raining"
+    ]
+  },
+  {
+    "q": "I ______ (study) now. - (Most tanulok.)",
+    "a": [
+      "am studying"
+    ]
+  },
+  {
+    "q": "They ______ (visit) us last weekend. - (Múlt hétvégén meglátogattak minket.)",
+    "a": [
+      "visited"
+    ]
+  },
+  {
+    "q": "She ______ (play) tennis on Sundays. - (Vasárnaponként teniszezik.)",
+    "a": [
+      "plays"
+    ]
+  },
+  {
+    "q": "She ______ (work) every day. - (Ő minden nap dolgozik.)",
+    "a": [
+      "works"
+    ]
+  },
+  {
+    "q": "I ______ (never / be) to Paris. - (Sohasem voltam Párizsban.)",
+    "a": [
+      "have never been"
+    ]
+  },
+  {
+    "q": "Look! It ______ (rain) outside. - (Nézd! Kint esik az eső.)",
+    "a": [
+      "is raining"
+    ]
+  },
+  {
+    "q": "I ______ (study) now. - (Most tanulok.)",
+    "a": [
+      "am studying"
+    ]
+  },
+  {
+    "q": "She ______ (play) tennis on Sundays. - (Vasárnaponként teniszezik.)",
+    "a": [
+      "plays"
+    ]
+  },
+  {
+    "q": "She ______ (play) tennis on Sundays. - (Vasárnaponként teniszezik.)",
+    "a": [
+      "plays"
+    ]
+  },
+  {
+    "q": "By the time you arrive, I ______ (cook) dinner. - (Mire megérkezel, meg fogom főzni a vacsorát.)",
+    "a": [
+      "will have cooked"
+    ]
+  },
+  {
+    "q": "I ______ (study) now. - (Most tanulok.)",
+    "a": [
+      "am studying"
+    ]
+  },
+  {
+    "q": "I ______ (never / be) to Paris. - (Sohasem voltam Párizsban.)",
+    "a": [
+      "have never been"
+    ]
+  },
+  {
+    "q": "By 2026, we ______ (finish) the project. - (2026-ra be fogjuk fejezni a projektet.)",
+    "a": [
+      "will have finished"
+    ]
+  },
+  {
+    "q": "Look! It ______ (rain) outside. - (Nézd! Kint esik az eső.)",
+    "a": [
+      "is raining"
+    ]
+  },
+  {
+    "q": "They ______ (visit) us last weekend. - (Múlt hétvégén meglátogattak minket.)",
+    "a": [
+      "visited"
+    ]
+  },
+  {
+    "q": "By the time you arrive, I ______ (cook) dinner. - (Mire megérkezel, meg fogom főzni a vacsorát.)",
+    "a": [
+      "will have cooked"
+    ]
+  },
+  {
+    "q": "She ______ (work) every day. - (Ő minden nap dolgozik.)",
+    "a": [
+      "works"
+    ]
+  },
+  {
+    "q": "She ______ (play) tennis on Sundays. - (Vasárnaponként teniszezik.)",
+    "a": [
+      "plays"
+    ]
+  },
+  {
+    "q": "They ______ (live) here for 5 years. - (Öt éve élnek itt.)",
+    "a": [
+      "have lived"
+    ]
+  },
+  {
+    "q": "She ______ (work) every day. - (Ő minden nap dolgozik.)",
+    "a": [
+      "works"
+    ]
+  },
+  {
+    "q": "Look! It ______ (rain) outside. - (Nézd! Kint esik az eső.)",
+    "a": [
+      "is raining"
+    ]
+  },
+  {
+    "q": "I ______ (never / be) to Paris. - (Sohasem voltam Párizsban.)",
+    "a": [
+      "have never been"
+    ]
+  },
+  {
+    "q": "They ______ (visit) us last weekend. - (Múlt hétvégén meglátogattak minket.)",
+    "a": [
+      "visited"
+    ]
+  },
+  {
+    "q": "By the time you arrive, I ______ (cook) dinner. - (Mire megérkezel, meg fogom főzni a vacsorát.)",
+    "a": [
+      "will have cooked"
+    ]
+  },
+  {
+    "q": "By the time you arrive, I ______ (cook) dinner. - (Mire megérkezel, meg fogom főzni a vacsorát.)",
+    "a": [
+      "will have cooked"
+    ]
+  },
+  {
+    "q": "Look! It ______ (rain) outside. - (Nézd! Kint esik az eső.)",
+    "a": [
+      "is raining"
+    ]
+  },
+  {
+    "q": "She ______ (work) every day. - (Ő minden nap dolgozik.)",
+    "a": [
+      "works"
+    ]
+  },
+  {
+    "q": "They ______ (live) here for 5 years. - (Öt éve élnek itt.)",
+    "a": [
+      "have lived"
+    ]
+  },
+  {
+    "q": "She ______ (work) every day. - (Ő minden nap dolgozik.)",
+    "a": [
+      "works"
+    ]
+  },
+  {
+    "q": "He ______ (not / go) to school yesterday. - (Tegnap nem ment iskolába.)",
+    "a": [
+      "did not go"
+    ]
+  },
+  {
+    "q": "I ______ (never / be) to Paris. - (Sohasem voltam Párizsban.)",
+    "a": [
+      "have never been"
+    ]
+  },
+  {
+    "q": "They ______ (live) here for 5 years. - (Öt éve élnek itt.)",
+    "a": [
+      "have lived"
+    ]
+  },
+  {
+    "q": "I ______ (study) now. - (Most tanulok.)",
+    "a": [
+      "am studying"
+    ]
+  },
+  {
+    "q": "Look! It ______ (rain) outside. - (Nézd! Kint esik az eső.)",
+    "a": [
+      "is raining"
+    ]
+  },
+  {
+    "q": "By 2026, we ______ (finish) the project. - (2026-ra be fogjuk fejezni a projektet.)",
+    "a": [
+      "will have finished"
+    ]
+  },
+  {
+    "q": "They ______ (live) here for 5 years. - (Öt éve élnek itt.)",
+    "a": [
+      "have lived"
+    ]
+  },
+  {
+    "q": "I ______ (study) now. - (Most tanulok.)",
+    "a": [
+      "am studying"
+    ]
+  },
+  {
+    "q": "I ______ (study) now. - (Most tanulok.)",
+    "a": [
+      "am studying"
+    ]
+  },
+  {
+    "q": "He ______ (not / go) to school yesterday. - (Tegnap nem ment iskolába.)",
+    "a": [
+      "did not go"
+    ]
+  },
+  {
+    "q": "They ______ (visit) us last weekend. - (Múlt hétvégén meglátogattak minket.)",
+    "a": [
+      "visited"
+    ]
+  },
+  {
+    "q": "I ______ (never / be) to Paris. - (Sohasem voltam Párizsban.)",
+    "a": [
+      "have never been"
+    ]
+  },
+  {
+    "q": "They ______ (live) here for 5 years. - (Öt éve élnek itt.)",
+    "a": [
+      "have lived"
+    ]
+  },
+  {
+    "q": "They ______ (visit) us last weekend. - (Múlt hétvégén meglátogattak minket.)",
+    "a": [
+      "visited"
+    ]
+  },
+  {
+    "q": "By 2026, we ______ (finish) the project. - (2026-ra be fogjuk fejezni a projektet.)",
+    "a": [
+      "will have finished"
+    ]
+  },
+  {
+    "q": "I ______ (study) now. - (Most tanulok.)",
+    "a": [
+      "am studying"
+    ]
+  },
+  {
+    "q": "Look! It ______ (rain) outside. - (Nézd! Kint esik az eső.)",
+    "a": [
+      "is raining"
+    ]
+  },
+  {
+    "q": "I ______ (never / be) to Paris. - (Sohasem voltam Párizsban.)",
+    "a": [
+      "have never been"
+    ]
+  },
+  {
+    "q": "They ______ (live) here for 5 years. - (Öt éve élnek itt.)",
+    "a": [
+      "have lived"
+    ]
+  },
+  {
+    "q": "I ______ (never / be) to Paris. - (Sohasem voltam Párizsban.)",
+    "a": [
+      "have never been"
+    ]
+  },
+  {
+    "q": "I ______ (study) now. - (Most tanulok.)",
+    "a": [
+      "am studying"
+    ]
+  },
+  {
+    "q": "By the time you arrive, I ______ (cook) dinner. - (Mire megérkezel, meg fogom főzni a vacsorát.)",
+    "a": [
+      "will have cooked"
+    ]
+  },
+  {
+    "q": "She ______ (work) every day. - (Ő minden nap dolgozik.)",
+    "a": [
+      "works"
+    ]
+  },
+  {
+    "q": "By 2026, we ______ (finish) the project. - (2026-ra be fogjuk fejezni a projektet.)",
+    "a": [
+      "will have finished"
+    ]
+  },
+  {
+    "q": "He ______ (not / go) to school yesterday. - (Tegnap nem ment iskolába.)",
+    "a": [
+      "did not go"
+    ]
+  },
+  {
+    "q": "By 2026, we ______ (finish) the project. - (2026-ra be fogjuk fejezni a projektet.)",
+    "a": [
+      "will have finished"
+    ]
+  },
+  {
+    "q": "She ______ (play) tennis on Sundays. - (Vasárnaponként teniszezik.)",
+    "a": [
+      "plays"
+    ]
+  },
+  {
+    "q": "By the time you arrive, I ______ (cook) dinner. - (Mire megérkezel, meg fogom főzni a vacsorát.)",
+    "a": [
+      "will have cooked"
+    ]
+  },
+  {
+    "q": "They ______ (live) here for 5 years. - (Öt éve élnek itt.)",
+    "a": [
+      "have lived"
+    ]
+  },
+  {
+    "q": "She ______ (play) tennis on Sundays. - (Vasárnaponként teniszezik.)",
+    "a": [
+      "plays"
+    ]
+  },
+  {
+    "q": "By 2026, we ______ (finish) the project. - (2026-ra be fogjuk fejezni a projektet.)",
+    "a": [
+      "will have finished"
+    ]
+  },
+  {
+    "q": "Look! It ______ (rain) outside. - (Nézd! Kint esik az eső.)",
+    "a": [
+      "is raining"
+    ]
+  },
+  {
+    "q": "By the time you arrive, I ______ (cook) dinner. - (Mire megérkezel, meg fogom főzni a vacsorát.)",
+    "a": [
+      "will have cooked"
+    ]
+  },
+  {
+    "q": "By the time you arrive, I ______ (cook) dinner. - (Mire megérkezel, meg fogom főzni a vacsorát.)",
+    "a": [
+      "will have cooked"
+    ]
+  },
+  {
+    "q": "They ______ (visit) us last weekend. - (Múlt hétvégén meglátogattak minket.)",
+    "a": [
+      "visited"
+    ]
+  },
+  {
+    "q": "They ______ (live) here for 5 years. - (Öt éve élnek itt.)",
+    "a": [
+      "have lived"
+    ]
+  },
+  {
+    "q": "I ______ (study) now. - (Most tanulok.)",
+    "a": [
+      "am studying"
+    ]
+  },
+  {
+    "q": "She ______ (play) tennis on Sundays. - (Vasárnaponként teniszezik.)",
+    "a": [
+      "plays"
+    ]
+  },
+  {
+    "q": "She ______ (play) tennis on Sundays. - (Vasárnaponként teniszezik.)",
+    "a": [
+      "plays"
+    ]
+  },
+  {
+    "q": "By 2026, we ______ (finish) the project. - (2026-ra be fogjuk fejezni a projektet.)",
+    "a": [
+      "will have finished"
+    ]
+  },
+  {
+    "q": "He ______ (not / go) to school yesterday. - (Tegnap nem ment iskolába.)",
+    "a": [
+      "did not go"
+    ]
+  },
+  {
+    "q": "He ______ (not / go) to school yesterday. - (Tegnap nem ment iskolába.)",
+    "a": [
+      "did not go"
+    ]
+  },
+  {
+    "q": "They ______ (visit) us last weekend. - (Múlt hétvégén meglátogattak minket.)",
+    "a": [
+      "visited"
+    ]
+  },
+  {
+    "q": "He ______ (not / go) to school yesterday. - (Tegnap nem ment iskolába.)",
+    "a": [
+      "did not go"
+    ]
+  },
+  {
+    "q": "I ______ (never / be) to Paris. - (Sohasem voltam Párizsban.)",
+    "a": [
+      "have never been"
+    ]
+  },
+  {
+    "q": "They ______ (visit) us last weekend. - (Múlt hétvégén meglátogattak minket.)",
+    "a": [
+      "visited"
+    ]
+  },
+  {
+    "q": "Look! It ______ (rain) outside. - (Nézd! Kint esik az eső.)",
+    "a": [
+      "is raining"
+    ]
+  },
+  {
+    "q": "By 2026, we ______ (finish) the project. - (2026-ra be fogjuk fejezni a projektet.)",
+    "a": [
+      "will have finished"
+    ]
+  },
+  {
+    "q": "They ______ (visit) us last weekend. - (Múlt hétvégén meglátogattak minket.)",
+    "a": [
+      "visited"
+    ]
+  },
+  {
+    "q": "By the time you arrive, I ______ (cook) dinner. - (Mire megérkezel, meg fogom főzni a vacsorát.)",
+    "a": [
+      "will have cooked"
+    ]
+  },
+  {
+    "q": "He ______ (not / go) to school yesterday. - (Tegnap nem ment iskolába.)",
+    "a": [
+      "did not go"
+    ]
+  },
+  {
+    "q": "She ______ (play) tennis on Sundays. - (Vasárnaponként teniszezik.)",
+    "a": [
+      "plays"
+    ]
+  },
+  {
+    "q": "She ______ (work) every day. - (Ő minden nap dolgozik.)",
+    "a": [
+      "works"
+    ]
+  },
+  {
+    "q": "I ______ (study) now. - (Most tanulok.)",
+    "a": [
+      "am studying"
+    ]
+  }
+
+
+];
+// ======== vége kérdésbank ========
+
+const pageSize = 5;
+let shuffled = [];
+let currentPage = 0;
+let checkedPages = {}; // pageIndex -> {correct, total, wrongItems: []}
+let totalAttempted = 0;
+let totalCorrect = 0;
+
+function shuffleArray(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function initTest(){
+  shuffled = shuffleArray(allQuestions);
+  currentPage = 0;
+  checkedPages = {};
+  totalAttempted = 0;
+  totalCorrect = 0;
+  renderPage();
+  updateStats();
+  document.getElementById('finalResult').style.display = 'none';
+  document.getElementById('finalResult').innerHTML = '';
+}
+
+function renderPage(){
+  const quizArea = document.getElementById('quizArea');
+  quizArea.innerHTML = '';
+  const totalPages = Math.ceil(shuffled.length / pageSize);
+  const pageInfo = document.getElementById('pageInfo');
+  pageInfo.textContent = `Oldal: ${currentPage+1} / ${totalPages}`;
+  const usedInfo = document.getElementById('usedInfo');
+  usedInfo.textContent = `Megjelenített kérdések: ${Math.min((currentPage+1)*pageSize, shuffled.length)} / ${shuffled.length}`;
+
+  const start = currentPage * pageSize;
+  for(let i=0;i<pageSize;i++){
+    const idx = start + i;
+    if(idx >= shuffled.length) break;
+    const item = shuffled[idx];
+    const container = document.createElement('div');
+    container.className = 'q';
+    container.id = 'item-'+idx;
+    const qnum = document.createElement('div');
+    qnum.innerHTML = `<strong>${idx+1}.</strong> ${item.q}`;
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.id = 'q-'+idx;
+    input.autocomplete = 'off';
+    if(checkedPages[currentPage] && checkedPages[currentPage].answeredIds && checkedPages[currentPage].answeredIds.includes(idx)){
+      input.disabled = true;
+    }
+    container.appendChild(qnum);
+    container.appendChild(document.createElement('br'));
+    container.appendChild(document.createElement('br'));
+    container.appendChild(input);
+    quizArea.appendChild(container);
+  }
+}
+
+function normalize(s){
+  return (s||'').trim().toLowerCase().replace(/\s+/g,' ');
+}
+
+function checkCurrentPage(){
+  const start = currentPage * pageSize;
+  let localCorrect = 0;
+  let localTotal = 0;
+  let localWrongItems = [];
+  for(let i=0;i<pageSize;i++){
+    const idx = start + i;
+    if(idx >= shuffled.length) break;
+    const input = document.getElementById('q-'+idx);
+    const container = document.getElementById('item-'+idx);
+    const possible = shuffled[idx].a; // array of acceptable answers
+    const correctAnswers = Array.isArray(possible) ? possible : [possible];
+    const normCorrects = correctAnswers.map(normalize);
+    const userRaw = (input.value||'').trim();
+    const user = normalize(userRaw);
+    localTotal++;
+    if(normCorrects.includes(user)){
+      container.classList.add('correct');
+      localCorrect++;
+      input.disabled = true;
+    } else {
+      container.classList.add('wrong');
+      // show correct answer(s) appended
+      input.value = (input.value||'') + ' → ' + correctAnswers[0];
+      input.disabled = true;
+      localWrongItems.push({
+        index: idx+1,
+        q: shuffled[idx].q,
+        your: userRaw,
+        correct: correctAnswers[0]
+      });
+    }
+  }
+  if(!checkedPages[currentPage]){
+    checkedPages[currentPage] = {correct: localCorrect, total: localTotal, wrongItems: localWrongItems, answeredIds: []};
+    for(let i=0;i<localTotal;i++){ checkedPages[currentPage].answeredIds.push(start+i); }
+    totalAttempted += localTotal;
+    totalCorrect += localCorrect;
+  }
+  updateStats();
+}
+
+function updateStats(){
+  document.getElementById('totalSolved').textContent = totalAttempted;
+  document.getElementById('totalCorrect').textContent = totalCorrect;
+  const percent = totalAttempted === 0 ? 0 : Math.round((totalCorrect / totalAttempted) * 100);
+  document.getElementById('percent').textContent = percent + '%';
+}
+
+function nextPage(){
+  const totalPages = Math.ceil(shuffled.length / pageSize);
+  if(currentPage < totalPages - 1){
+    currentPage++;
+    renderPage();
+  } else {
+    alert('Ez volt az utolsó oldal. Kattints Új teszt-re, ha új kérdéssort szeretnél.');
+  }
+}
+
+function finishTest(){
+  // Compile overall results and list wrong answers from checkedPages
+  let wrongAll = [];
+  for(const p in checkedPages){
+    if(checkedPages[p].wrongItems && checkedPages[p].wrongItems.length){
+      wrongAll = wrongAll.concat(checkedPages[p].wrongItems);
+    }
+  }
+  const finalDiv = document.getElementById('finalResult');
+  finalDiv.style.display = 'block';
+  const percent = totalAttempted === 0 ? 0 : Math.round((totalCorrect / totalAttempted) * 100);
+  finalDiv.innerHTML = `<h3>Összegzés</h3>
+    <p><strong>Összesen:</strong> ${totalAttempted} kérdésből ${totalCorrect} helyes (${percent}%).</p>`;
+  if(wrongAll.length){
+    finalDiv.innerHTML += '<h4>Hibás válaszok:</h4><div class="wrongList">';
+    wrongAll.forEach((w, i) => {
+      finalDiv.innerHTML += `<p><strong>${i+1}.</strong> ${w.q}<br><strong>Te:</strong> ${w.your || '(üres)'}<br><strong>Helyes:</strong> ${w.correct}</p>`;
+    });
+    finalDiv.innerHTML += '</div>';
+  } else {
+    finalDiv.innerHTML += '<p>Gratulálok! Minden megválaszolt kérdés helyes volt.</p>';
+  }
+  // Újrakezdés gomb
+  finalDiv.innerHTML += '<p><button id="restartBtn">Újrakezdem</button></p>';
+  document.getElementById('restartBtn').addEventListener('click', initTest);
+}
+
+document.getElementById('checkBtn').addEventListener('click', checkCurrentPage);
+document.getElementById('nextBtn').addEventListener('click', nextPage);
+document.getElementById('newBtn').addEventListener('click', function(){ if(confirm('Új teszt? Az eddigi statisztika törlődik.')) initTest(); });
+document.getElementById('finishBtn').addEventListener('click', finishTest);
+
+// init
+initTest();
+</script>
+</body>
+</html>

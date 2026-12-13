@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Picnic at the Park</title>
+<style>
+body {
+    font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #e0f7fa 0%, #e8f5e9 100%);
+    color: #2c3e50;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+.container {
+    max-width: 780px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    padding: 30px;
+    border: 4px solid #81c784;
+}
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+h1 {
+    color: #1565c0;
+    margin: 0;
+    font-size: 28px;
+}
+.subtitle {
+    background: #ffca28;
+    color: #d84315;
+    display: inline-block;
+    padding: 5px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+.story-box {
+    background: #f1f8e9;
+    border: 2px solid #aed581;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+.story-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.story-title {
+    font-size: 22px;
+    color: #2e7d32;
+    font-weight: bold;
+    margin: 0;
+}
+.speed-control {
+    background: #ffffff;
+    border: 1px solid #c5e1a5;
+    border-radius: 12px;
+    padding: 8px 14px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: #33691e;
+    font-weight: bold;
+}
+.speed-control input[type="range"] {
+    cursor: pointer;
+    accent-color: #0288d1;
+}
+.story-text {
+    font-size: 19px;
+    line-height: 1.8;
+    color: #1b5e20;
+}
+.sentence {
+    cursor: pointer;
+    padding: 3px 6px;
+    border-radius: 6px;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+.sentence:hover {
+    background: #dcedc8;
+}
+.sentence.speaking {
+    background: #fff59d !important;
+    color: #000000;
+    box-shadow: 0 0 0 2px #fbc02d;
+    font-weight: bold;
+}
+.btn-audio {
+    background: #0288d1;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.1s, background 0.2s;
+}
+.btn-audio:hover {
+    background: #0277bd;
+    transform: scale(1.03);
+}
+.btn-stop {
+    background: #e53935;
+}
+.btn-stop:hover {
+    background: #c62828;
+}
+.questions-title {
+    text-align: center;
+    background: #fff9c4;
+    padding: 10px;
+    border-radius: 12px;
+    color: #f57f17;
+    font-size: 20px;
+    margin-bottom: 20px;
+    border: 2px dashed #fbc02d;
+}
+.question-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    border: 2px solid #e0e0e0;
+    background: #fafafa;
+}
+.q-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.badge {
+    padding: 5px 12px;
+    border-radius: 50px;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    background: #ec407a;
+}
+.q-text {
+    font-size: 18px;
+    font-weight: bold;
+    flex-grow: 1;
+    margin-left: 8px;
+}
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 5px;
+}
+.option-label {
+    background: #ffffff;
+    border: 2px solid #cfd8dc;
+    padding: 8px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+.option-label:hover {
+    border-color: #4fc3f7;
+    background: #e1f5fe;
+}
+input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 2px solid #bdbdbd;
+    border-radius: 10px;
+    font-family: inherit;
+}
+.feedback {
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 4px;
+}
+.controls {
+    text-align: center;
+    margin-top: 25px;
+}
+.btn-check {
+    background: #43a047;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(67, 160, 71, 0.3);
+}
+.btn-check:hover {
+    background: #388e3c;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Sunday English Practice</h1>
+        <div class="subtitle">Reading Comprehension</div>
+    </header>
+    <div class="story-box">
+        <div class="story-header">
+            <h2 class="story-title">🌳 A Picnic at the Park</h2>
+            <div>
+                <button class="btn-audio" onclick="speakFullStory()">🔊 Listen to Story</button>
+                <button class="btn-audio btn-stop" onclick="stopSpeech()">⏹ Stop</button>
+            </div>
+        </div>
+        
+    <div class="speed-control">
+        <label for="rate-slider">🐢 Felolvasás sebessége 🐇:</label>
+        <input type="range" id="rate-slider" min="0.5" max="1.3" step="0.05" value="0.85" oninput="updateSpeedLabel(this.value)">
+        <span id="speed-val">0.85x</span>
+    </div>
+    
+        <p class="story-text" id="story-container">
+            <span class="sentence" onclick="speakSingleText(this.innerText, this)">Last Sunday, Lily and her family went to the park for a picnic.</span>
+<span class="sentence" onclick="speakSingleText(this.innerText, this)">They brought some sandwiches, fruit and juice.</span>
+<span class="sentence" onclick="speakSingleText(this.innerText, this)">The weather was sunny and warm.</span>
+<span class="sentence" onclick="speakSingleText(this.innerText, this)">Lily rode her bike in the park.</span>
+<span class="sentence" onclick="speakSingleText(this.innerText, this)">Her brother played football with Dad.</span>
+<span class="sentence" onclick="speakSingleText(this.innerText, this)">Her mom read a book under a tree.</span>
+<span class="sentence" onclick="speakSingleText(this.innerText, this)">They had a lot of fun and returned home in the afternoon.</span>
+        </p>
+        <small style="color: #558b2f;">💡 Tipp: Kattints bármelyik mondatra a külön meghallgatáshoz!</small>
+    </div>
+    <div class="questions-title">📖 Read and Answer</div>
+    <div class="question-card"><div class="q-top"><span class="badge">1</span><span class="q-text">When did Lily and her family go to the park?</span><button class="btn-audio" onclick="speakSingleText('When did Lily and her family go to the park?')">🔊</button></div><input type="text" id="ans1" placeholder="Type your answer here..."><div class="feedback" id="fb1"></div></div><div class="question-card"><div class="q-top"><span class="badge">2</span><span class="q-text">Where did they go?</span><button class="btn-audio" onclick="speakSingleText('Where did they go?')">🔊</button></div><input type="text" id="ans2" placeholder="Type your answer here..."><div class="feedback" id="fb2"></div></div><div class="question-card"><div class="q-top"><span class="badge">3</span><span class="q-text">What did they bring for the picnic?</span><button class="btn-audio" onclick="speakSingleText('What did they bring for the picnic?')">🔊</button></div><input type="text" id="ans3" placeholder="Type your answer here..."><div class="feedback" id="fb3"></div></div><div class="question-card"><div class="q-top"><span class="badge">4</span><span class="q-text">What was the weather like?</span><button class="btn-audio" onclick="speakSingleText('What was the weather like?')">🔊</button></div><input type="text" id="ans4" placeholder="Type your answer here..."><div class="feedback" id="fb4"></div></div><div class="question-card"><div class="q-top"><span class="badge">5</span><span class="q-text">What did Lily do in the park?</span><button class="btn-audio" onclick="speakSingleText('What did Lily do in the park?')">🔊</button></div><input type="text" id="ans5" placeholder="Type your answer here..."><div class="feedback" id="fb5"></div></div><div class="question-card"><div class="q-top"><span class="badge">6</span><span class="q-text">Who played football?</span><button class="btn-audio" onclick="speakSingleText('Who played football?')">🔊</button></div><input type="text" id="ans6" placeholder="Type your answer here..."><div class="feedback" id="fb6"></div></div><div class="question-card"><div class="q-top"><span class="badge">7</span><span class="q-text">What did Lily's mom do?</span><button class="btn-audio" onclick="speakSingleText('What did Lily\'s mom do?')">🔊</button></div><input type="text" id="ans7" placeholder="Type your answer here..."><div class="feedback" id="fb7"></div></div><div class="question-card"><div class="q-top"><span class="badge">8</span><span class="q-text">Did they have a good time?</span><button class="btn-audio" onclick="speakSingleText('Did they have a good time?')">🔊</button></div><input type="text" id="ans8" placeholder="Type your answer here..."><div class="feedback" id="fb8"></div></div>
+    <div class="controls">
+        <button class="btn-check" onclick="checkAnswers()">✅ Check Answers (Ellenőrzés)</button>
+    </div>
+</div>
+<script>
+
+let isPlayingFull = false;
+let currentSentenceIndex = 0;
+
+function updateSpeedLabel(val) {
+    document.getElementById('speed-val').innerText = parseFloat(val).toFixed(2) + 'x';
+}
+
+function getSpeechRate() {
+    const slider = document.getElementById('rate-slider');
+    return slider ? parseFloat(slider.value) : 0.85;
+}
+
+function clearHighlights() {
+    document.querySelectorAll('.sentence').forEach(el => el.classList.remove('speaking'));
+}
+
+function speakSingleText(text, element = null) {
+    stopSpeech();
+    if (element) element.classList.add('speaking');
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    utterance.rate = getSpeechRate();
+    utterance.onend = () => { if (element) element.classList.remove('speaking'); };
+    utterance.onerror = () => { if (element) element.classList.remove('speaking'); };
+    window.speechSynthesis.speak(utterance);
+}
+
+function speakFullStory(containerId = 'story-container') {
+    stopSpeech();
+    isPlayingFull = true;
+    currentSentenceIndex = 0;
+    playNextSentence(containerId);
+}
+
+function playNextSentence(containerId) {
+    if (!isPlayingFull) return;
+    const container = document.getElementById(containerId);
+    const sentences = container.querySelectorAll('.sentence');
+    if (currentSentenceIndex >= sentences.length) {
+        stopSpeech();
+        return;
+    }
+    clearHighlights();
+    const currentEl = sentences[currentSentenceIndex];
+    currentEl.classList.add('speaking');
+    const utterance = new SpeechSynthesisUtterance(currentEl.innerText);
+    utterance.lang = 'en-US';
+    utterance.rate = getSpeechRate();
+    utterance.onend = () => {
+        if (isPlayingFull) {
+            currentSentenceIndex++;
+            playNextSentence(containerId);
+        }
+    };
+    utterance.onerror = () => { stopSpeech(); };
+    window.speechSynthesis.speak(utterance);
+}
+
+function stopSpeech() {
+    isPlayingFull = false;
+    window.speechSynthesis.cancel();
+    clearHighlights();
+}
+
+
+function checkAnswers() {
+    const checks = [
+        {id:1, keys:['sunday'], full:'Last Sunday.'},
+        {id:2, keys:['park'], full:'They went to the park.'},
+        {id:3, keys:['sandwich', 'fruit'], full:'Some sandwiches, fruit and juice.'},
+        {id:4, keys:['sunny', 'warm'], full:'It was sunny and warm.'},
+        {id:5, keys:['bike'], full:'She rode her bike.'},
+        {id:6, keys:['brother', 'dad'], full:'Her brother and Dad.'},
+        {id:7, keys:['book'], full:'She read a book under a tree.'},
+        {id:8, keys:['yes'], full:'Yes, they did (they had a lot of fun).'}
+    ];
+    checks.forEach(c => {
+        const val = document.getElementById('ans'+c.id).value.toLowerCase().trim();
+        const fb = document.getElementById('fb'+c.id);
+        const ok = c.keys.every(k => val.includes(k));
+        if (ok) {
+            fb.innerHTML = `✅ Helyes! (${c.full})`; fb.style.color = "#2e7d32";
+        } else {
+            fb.innerHTML = `❌ Próbáld újra! Helyes válasz: ${c.full}`; fb.style.color = "#c62828";
+        }
+    });
+}
+
+</script>
+</body>
+</html>

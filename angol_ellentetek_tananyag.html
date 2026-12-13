@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alapfokú Angol Ellentétpárok – Hangos Tananyag és Kvíz</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: var(--card-bg);
+            color: var(--text-muted);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+
+        select, .toggle-btn {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-size: 0.95rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        .toggle-btn {
+            background: #f1f5f9;
+            font-weight: 500;
+        }
+
+        .toggle-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .category-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .category-header {
+            padding: 12px 16px;
+            color: white;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-list {
+            padding: 10px;
+        }
+
+        .word-item {
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+
+        .word-item:last-child {
+            border-bottom: none;
+        }
+
+        .word-item:hover {
+            background: #f8fafc;
+        }
+
+        .en-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .word-btn {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 1.02rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 6px;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .word-btn:hover {
+            background: #eff6ff;
+            color: var(--primary);
+        }
+
+        .pair-speak-btn {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: var(--primary);
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .pair-speak-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hu-row {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            padding-left: 6px;
+        }
+
+        .hidden-hu .hu-row {
+            visibility: hidden;
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            display: none;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .question-box {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .question-prompt {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .target-word {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .speak-large {
+            background: #eff6ff;
+            border: none;
+            color: var(--primary);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s, background 0.2s;
+        }
+
+        .speak-large:hover {
+            background: #dbeafe;
+            transform: scale(1.05);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 500px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-btn {
+            padding: 15px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f8fafc;
+        }
+
+        .option-btn.correct {
+            background: #d1fae5;
+            border-color: var(--secondary);
+            color: #065f46;
+        }
+
+        .option-btn.wrong {
+            background: #fee2e2;
+            border-color: var(--danger);
+            color: #991b1b;
+        }
+
+        .feedback-area {
+            margin-top: 20px;
+            text-align: center;
+            min-height: 55px;
+        }
+
+        .feedback-text {
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .next-btn, .restart-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .next-btn:hover, .restart-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .result-box {
+            text-align: center;
+            display: none;
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: #eff6ff;
+            border: 6px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        .score-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .score-percent {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .mistakes-list {
+            text-align: left;
+            margin: 20px 0;
+            padding: 15px;
+            background: #fff1f2;
+            border-radius: 10px;
+            border: 1px solid #fecdd3;
+        }
+
+        .mistakes-list h4 {
+            color: #9f1239;
+            margin-bottom: 8px;
+        }
+
+        .mistakes-list ul {
+            padding-left: 20px;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🇬🇧 Alapfokú Angol Ellentétpárok (Opposites)</h1>
+        <p>Kattints bármelyik angol szóra a kiejtés meghallgatásához, majd teszteld a tudásodat a kvízzel!</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('study')">📖 Tanulás és Hallgatás (84 pár)</button>
+        <button class="tab-btn" onclick="switchTab('quiz')">🎯 Ellenőrző Kvíz</button>
+    </div>
+
+    <div id="study-section">
+        <div class="controls">
+            <div>
+                <label for="category-filter"><strong>Kategória:</strong> </label>
+                <select id="category-filter" onchange="renderCards()">
+                    <option value="all">Összes kategória (12)</option>
+                </select>
+            </div>
+            <div>
+                <label for="voice-accent"><strong>Kiejtés:</strong> </label>
+                <select id="voice-accent">
+                    <option value="en-GB">Brit angol (UK)</option>
+                    <option value="en-US">Amerikai angol (US)</option>
+                </select>
+            </div>
+            <button class="toggle-btn" onclick="toggleHungarian()">👁️ Magyar jelentés elrejtése / mutatása</button>
+        </div>
+
+        <div id="cards-grid" class="grid"></div>
+    </div>
+
+    <div id="quiz-section" class="quiz-container">
+        <div id="quiz-active">
+            <div class="quiz-header">
+                <span id="question-counter">1 / 15. kérdés</span>
+                <span id="current-score">Pontszám: 0</span>
+            </div>
+
+            <div class="question-box">
+                <div class="question-prompt">Mi az ellentéte ennek a szónak?</div>
+                <div class="target-word">
+                    <span id="quiz-word">big</span>
+                    <button class="speak-large" onclick="speakQuizWord()" title="Kiejtés meghallgatása">🔊</button>
+                </div>
+            </div>
+
+            <div id="options-container" class="options-grid"></div>
+
+            <div class="feedback-area">
+                <div id="feedback-text" class="feedback-text"></div>
+                <button id="next-btn" class="next-btn" style="display: none;" onclick="nextQuestion()">Következő kérdés ➡️</button>
+            </div>
+        </div>
+
+        <div id="quiz-result" class="result-box">
+            <h2>Kvíz eredménye</h2>
+            <div class="score-circle">
+                <div class="score-number" id="final-score">0/15</div>
+                <div class="score-percent" id="final-percent">0%</div>
+            </div>
+            <p id="result-message" style="font-size: 1.1rem; font-weight: 600; margin-bottom: 15px;"></p>
+            <div id="mistakes-container" class="mistakes-list" style="display: none;">
+                <h4>Ezeket érdemes még átismételni:</h4>
+                <ul id="mistakes-ul"></ul>
+            </div>
+            <button class="restart-btn" onclick="startQuiz()">🔄 Új kvíz indítása (15 kérdés)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const vocabularyData = [
+        {
+            id: 1, title: "1. SIZE (Méret)", color: "#a855f7",
+            pairs: [
+                { w1: "big", w2: "small", hu: "nagy – kicsi" },
+                { w1: "tall", w2: "short", hu: "magas – alacsony" },
+                { w1: "wide", w2: "narrow", hu: "széles – keskeny" },
+                { w1: "thick", w2: "thin", hu: "vastag – vékony" },
+                { w1: "heavy", w2: "light", hu: "nehéz – könnyű (súlyra)" },
+                { w1: "huge", w2: "tiny", hu: "hatalmas – apró" },
+                { w1: "deep", w2: "shallow", hu: "mély – sekély" }
+            ]
+        },
+        {
+            id: 2, title: "2. FEELINGS (Érzések)", color: "#10b981",
+            pairs: [
+                { w1: "happy", w2: "sad", hu: "boldog – szomorú" },
+                { w1: "angry", w2: "calm", hu: "mérges – nyugodt" },
+                { w1: "brave", w2: "scared", hu: "bátor – ijedt" },
+                { w1: "excited", w2: "bored", hu: "izgatott – unatkozó" },
+                { w1: "love", w2: "hate", hu: "szeret – utál" },
+                { w1: "kind", w2: "cruel", hu: "kedves – kegyetlen" },
+                { w1: "polite", w2: "rude", hu: "udvarias – udvariatlan" }
+            ]
+        },
+        {
+            id: 3, title: "3. ACTIONS (Cselekvések)", color: "#3b82f6",
+            pairs: [
+                { w1: "open", w2: "close", hu: "kinyit – becsuk" },
+                { w1: "buy", w2: "sell", hu: "vesz – elad" },
+                { w1: "push", w2: "pull", hu: "tol – húz" },
+                { w1: "give", w2: "take", hu: "ad – elvesz" },
+                { w1: "come", w2: "go", hu: "jön – megy" },
+                { w1: "start", w2: "stop", hu: "elkezd – megállít" },
+                { w1: "win", w2: "lose", hu: "nyer – veszít" }
+            ]
+        },
+        {
+            id: 4, title: "4. TIME (Idő)", color: "#8b5cf6",
+            pairs: [
+                { w1: "early", w2: "late", hu: "korán – későn" },
+                { w1: "day", w2: "night", hu: "nappal – éjszaka" },
+                { w1: "past", w2: "future", hu: "múlt – jövő" },
+                { w1: "always", w2: "never", hu: "mindig – soha" },
+                { w1: "before", w2: "after", hu: "előtt – után" },
+                { w1: "first", w2: "last", hu: "első – utolsó" },
+                { w1: "begin", w2: "end", hu: "kezdődik – végződik" }
+            ]
+        },
+        {
+            id: 5, title: "5. QUALITY (Minőség)", color: "#f59e0b",
+            pairs: [
+                { w1: "good", w2: "bad", hu: "jó – rossz" },
+                { w1: "clean", w2: "dirty", hu: "tiszta – koszos" },
+                { w1: "easy", w2: "difficult", hu: "könnyű – nehéz" },
+                { w1: "rich", w2: "poor", hu: "gazdag – szegény" },
+                { w1: "strong", w2: "weak", hu: "erős – gyenge" },
+                { w1: "true", w2: "false", hu: "igaz – hamis" },
+                { w1: "right", w2: "wrong", hu: "helyes – helytelen" }
+            ]
+        },
+        {
+            id: 6, title: "6. SENSES (Érzékelés)", color: "#059669",
+            pairs: [
+                { w1: "hot", w2: "cold", hu: "forró – hideg" },
+                { w1: "wet", w2: "dry", hu: "nedves – száraz" },
+                { w1: "soft", w2: "hard", hu: "puha – kemény" },
+                { w1: "sweet", w2: "sour", hu: "édes – savanyú" },
+                { w1: "loud", w2: "quiet", hu: "hangos – halk" },
+                { w1: "bright", w2: "dark", hu: "világos – sötét" },
+                { w1: "smooth", w2: "rough", hu: "sima – érdes" }
+            ]
+        },
+        {
+            id: 7, title: "7. PLACE (Hely és irány)", color: "#2563eb",
+            pairs: [
+                { w1: "up", w2: "down", hu: "fel – le" },
+                { w1: "in", w2: "out", hu: "bent – kint" },
+                { w1: "near", w2: "far", hu: "közel – távol" },
+                { w1: "front", w2: "back", hu: "elöl – hátul" },
+                { w1: "left", w2: "right", hu: "bal – jobb" },
+                { w1: "inside", w2: "outside", hu: "belül – kívül" },
+                { w1: "above", w2: "below", hu: "felett – alatt" }
+            ]
+        },
+        {
+            id: 8, title: "8. PEOPLE (Emberek)", color: "#ec4899",
+            pairs: [
+                { w1: "boy", w2: "girl", hu: "fiú – lány" },
+                { w1: "man", w2: "woman", hu: "férfi – nő" },
+                { w1: "king", w2: "queen", hu: "király – királynő" },
+                { w1: "uncle", w2: "aunt", hu: "nagybácsi – nagynéni" },
+                { w1: "son", w2: "daughter", hu: "fia – lánya (vkinek)" },
+                { w1: "brother", w2: "sister", hu: "fiútestvér – lánytestvér" },
+                { w1: "husband", w2: "wife", hu: "férj – feleség" }
+            ]
+        },
+        {
+            id: 9, title: "9. THINGS (Dolgok)", color: "#7c3aed",
+            pairs: [
+                { w1: "full", w2: "empty", hu: "tele – üres" },
+                { w1: "busy", w2: "free", hu: "elfoglalt – szabad" },
+                { w1: "cheap", w2: "expensive", hu: "olcsó – drága" },
+                { w1: "safe", w2: "dangerous", hu: "biztonságos – veszélyes" },
+                { w1: "sharp", w2: "blunt", hu: "éles – tompa" },
+                { w1: "wise", w2: "foolish", hu: "bölcs – ostoba" },
+                { w1: "real", w2: "fake", hu: "valódi – hamisítvány" }
+            ]
+        },
+        {
+            id: 10, title: "10. VERBS (Igék)", color: "#0d9488",
+            pairs: [
+                { w1: "remember", w2: "forget", hu: "emlékszik – elfelejt" },
+                { w1: "arrive", w2: "leave", hu: "megérkezik – távozik" },
+                { w1: "accept", w2: "refuse", hu: "elfogad – visszautasít" },
+                { w1: "agree", w2: "disagree", hu: "egyetért – nem ért egyet" },
+                { w1: "laugh", w2: "cry", hu: "nevet – sír" },
+                { w1: "wake", w2: "sleep", hu: "felébred – alszik" },
+                { w1: "build", w2: "destroy", hu: "épít – lerombol" }
+            ]
+        },
+        {
+            id: 11, title: "11. ADJECTIVES (Melléknevek)", color: "#d97706",
+            pairs: [
+                { w1: "beautiful", w2: "ugly", hu: "szép – csúnya" },
+                { w1: "healthy", w2: "sick", hu: "egészséges – beteg" },
+                { w1: "lucky", w2: "unlucky", hu: "szerencsés – szerencsétlen" },
+                { w1: "possible", w2: "impossible", hu: "lehetséges – lehetetlen" },
+                { w1: "generous", w2: "selfish", hu: "nagylelkű – önző" },
+                { w1: "honest", w2: "dishonest", hu: "őszinte – tisztességtelen" },
+                { w1: "visible", w2: "invisible", hu: "látható – láthatatlan" }
+            ]
+        },
+        {
+            id: 12, title: "12. PREFIX (Előtagok: un/dis/im)", color: "#16a34a",
+            pairs: [
+                { w1: "lock", w2: "unlock", hu: "bezár – kinyit" },
+                { w1: "like", w2: "dislike", hu: "kedvel – nem kedvel" },
+                { w1: "appear", w2: "disappear", hu: "megjelenik – eltűnik" },
+                { w1: "polite", w2: "impolite", hu: "udvarias – udvariatlan" },
+                { w1: "patient", w2: "impatient", hu: "türelmes – türelmetlen" },
+                { w1: "fair", w2: "unfair", hu: "igazságos – igazságtalan" },
+                { w1: "legal", w2: "illegal", hu: "törvényes – törvénytelen" }
+            ]
+        }
+    ];
+
+    function speak(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = document.getElementById('voice-accent').value || 'en-GB';
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        } else {
+            alert("Sajnos a böngésződ nem támogatja a hangos felolvasást.");
+        }
+    }
+
+    function speakPair(w1, w2) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const lang = document.getElementById('voice-accent').value || 'en-GB';
+            const u1 = new SpeechSynthesisUtterance(w1);
+            u1.lang = lang;
+            u1.rate = 0.9;
+            
+            const u2 = new SpeechSynthesisUtterance(w2);
+            u2.lang = lang;
+            u2.rate = 0.9;
+
+            window.speechSynthesis.speak(u1);
+            setTimeout(() => window.speechSynthesis.speak(u2), 650);
+        }
+    }
+
+    function initStudy() {
+        const select = document.getElementById('category-filter');
+        vocabularyData.forEach(cat => {
+            const opt = document.createElement('option');
+            opt.value = cat.id;
+            opt.textContent = cat.title;
+            select.appendChild(opt);
+        });
+        renderCards();
+    }
+
+    function renderCards() {
+        const filter = document.getElementById('category-filter').value;
+        const grid = document.getElementById('cards-grid');
+        grid.innerHTML = '';
+
+        const filteredData = filter === 'all' 
+            ? vocabularyData 
+            : vocabularyData.filter(c => c.id == filter);
+
+        filteredData.forEach(cat => {
+            const card = document.createElement('div');
+            card.className = 'category-card';
+
+            let listHtml = '';
+            cat.pairs.forEach(p => {
+                listHtml += `
+                    <div class="word-item">
+                        <div class="en-row">
+                            <div>
+                                <button class="word-btn" onclick="speak('${p.w1}')" title="Kiejtés">🔊 ${p.w1}</button>
+                                <span>→</span>
+                                <button class="word-btn" onclick="speak('${p.w2}')" title="Kiejtés">🔊 ${p.w2}</button>
+                            </div>
+                            <button class="pair-speak-btn" onclick="speakPair('${p.w1}', '${p.w2}')" title="Pár meghallgatása">Pár 🔊</button>
+                        </div>
+                        <div class="hu-row">${p.hu}</div>
+                    </div>
+                `;
+            });
+
+            card.innerHTML = `
+                <div class="category-header" style="background-color: ${cat.color}">
+                    <span>${cat.title}</span>
+                </div>
+                <div class="word-list">${listHtml}</div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function toggleHungarian() {
+        document.getElementById('cards-grid').classList.toggle('hidden-hu');
+    }
+
+    function switchTab(tab) {
+        const btns = document.querySelectorAll('.tab-btn');
+        btns.forEach(b => b.classList.remove('active'));
+        
+        if (tab === 'study') {
+            btns[0].classList.add('active');
+            document.getElementById('study-section').style.display = 'block';
+            document.getElementById('quiz-section').style.display = 'none';
+        } else {
+            btns[1].classList.add('active');
+            document.getElementById('study-section').style.display = 'none';
+            document.getElementById('quiz-section').style.display = 'block';
+            startQuiz();
+        }
+    }
+
+    let quizQuestions = [];
+    let currentQIndex = 0;
+    let score = 0;
+    let mistakes = [];
+    const TOTAL_QUESTIONS = 15;
+
+    function startQuiz() {
+        let allPairs = [];
+        vocabularyData.forEach(cat => {
+            cat.pairs.forEach(p => allPairs.push(p));
+        });
+
+        allPairs.sort(() => Math.random() - 0.5);
+        const selected = allPairs.slice(0, TOTAL_QUESTIONS);
+
+        quizQuestions = selected.map(pair => {
+            const askFirst = Math.random() > 0.5;
+            const promptWord = askFirst ? pair.w1 : pair.w2;
+            const correctAnswer = askFirst ? pair.w2 : pair.w1;
+
+            let distractors = allPairs
+                .map(p => Math.random() > 0.5 ? p.w1 : p.w2)
+                .filter(w => w !== correctAnswer && w !== promptWord);
+            
+            distractors = [...new Set(distractors)].sort(() => Math.random() - 0.5).slice(0, 3);
+            
+            const options = [correctAnswer, ...distractors].sort(() => Math.random() - 0.5);
+
+            return {
+                promptWord,
+                correctAnswer,
+                hu: pair.hu,
+                options
+            };
+        });
+
+        currentQIndex = 0;
+        score = 0;
+        mistakes = [];
+
+        document.getElementById('quiz-active').style.display = 'block';
+        document.getElementById('quiz-result').style.display = 'none';
+        showQuestion();
+    }
+
+    function showQuestion() {
+        const q = quizQuestions[currentQIndex];
+        document.getElementById('question-counter').textContent = `${currentQIndex + 1} / ${TOTAL_QUESTIONS}. kérdés`;
+        document.getElementById('current-score').textContent = `Pontszám: ${score}`;
+        document.getElementById('quiz-word').textContent = q.promptWord;
+        document.getElementById('feedback-text').textContent = '';
+        document.getElementById('next-btn').style.display = 'none';
+
+        const optionsDiv = document.getElementById('options-container');
+        optionsDiv.innerHTML = '';
+
+        q.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = opt;
+            btn.onclick = () => checkAnswer(btn, opt, q);
+            optionsDiv.appendChild(btn);
+        });
+
+        speak(q.promptWord);
+    }
+
+    function speakQuizWord() {
+        const word = document.getElementById('quiz-word').textContent;
+        speak(word);
+    }
+
+    function checkAnswer(selectedBtn, chosenOpt, q) {
+        const allBtns = document.querySelectorAll('.option-btn');
+        allBtns.forEach(b => b.disabled = true);
+
+        const feedback = document.getElementById('feedback-text');
+
+        if (chosenOpt === q.correctAnswer) {
+            selectedBtn.classList.add('correct');
+            score++;
+            document.getElementById('current-score').textContent = `Pontszám: ${score}`;
+            feedback.style.color = '#059669';
+            feedback.textContent = `✅ Helyes! (${q.promptWord} ↔ ${q.correctAnswer}: ${q.hu})`;
+            speak(q.correctAnswer);
+        } else {
+            selectedBtn.classList.add('wrong');
+            allBtns.forEach(b => {
+                if (b.textContent === q.correctAnswer) b.classList.add('correct');
+            });
+            feedback.style.color = '#dc2626';
+            feedback.textContent = `❌ Sajnos nem jó. A helyes válasz: ${q.correctAnswer} (${q.hu})`;
+            mistakes.push(`${q.promptWord} ↔ ${q.correctAnswer} (${q.hu})`);
+            speak(q.correctAnswer);
+        }
+
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.textContent = currentQIndex === TOTAL_QUESTIONS - 1 ? 'Eredmény megtekintése 🏆' : 'Következő kérdés ➡️';
+        nextBtn.style.display = 'inline-block';
+    }
+
+    function nextQuestion() {
+        currentQIndex++;
+        if (currentQIndex < TOTAL_QUESTIONS) {
+            showQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('quiz-active').style.display = 'none';
+        document.getElementById('quiz-result').style.display = 'block';
+
+        const percent = Math.round((score / TOTAL_QUESTIONS) * 100);
+        document.getElementById('final-score').textContent = `${score}/${TOTAL_QUESTIONS}`;
+        document.getElementById('final-percent').textContent = `${percent}%`;
+
+        const msgEl = document.getElementById('result-message');
+        if (percent >= 85) {
+            msgEl.textContent = "🎉 Kiváló eredmény! Ez a szókincs már biztos alap a nyelvvizsgához!";
+            msgEl.style.color = "#059669";
+        } else if (percent >= 60) {
+            msgEl.textContent = "👍 Szép munka! Az alapfokú szinthez (60%) már megvan, egy kis gyakorlással tökéletes lesz!";
+            msgEl.style.color = "#2563eb";
+        } else {
+            msgEl.textContent = "📚 Jó kezdet! Hallgasd meg még néhányszor a kártyákat, és próbáld újra a kvízt!";
+            msgEl.style.color = "#d97706";
+        }
+
+        const mistakesBox = document.getElementById('mistakes-container');
+        const mistakesUl = document.getElementById('mistakes-ul');
+        mistakesUl.innerHTML = '';
+
+        if (mistakes.length > 0) {
+            mistakesBox.style.display = 'block';
+            mistakes.forEach(m => {
+                const li = document.createElement('li');
+                li.textContent = m;
+                mistakesUl.appendChild(li);
+            });
+        } else {
+            mistakesBox.style.display = 'none';
+        }
+    }
+
+    initStudy();
+</script>
+
+</body>
+</html>
