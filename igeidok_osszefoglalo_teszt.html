@@ -22,9 +22,15 @@
     .wrong{border-left:6px solid #f26b6b;background:#fff5f5}
     .disabled{opacity:.6;pointer-events:none}
     footer{margin-top:18px;color:var(--muted);font-size:0.9rem}
-    #finalResult{margin-top:14px;padding:12px;background:#fff;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,0.04)}
+    #finalResult{margin-top:16px;padding:16px;background:#f0f7ff;border:2px solid var(--accent);border-radius:10px;box-shadow:0 6px 18px rgba(11,116,222,0.12)}
     .wrongList p{margin:8px 0;padding:8px;background:#fff5f5;border-radius:6px}
-    @media(max-width:640px){input[type=text]{width:100%}}
+    @media(max-width:640px){
+      body{margin:10px}
+      .row{flex-direction:column;align-items:stretch}
+      .row > div[style*="margin-left:auto"]{margin-left:0 !important;text-align:left !important}
+      .controls button{flex:1 1 auto;min-height:42px}
+      input[type=text]{width:100%;box-sizing:border-box;font-size:16px}
+    }
   </style>
 <link rel="stylesheet" href="mobile-opt.css">
 </head>
@@ -39,6 +45,7 @@
         <button id="nextBtn" class="ghost">Következő</button>
         <button id="finishBtn" class="ghost">Befejezés</button>
         <button id="newBtn" class="ghost">Új teszt</button>
+        <button id="downloadBtn" class="ghost">Eredmények letöltése</button>
       </div>
       <div style="margin-left:auto;text-align:right">
         <div id="pageInfo">Oldal: 0 / 0</div>
@@ -796,6 +803,23 @@ function nextPage(){
 }
 
 function finishTest(){
+  // Ha az aktuális oldalon van kitöltött válasz, de még nem lett értékelve, értékeljük automatikusan
+  if(!checkedPages[currentPage]){
+    const start = currentPage * pageSize;
+    let hasAnyInput = false;
+    for(let i=0;i<pageSize;i++){
+      const idx = start + i;
+      if(idx >= shuffled.length) break;
+      const inp = document.getElementById('q-'+idx);
+      if(inp && inp.value.trim() !== ''){
+        hasAnyInput = true;
+        break;
+      }
+    }
+    if(hasAnyInput){
+      checkCurrentPage();
+    }
+  }
   // Compile overall results and list wrong answers from checkedPages
   let wrongAll = [];
   for(const p in checkedPages){
@@ -817,15 +841,69 @@ function finishTest(){
   } else {
     finalDiv.innerHTML += '<p>Gratulálok! Minden megválaszolt kérdés helyes volt.</p>';
   }
-  // Újrakezdés gomb
-  finalDiv.innerHTML += '<p><button id="restartBtn">Újrakezdem</button></p>';
+  // Újrakezdés és letöltés gombok
+  finalDiv.innerHTML += '<div class="controls" style="margin-top:12px"><button id="restartBtn">Újrakezdem</button><button id="downloadFinalBtn" class="ghost">Eredmények letöltése</button></div>';
   document.getElementById('restartBtn').addEventListener('click', initTest);
+  document.getElementById('downloadFinalBtn').addEventListener('click', downloadResults);
+  finalDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function downloadResults(){
+  if(totalAttempted === 0){
+    alert('Még nincs értékelt kérdés! Előbb válaszolj a kérdésekre, és kattints az Értékelés gombra.');
+    return;
+  }
+  let wrongAll = [];
+  for(const p in checkedPages){
+    if(checkedPages[p].wrongItems && checkedPages[p].wrongItems.length){
+      wrongAll = wrongAll.concat(checkedPages[p].wrongItems);
+    }
+  }
+  const percent = Math.round((totalCorrect / totalAttempted) * 100);
+  const now = new Date();
+  const dateStr = now.toLocaleString('hu-HU');
+  const fileDate = now.toISOString().slice(0, 10);
+
+  let lines = [
+    'IGEIDŐK GYAKORLÁSA — EREDMÉNYEK',
+    '========================================',
+    'Dátum: ' + dateStr,
+    'Összes megoldott kérdés: ' + totalAttempted,
+    'Helyes válaszok: ' + totalCorrect,
+    'Teljesítmény: ' + percent + '%',
+    '========================================',
+    ''
+  ];
+
+  if(wrongAll.length > 0){
+    lines.push('HIBÁS VÁLASZOK (' + wrongAll.length + ' db):');
+    lines.push('');
+    wrongAll.forEach((w, i) => {
+      lines.push((i + 1) + '. ' + w.q);
+      lines.push('   Te válaszod: ' + (w.your || '(üres)'));
+      lines.push('   Helyes válasz: ' + w.correct);
+      lines.push('');
+    });
+  } else {
+    lines.push('Gratulálok! Minden megválaszolt kérdés helyes volt.');
+  }
+
+  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'igeidok_eredmenyek_' + fileDate + '.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 document.getElementById('checkBtn').addEventListener('click', checkCurrentPage);
 document.getElementById('nextBtn').addEventListener('click', nextPage);
 document.getElementById('newBtn').addEventListener('click', function(){ if(confirm('Új teszt? Az eddigi statisztika törlődik.')) initTest(); });
 document.getElementById('finishBtn').addEventListener('click', finishTest);
+document.getElementById('downloadBtn').addEventListener('click', downloadResults);
 
 // init
 initTest();
