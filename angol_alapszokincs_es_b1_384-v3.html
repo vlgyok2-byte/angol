@@ -717,8 +717,308 @@
             margin-bottom: 6px;
             font-size: 1.05rem;
         }
+
+        /* ==========================================
+           MOBIL-OPTIMALIZÁLÁS (Okostelefon / Tablet)
+           ========================================== */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        button, select, input {
+            touch-action: manipulation;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+                font-size: 15px;
+            }
+
+            header {
+                padding: 18px 14px;
+                border-radius: 14px;
+                margin-bottom: 14px;
+            }
+
+            header h1 {
+                font-size: 1.32rem;
+                line-height: 1.3;
+            }
+
+            header p {
+                font-size: 0.9rem;
+                margin-bottom: 12px;
+            }
+
+            .level-switcher-box {
+                flex-direction: column;
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+
+            .lvl-btn {
+                width: 100%;
+                padding: 11px 14px;
+                font-size: 0.92rem;
+                text-align: center;
+            }
+
+            .audio-controls {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                padding: 10px 12px;
+            }
+
+            .audio-controls select,
+            .audio-controls input[type="range"] {
+                width: 100%;
+                min-height: 40px;
+                font-size: 16px; /* Prevents iOS auto-zoom */
+            }
+
+            .tabs {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+                margin-bottom: 14px;
+            }
+
+            .tab-btn {
+                padding: 11px 8px;
+                font-size: 0.86rem;
+                line-height: 1.25;
+                min-height: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .filter-card {
+                padding: 14px;
+                gap: 12px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .select-group {
+                min-width: 100% !important;
+                max-width: 100% !important;
+                width: 100%;
+            }
+
+            .topic-dropdown,
+            .search-input {
+                width: 100%;
+                min-height: 44px;
+                font-size: 16px; /* Prevents iOS Safari zoom on focus */
+                padding: 10px 12px;
+            }
+
+            .filter-card > div:last-child {
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                align-self: stretch !important;
+            }
+
+            .filter-card > div:last-child button {
+                flex: 1;
+                min-height: 44px;
+            }
+
+            .count-banner {
+                display: block;
+                text-align: center;
+                font-size: 0.85rem;
+                padding: 8px 10px;
+            }
+
+            .vocab-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .vocab-card {
+                padding: 14px;
+            }
+
+            .vc-en {
+                font-size: 1.12rem;
+                word-break: break-word;
+            }
+
+            .vc-hu {
+                font-size: 0.98rem;
+            }
+
+            .speak-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.05rem;
+            }
+
+            /* Flashcards mobile */
+            .fc-box {
+                padding: 56px 16px 28px 16px;
+                min-height: 260px;
+                border-radius: 16px;
+            }
+
+            .fc-topic {
+                top: 12px;
+                left: 12px;
+                max-width: 62%;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                font-size: 0.74rem;
+                padding: 4px 9px;
+            }
+
+            .fc-counter {
+                top: 12px;
+                right: 12px;
+                font-size: 0.78rem;
+                padding: 4px 9px;
+            }
+
+            .fc-main-word {
+                font-size: 1.5rem;
+                word-break: break-word;
+            }
+
+            .fc-sub-text {
+                font-size: 1.08rem;
+            }
+
+            .fc-example {
+                max-width: 100%;
+                font-size: 0.9rem;
+                padding: 10px 12px;
+            }
+
+            .fc-controls {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .fc-controls button {
+                min-height: 46px;
+                font-size: 0.92rem;
+            }
+
+            .fc-controls button:nth-child(2) {
+                grid-column: 1 / -1;
+                order: -1;
+            }
+
+            /* Quiz mobile */
+            .quiz-card {
+                padding: 14px;
+                border-radius: 14px;
+            }
+
+            .quiz-controls-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                padding: 12px;
+            }
+
+            .score-pill {
+                text-align: center;
+                font-size: 0.95rem;
+            }
+
+            .quiz-controls-bar > div {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr;
+                width: 100%;
+            }
+
+            .quiz-controls-bar button {
+                min-height: 44px;
+                font-size: 0.88rem;
+                padding: 10px 8px;
+            }
+
+            .quiz-item {
+                padding: 14px;
+            }
+
+            .quiz-prompt {
+                font-size: 1.02rem;
+            }
+
+            .quiz-type-box {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+
+            .quiz-text-input {
+                width: 100%;
+                min-width: 100%;
+                max-width: 100%;
+                min-height: 46px;
+                font-size: 16px; /* Prevents iOS zoom */
+            }
+
+            .quiz-type-box button {
+                width: 100%;
+                min-height: 44px;
+                font-size: 0.95rem;
+            }
+
+            .quiz-options {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .quiz-opt {
+                width: 100%;
+                text-align: left;
+                min-height: 46px;
+                padding: 12px 14px;
+                font-size: 0.95rem;
+            }
+
+            .next-batch-box {
+                padding: 16px 12px;
+            }
+
+            .next-batch-box button,
+            .stop-summary-box button {
+                width: 100%;
+                margin: 4px 0 !important;
+                min-height: 46px;
+            }
+
+            .stop-summary-box {
+                padding: 14px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .guide-card {
+                padding: 16px;
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
-<link rel="stylesheet" href="mobile-opt.css">
 </head>
 <body>
 
@@ -1712,6 +2012,7 @@
     let quizList = [];
     let visibleCount = 0;
     let answerResults = {};
+    let answerDetails = {};
     let isStopped = false;
 
     // Helper: find which keyword from item.en actually appears in item.exEn, and mask it!
@@ -2017,6 +2318,11 @@
 
         if (!(qIdx in answerResults)) {
             answerResults[qIdx] = isCorrect;
+            answerDetails[qIdx] = {
+                isCorrect: isCorrect,
+                userAnswer: inputEl.value.trim(),
+                revealed: false
+            };
         }
 
         if (isCorrect) {
@@ -2049,6 +2355,11 @@
 
         if (!(qIdx in answerResults)) {
             answerResults[qIdx] = false;
+            answerDetails[qIdx] = {
+                isCorrect: false,
+                userAnswer: "(Megoldás felfedve)",
+                revealed: true
+            };
         }
         if (spkBtn) spkBtn.style.opacity = '1';
 
@@ -2076,6 +2387,11 @@
 
         if (!(qIdx in answerResults)) {
             answerResults[qIdx] = isCorrect;
+            answerDetails[qIdx] = {
+                isCorrect: isCorrect,
+                userAnswer: item.options[oIdx],
+                revealed: false
+            };
         }
 
         if (isCorrect) {
@@ -2090,12 +2406,199 @@
         updateScoreDisplay();
     }
 
+    function getEvaluatedWords() {
+        const correctList = [];
+        const wrongList = [];
+        const indices = Object.keys(answerResults).map(Number).sort((a, b) => a - b);
+
+        indices.forEach(idx => {
+            const item = quizList[idx];
+            const detail = answerDetails[idx] || { isCorrect: answerResults[idx], userAnswer: '' };
+            const entry = {
+                index: idx + 1,
+                en: item.enWord,
+                hu: item.huWord,
+                exEn: item.exEn,
+                exHu: item.exHu,
+                topic: item.topicName,
+                level: item.level === 'basic' ? 'Alap (A1-A2)' : 'Vizsga (B1)',
+                userAnswer: detail.userAnswer
+            };
+            if (answerResults[idx]) {
+                correctList.push(entry);
+            } else {
+                wrongList.push(entry);
+            }
+        });
+        return { correctList, wrongList };
+    }
+
+    function downloadQuizResults(format) {
+        const { totalAnswered, correct, wrong, pct, wrongPct } = getStats();
+        const { correctList, wrongList } = getEvaluatedWords();
+        const now = new Date();
+        const dateStr = now.toISOString().slice(0, 10);
+        const timeStr = now.toTimeString().slice(0, 5).replace(':', '-');
+
+        let content = '';
+        let mimeType = '';
+        let filename = '';
+
+        if (format === 'txt') {
+            const lines = [];
+            lines.push('============================================================');
+            lines.push('ANGOL SZÓKINCS TESZT – ÉRTÉKELÉS ÉS SZÓLISTA');
+            lines.push(`Dátum: ${now.toLocaleString('hu-HU')}`);
+            lines.push(`Összes megválaszolt szó: ${totalAnswered} db | Helyes: ${correct} db (${pct}%) | Hibás: ${wrong} db (${wrongPct}%)`);
+            lines.push('============================================================\n');
+
+            lines.push(`❌ HIBÁS VAGY KIHAGYOTT SZAVAK (${wrongList.length} db) – Érdemes gyakorolni:`);
+            lines.push('------------------------------------------------------------');
+            if (wrongList.length === 0) {
+                lines.push('Gratulálok! Egyetlen hibás szó sem volt! 🎉');
+            } else {
+                wrongList.forEach((w, i) => {
+                    lines.push(`${i + 1}. ${w.en}  —  ${w.hu}`);
+                    lines.push(`   Saját válaszod: ${w.userAnswer}`);
+                    lines.push(`   Témakör: ${w.topic} (${w.level})`);
+                    lines.push(`   Példamondat: ${w.exEn} (${w.exHu})\n`);
+                });
+            }
+
+            lines.push('\n============================================================');
+            lines.push(`✅ HELYESEN MEGVÁLASZOLT SZAVAK (${correctList.length} db):`);
+            lines.push('------------------------------------------------------------');
+            if (correctList.length === 0) {
+                lines.push('Nincs helyesen megválaszolt szó ebben a körben.');
+            } else {
+                correctList.forEach((c, i) => {
+                    lines.push(`${i + 1}. ${c.en}  —  ${c.hu}  (Válaszod: ${c.userAnswer})`);
+                });
+            }
+
+            content = '\uFEFF' + lines.join('\n');
+            mimeType = 'text/plain;charset=utf-8';
+            filename = `szokincs_teszt_eredmeny_${dateStr}_${timeStr}.txt`;
+        } else {
+            // CSV format for Excel / Anki / Quizlet import
+            const esc = (s) => '"' + String(s || '').replace(/"/g, '""') + '"';
+            const rows = [
+                ['Állapot', 'Angol kifejezés', 'Magyar jelentés', 'Saját válasz', 'Témakör', 'Szint', 'Angol példamondat', 'Magyar példamondat'].map(esc).join(';')
+            ];
+            wrongList.forEach(w => {
+                rows.push(['Hibás', w.en, w.hu, w.userAnswer, w.topic, w.level, w.exEn, w.exHu].map(esc).join(';'));
+            });
+            correctList.forEach(c => {
+                rows.push(['Helyes', c.en, c.hu, c.userAnswer, c.topic, c.level, c.exEn, c.exHu].map(esc).join(';'));
+            });
+            content = '\uFEFF' + rows.join('\r\n');
+            mimeType = 'text/csv;charset=utf-8';
+            filename = `szokincs_teszt_eredmeny_${dateStr}_${timeStr}.csv`;
+        }
+
+        try {
+            const blob = new Blob([content], { type: mimeType });
+            if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+                window.navigator.msSaveOrOpenBlob(blob, filename);
+                return;
+            }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 1500);
+        } catch (e) {
+            const dataUri = 'data:' + mimeType + ',' + encodeURIComponent(content);
+            window.open(dataUri, '_blank');
+        }
+    }
+
+    function copyQuizResultsToClipboard() {
+        const { totalAnswered, correct, wrong, pct, wrongPct } = getStats();
+        const { correctList, wrongList } = getEvaluatedWords();
+        const lines = [
+            `📊 Angol Szókincs Teszt (${totalAnswered} szó | Helyes: ${correct} db - ${pct}% | Hibás: ${wrong} db - ${wrongPct}%)`,
+            '',
+            `❌ HIBÁS SZAVAK (${wrongList.length} db):`
+        ];
+        if (wrongList.length === 0) {
+            lines.push('Nincs hibás szó! 🎉');
+        } else {
+            wrongList.forEach((w, i) => lines.push(`${i + 1}. ${w.en} — ${w.hu} (Válaszod: ${w.userAnswer})`));
+        }
+        lines.push('');
+        lines.push(`✅ HELYES SZAVAK (${correctList.length} db):`);
+        correctList.forEach((c, i) => lines.push(`${i + 1}. ${c.en} — ${c.hu}`));
+
+        const text = lines.join('\n');
+        const btn = document.getElementById('copyResultsBtn');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                if (btn) btn.textContent = '✅ Kimásolva a vágólapra!';
+                setTimeout(() => { if (btn) btn.textContent = '📋 Lista másolása vágólapra'; }, 2500);
+            }).catch(() => fallbackCopy(text, btn));
+        } else {
+            fallbackCopy(text, btn);
+        }
+    }
+
+    function fallbackCopy(text, btn) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (btn) btn.textContent = '✅ Kimásolva a vágólapra!';
+        setTimeout(() => { if (btn) btn.textContent = '📋 Lista másolása vágólapra'; }, 2500);
+    }
+
     function showStopSummary() {
         stopSpeech();
         isStopped = true;
         const { totalAnswered, correct, wrong, pct, wrongPct } = getStats();
+        const { correctList, wrongList } = getEvaluatedWords();
         const summaryArea = document.getElementById('stopSummaryArea');
         document.getElementById('quizPromptArea').innerHTML = '';
+
+        const wrongItemsHtml = wrongList.length === 0
+            ? '<p style="color:#15803d; font-weight:600; font-size:0.92rem;">🎉 Szuper, minden megválaszolt szót eltaláltál!</p>'
+            : `<ul style="margin:8px 0 0 18px; font-size:0.92rem; color:#7f1d1d;">
+                ${wrongList.map(w => `<li style="margin-bottom:4px;"><strong>${w.en}</strong> = ${w.hu} <span style="color:#991b1b; font-size:0.85rem;">(Válaszod: <em>${w.userAnswer}</em>)</span></li>`).join('')}
+               </ul>`;
+
+        const correctItemsHtml = correctList.length === 0
+            ? '<p style="color:#64748b; font-size:0.92rem;">Még nincs helyesen megválaszolt szó.</p>'
+            : `<ul style="margin:8px 0 0 18px; font-size:0.92rem; color:#14532d;">
+                ${correctList.map(c => `<li style="margin-bottom:4px;"><strong>${c.en}</strong> = ${c.hu}</li>`).join('')}
+               </ul>`;
+
+        const listsPreviewHtml = totalAnswered > 0 ? `
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:12px; margin: 14px 0;">
+                <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:12px;">
+                    <strong style="color:#b91c1c;">❌ Hibás szavak (${wrongList.length} db):</strong>
+                    ${wrongItemsHtml}
+                </div>
+                <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:12px;">
+                    <strong style="color:#15803d;">✅ Helyes szavak (${correctList.length} db):</strong>
+                    ${correctItemsHtml}
+                </div>
+            </div>
+        ` : '';
+
+        const downloadButtonsHtml = totalAnswered > 0 ? `
+            <button class="btn-action" style="background:#1e3a8a; padding:12px 18px; margin:4px;" onclick="downloadQuizResults('txt')">📥 Szólista letöltése (.TXT)</button>
+            <button class="btn-action" style="background:#0f766e; padding:12px 18px; margin:4px;" onclick="downloadQuizResults('csv')">📊 Táblázat letöltése (.CSV / Excel)</button>
+            <button class="btn-action" id="copyResultsBtn" style="background:#4f46e5; padding:12px 18px; margin:4px;" onclick="copyQuizResultsToClipboard()">📋 Lista másolása vágólapra</button>
+        ` : '';
 
         summaryArea.innerHTML = `
             <div class="stop-summary-box">
@@ -2117,7 +2620,11 @@
                         <span>❌ Hibás</span>
                     </div>
                 </div>
-                <button class="btn-more" onclick="resetQuiz()">🔀 Új teszt indítása</button>
+                ${listsPreviewHtml}
+                <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:8px;">
+                    ${downloadButtonsHtml}
+                    <button class="btn-more" onclick="resetQuiz()">🔀 Új teszt indítása</button>
+                </div>
             </div>
         `;
         summaryArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -2129,6 +2636,7 @@
         quizList = buildQuizQuestions();
         visibleCount = 0;
         answerResults = {};
+        answerDetails = {};
         document.getElementById('stopSummaryArea').innerHTML = '';
         document.getElementById('quizContainer').innerHTML = '';
         renderNextBatch();
@@ -2141,6 +2649,26 @@
         document.getElementById(tabId).classList.add('active');
         btn.classList.add('active');
     }
+
+
+    // Touch swipe support for flashcards on mobile
+    (function() {
+        const fcBox = document.getElementById('fcBox');
+        if (!fcBox) return;
+        let touchStartX = 0;
+        let touchEndX = 0;
+        fcBox.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        fcBox.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchEndX - touchStartX;
+            if (Math.abs(diff) > 50) {
+                if (diff < 0) nextFlashcard();
+                else prevFlashcard();
+            }
+        }, { passive: true });
+    })();
 
     // Initialize everything
     renderVocab();
