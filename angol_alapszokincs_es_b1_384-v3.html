@@ -2332,18 +2332,25 @@
         }
 
         let accepted = [];
+        let dictSynonyms = [];
         if (item.mode === 'type-hu') {
             accepted = item.huWord.split(/[/,]/).map(s => normalizeText(s)).filter(Boolean);
             accepted.push(normalizeText(item.huWord));
         } else {
-            // Csak a mondatba/kontextusba illő célalakot (pl. "husband") fogadjuk el
+            // Elsődleges: a példamondatba/kontextusba pontosan illő célalak (pl. "manager")
             accepted = item.cloze.acceptedList.map(s => normalizeText(s)).filter(Boolean);
+            // Másodlagos: a szótári alak többi érvényes szinonimája (pl. "boss" a "boss / manager"-ből)
+            dictSynonyms = item.enWord.split('/').map(s => normalizeText(s)).filter(Boolean);
         }
 
         const userParts = userVal.split(' / ').map(s => s.trim()).filter(Boolean);
-        // Check match: exact match with any accepted variant, OR every slash/comma-separated part entered by user matches an accepted variant
-        const isCorrect = accepted.some(ans => ans === userVal || (userVal.length >= 3 && ans.split(' ').includes(userVal) && accepted.length > 1))
+        const matchesExactContext = accepted.some(ans => ans === userVal || (userVal.length >= 3 && ans.split(' ').includes(userVal) && accepted.length > 1))
             || (userParts.length > 0 && userParts.every(up => accepted.includes(up)));
+        const matchesDictSynonym = (item.mode !== 'type-hu') && !matchesExactContext && (
+            dictSynonyms.some(ans => ans === userVal)
+            || (userParts.length > 0 && userParts.every(up => dictSynonyms.includes(up) || accepted.includes(up)))
+        );
+        const isCorrect = matchesExactContext || matchesDictSynonym;
 
         inputEl.classList.remove('input-correct', 'input-wrong');
         if (spkBtn) spkBtn.style.opacity = '1';
@@ -2359,10 +2366,15 @@
 
         if (isCorrect) {
             inputEl.classList.add('input-correct');
-            const expectedDisplay = item.cloze.found && item.mode !== 'type-hu'
-                ? `${item.cloze.targetWord} (${item.enWord})`
-                : `${item.enWord} = ${item.huWord}`;
-            fb.innerHTML = `<span style="color:#15803d;">✅ Helyes! <strong>${expectedDisplay}</strong><br><em>Teljes példamondat: ${item.exEn} (${item.exHu})</em></span>`;
+            if (matchesDictSynonym) {
+                const targetDisplay = item.cloze.found ? item.cloze.targetWord : item.enWord;
+                fb.innerHTML = `<span style="color:#15803d;">✅ Helyes! A válaszod (<strong>${inputEl.value.trim()}</strong>) a szótári alak része (<em>${item.enWord}</em>).<br>💡 Megjegyzés: a példamondatban pontosan a <strong>${targetDisplay}</strong> szerepelt.<br><em>Teljes példamondat: ${item.exEn} (${item.exHu})</em></span>`;
+            } else {
+                const expectedDisplay = item.cloze.found && item.mode !== 'type-hu'
+                    ? `${item.cloze.targetWord} (${item.enWord})`
+                    : `${item.enWord} = ${item.huWord}`;
+                fb.innerHTML = `<span style="color:#15803d;">✅ Helyes! <strong>${expectedDisplay}</strong><br><em>Teljes példamondat: ${item.exEn} (${item.exHu})</em></span>`;
+            }
             speakText(item.enWord + ". " + item.exEn);
 
             // Auto-focus next input in the batch for smooth keyboard flow
@@ -2372,8 +2384,8 @@
             inputEl.classList.add('input-wrong');
             const rightAns = item.mode === 'type-hu'
                 ? item.huWord
-                : (item.cloze.found ? `${item.cloze.targetWord} (szótári alak: ${item.enWord})` : item.enWord);
-            fb.innerHTML = `<span style="color:#b91c1c;">❌ Nem egészen. Helyes kulcsszó: <strong>${rightAns}</strong><br><em>Teljes példamondat: ${item.exEn} (${item.exHu})</em></span>`;
+                : (item.cloze.found ? `a példamondatban szereplő kulcsszó: <strong>${item.cloze.targetWord}</strong> (szótári alak: ${item.enWord})` : `<strong>${item.enWord}</strong>`);
+            fb.innerHTML = `<span style="color:#b91c1c;">❌ Nem egészen. Helyes válasz: ${rightAns}<br><em>Teljes példamondat: ${item.exEn} (${item.exHu})</em></span>`;
         }
         updateScoreDisplay();
     }
